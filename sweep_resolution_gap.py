@@ -29,7 +29,7 @@ CSV 的欄位順序與試算表 mrm_sweep_analysis.xlsx 的「掃描資料」分
 ----
 - 檢查點（checkpoint）：每跑完一組就寫入 CSV；中途中斷後重新執行同一個指令，
   已經在 CSV 裡的組合會自動跳過，不會重算。
-- 每組的完整光譜另存成 .npz（預設放在 sweep_spectra/），之後可以不重跑 Meep 而重新分析。
+- 每組的完整光譜另存成 .npz（預設放在 data/sweep/spectra/），之後可以不重跑 Meep 而重新分析。
 - 無效結果（valid=False）也會寫入 CSV 並附原因，方便事後檢查。
 
 執行：
@@ -47,14 +47,18 @@ import meep as mp
 
 from micro_ring_modulator_meep import PARAMS, evaluate, resolve_pn_params
 
-# CSV 欄位（順序必須與試算表「掃描資料」分頁的 A~W 欄一致）
+# CSV 欄位（共 21 欄）。ER_dB 改為在擬合後的連續曲線上計算；新增 IL、OMA、IL 限制下的 ER 與舊算法 ER_raw_dB 供對照
 FIELDS = ["resolution", "gap", "R", "valid", "reason", "window_min_nm", "window_max_nm",
-          "lam0_off_nm", "shift_nm", "ER_dB", "phase_eff_rad_per_V", "VpiL_Vcm",
-          "retries", "elapsed_s"]
+          "lam0_off_nm", "shift_nm", "tuning_pm_per_V", "ER_dB", "IL_dB", "OMA", "ER_IL_dB", "IL_at_ER_IL_dB",
+          "ER_raw_dB", "metric_method", "phase_eff_rad_per_V", "VpiL_Vcm", "retries", "elapsed_s"]
+# 舊版（15 欄）的欄位：舊 CSV 仍可續跑，新列只寫得進舊欄位（新指標會被略過，請改用新檔名才看得到）
+FIELDS_V1 = ["resolution", "gap", "R", "valid", "reason", "window_min_nm", "window_max_nm",
+             "lam0_off_nm", "shift_nm", "tuning_pm_per_V", "ER_dB", "phase_eff_rad_per_V", "VpiL_Vcm",
+             "retries", "elapsed_s"]
 
 # 直接從 evaluate 的回傳值複製的欄位
-COPY_KEYS = ["valid", "reason", "lam0_off_nm", "shift_nm", "ER_dB", "phase_eff_rad_per_V",
-             "VpiL_Vcm", "retries"]
+COPY_KEYS = ["valid", "reason", "lam0_off_nm", "shift_nm", "tuning_pm_per_V", "ER_dB", "IL_dB", "OMA", "ER_IL_dB",
+             "IL_at_ER_IL_dB", "ER_raw_dB", "metric_method", "phase_eff_rad_per_V", "VpiL_Vcm", "retries"]
 
 
 def make_key(resolution, gap, R):
@@ -73,7 +77,7 @@ def load_done(path):
     if os.path.exists(path):
         with open(path, newline="", encoding="utf-8-sig") as f:
             reader = csv.DictReader(f)
-            if reader.fieldnames != FIELDS:
+            if reader.fieldnames not in (FIELDS, FIELDS_V1):
                 raise SystemExit(
                     f"{path} 的欄位和目前版本不同（可能是舊版格式）。\n"
                     f"請把它改名備份，或用 --out 指定新的檔名，再重新執行。")
@@ -91,9 +95,14 @@ def to_cell(v):
 
 def append_row(path, row):
     """把一列結果附加到 CSV；檔案是新的就先寫標題列。utf-8-sig 讓 Excel 正確顯示中文。"""
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     new_file = not os.path.exists(path)
+    fields = FIELDS
+    if not new_file:                                     # 既有檔案沿用它自己的標題列（舊版 15 欄就只寫那 15 欄）
+        with open(path, newline="", encoding="utf-8-sig") as f:
+            fields = next(csv.reader(f), FIELDS) or FIELDS
     with open(path, "a", newline="", encoding="utf-8-sig") as f:
-        w = csv.DictWriter(f, fieldnames=FIELDS)
+        w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
         if new_file:
             w.writeheader()
         w.writerow(row)
@@ -122,8 +131,8 @@ def main():
     ap.add_argument("--gaps", nargs="+", type=float, default=[0.20], help="要測試的 gap (µm)")
     ap.add_argument("--Rs", nargs="+", type=float, default=None,
                     help="要測試的環半徑 (µm)；有給就進入「掃 R」模式（窗口取 1.1 個 FSR 寬）")
-    ap.add_argument("--out", default="sweep_results_pn.csv", help="輸出的 CSV 檔名")
-    ap.add_argument("--spectra-dir", default="sweep_spectra", help="存放每組完整光譜 (.npz) 的資料夾")
+    ap.add_argument("--out", default="data/sweep/sweep_results_pn.csv", help="輸出的 CSV 檔名")
+    ap.add_argument("--spectra-dir", default="data/sweep/spectra", help="存放每組完整光譜 (.npz) 的資料夾")
     ap.add_argument("--center-nm", type=float, default=1540.4,
                     help="（不掃 R 時）第一組的掃描窗口中心 (nm)；預設取自先前實測的 OFF 共振位置")
     ap.add_argument("--target-nm", type=float, default=1540.0,
@@ -134,7 +143,23 @@ def main():
     ap.add_argument("--spacing-nm", type=float, default=0.02, help="（掃 R 時）頻率取樣間隔 (nm)")
     ap.add_argument("--decay", type=float, default=None,
                     help="覆寫 DECAY；不給就用 micro_ring_modulator_meep.PARAMS 的值")
+    ap.add_argument("--alpha-extra", type=float, default=None,
+                    help="覆寫 ALPHA_EXTRA：額外的環背景損耗 (cm^-1)；不給就用 PARAMS 的值（預設 0）。"
+                         "改這個等於換了環的損耗，請搭配新的 --out 與 --spectra-dir")
+    ap.add_argument("--sidewall-dbcm", type=float, default=None,
+                    help="覆寫 ALPHA_SIDEWALL_DBCM：側壁粗糙散射損耗 (dB/cm)；不給就用 PARAMS 的值（預設 2.0）。"
+                         "改這個等於換了環的損耗，請搭配新的 --out 與 --spectra-dir")
+    ap.add_argument("--w-bus", type=float, default=None,
+                    help="覆寫 W_BUS：直波導（匯流排）寬度 (µm)；不給就用 PARAMS 的值（預設 None = 與環相同）。"
+                         "2D 模型 W=0.5 時直波導是雙模（會讓環耦合到奇模），縮到約 0.30 才是單模；"
+                         "改這個等於換了耦合結構，請搭配新的 --out 與 --spectra-dir")
     args = ap.parse_args()
+    if args.w_bus is not None:
+        PARAMS["W_BUS"] = args.w_bus                 # 同 --alpha-extra：在組合每組參數之前改好
+    if args.sidewall_dbcm is not None:
+        PARAMS["ALPHA_SIDEWALL_DBCM"] = args.sidewall_dbcm   # 同 --alpha-extra：在組合每組參數之前改好
+    if args.alpha_extra is not None:
+        PARAMS["ALPHA_EXTRA"] = args.alpha_extra     # 在組合每組參數之前改好，之後 dict(PARAMS, ...) 都會帶進去
 
     sweep_R = args.Rs is not None
     R_list = args.Rs if sweep_R else [PARAMS["R"]]
@@ -142,11 +167,11 @@ def main():
     done = load_done(args.out)          # 讀一次就好（MPI 時避免各 rank 讀到不同內容）
     if mp.am_master():
         # CSV 沒有記錄 PN 參數；提醒使用者：同一個 CSV 內所有列要用同一組 PN 參數
-        # （舊的 sweep_results_v2.csv 是用整個環均勻 Δn=-0.004 的舊版簡化跑的，不要接著寫）
+        # （舊的 sweep_results_v2.csv 與先前「平均 Δn 環帶」版本的 CSV 方法不同，不要接著寫）
         rp = resolve_pn_params(PARAMS)           # PN_FROM_PHYSICS=True 時，這裡是由偏壓與摻雜算出來的值
         print(f"PN 參數：V_REV={PARAMS['V_REV']} V, NA={PARAMS['NA']:.1e}, ND={PARAMS['ND']:.1e} cm^-3, "
-              f"ON 環帶寬 {rp['W_DEPL_ON']:.4f} µm（OFF 不放環帶）, DN_DEPL={rp['DN_DEPL']:.3e}, "
-              f"ALPHA_DOPE={PARAMS['ALPHA_DOPE']}, X_JUNC={PARAMS['X_JUNC']}"
+              f"環總基線吸收 ALPHA_DOPE={rp['ALPHA_DOPE']:.3f} cm^-1（含側壁 {PARAMS.get('ALPHA_SIDEWALL_DBCM', 0.0):.2f} dB/cm、額外 {PARAMS.get('ALPHA_EXTRA', 0.0):.2f} cm^-1）, X_JUNC={PARAMS['X_JUNC']}"
+              f"（Δn_eff、Δα_eff 由各組 OFF 共振場算出，每組多跑一次取場模擬）"
               f"（{args.out} 若是用別的 PN 參數或舊版簡化跑的，請改用新的 --out 檔名）")
     cache = {}                          # 參考光譜快取，傳給 evaluate 共用
     center_um = args.center_nm / 1000   # 不掃 R 時：目前的窗口中心 (µm)
@@ -194,14 +219,15 @@ def main():
                 row = dict(resolution=res, gap=gap, R=R, elapsed_s=round(elapsed, 1),
                            window_min_nm=m["window_nm"][0], window_max_nm=m["window_nm"][1])
                 for k in COPY_KEYS:
-                    row[k] = m[k]
+                    row[k] = m.get(k, np.nan)         # 無效結果沒有 metric_method 等欄位，留空白
                 row = {k: to_cell(v) for k, v in row.items()}
 
                 # --- 只讓主程序寫檔並印進度 ---
                 if mp.am_master():
                     append_row(args.out, row)
                     print(f"[done] R={R}, gap={gap}, resolution={res}: valid={m['valid']}, "
-                          f"ER={m['ER_dB']:.3f} dB, shift={m['shift_nm']:+.4f} nm, "
+                          f"ER={m['ER_dB']:.3f} dB（IL {m.get('IL_dB', np.nan):.2f}；舊算法 {m.get('ER_raw_dB', np.nan):.3f}）, "
+                          f"ER@IL≤{p.get('ER_IL_MAX_DB', 3.0):g}dB={m.get('ER_IL_dB', np.nan):.2f} dB, shift={m['shift_nm']:+.4f} nm（{m['tuning_pm_per_V']:.1f} pm/V）, "
                           f"VπL={m['VpiL_Vcm']:.3g} V·cm, "
                           f"耗時 {elapsed / 60:.1f} 分鐘")
 

@@ -1,0 +1,2 @@
+﻿resolution,gap,R,valid,reason,window_min_nm,window_max_nm,lam0_off_nm,shift_nm,tuning_pm_per_V,ER_dB,phase_eff_rad_per_V,VpiL_Vcm,retries,elapsed_s
+20,0.25,2.5,True,ok,1514.1974201854346,1534.6025798145658,1532.0421165291957,0.03600973219008985,18.004866095044925,0.05786349207798896,0.0021955569576306796,2.2476311458893043,0,164.1

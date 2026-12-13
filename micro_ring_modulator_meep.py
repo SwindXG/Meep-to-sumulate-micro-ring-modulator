@@ -15,7 +15,7 @@ micro_ring_modulator_meep.py
        mrm_transmission.png  -> 穿透率 vs 波長（自動放大到凹谷附近，含指標標註）
        mrm_transmission_full.png -> 穿透率 vs 波長（完整掃描範圍總覽）
        mrm_spectra.npz       -> 光譜資料（之後做逆向設計 / 訓練資料用）
-  4. 印出指標：共振波長、FWHM、Q、ER、共振位移、OMA、IL
+  4. 印出指標：調變消光比 ER、相位調變效率（rad/V、VπL）、調變效率（pm/V）、共振位移
 
 單位：Meep 的長度單位這裡設為 1 µm，所以波長 1.55 µm 對應頻率 1/1.55。
 
@@ -27,6 +27,7 @@ micro_ring_modulator_meep.py
       要貼近真實元件請之後升級成 3D 或用 MPB 求真正的 n_eff。
 """
 
+import traceback                      # 模擬失敗時印出完整錯誤追蹤
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")              # 沒有視窗的環境（伺服器 / WSL）也能存圖
@@ -56,6 +57,11 @@ PARAMS = dict(
     GAP=0.20,         # 直波導邊緣到環外緣的最短距離 (µm)（不是中心距；中心距 = R + W + GAP）。
                       #   越小：光越容易耦合進環（耦合係數近似指數式變大），凹谷變深變寬、Q 變低；
                       #   太小會變成過耦合，凹谷反而變淺。解析度 40 時 gap 0.08 µm 只有約 3 個像素，不要再往下。
+    W_BUS=None,       # 直波導（匯流排）的寬度 (µm)；None = 與環相同（等於 W，行為與舊版完全一樣）。
+                      #   為什麼要獨立設：2D 模型 W=0.5、N_SI=2.8 時 V=2.46，超過單模截止 π/2，直波導除了基模還有奇模
+                      #   （實測環同時耦合到基模與奇模，耦合有約八成流向奇模，凹谷被扭曲）；真實 3D 矽波導只有基模。
+                      #   W_BUS 約 0.30 時 V≈1.48，為單模。只縮匯流排、環維持 W，PN 與損耗模型都不用動。
+                      #   匯流排與環的中心距 = R + W/2 + GAP + W_BUS/2（GAP 仍是兩個邊緣之間的最短距離）。
     N_SI=2.8,         # 矽的「等效折射率」（2D 近似，由有效折射率法對 220 nm 厚的矽板算出，見 derive_n_eff.py）。
                       #   真實矽的折射率約 3.48，2D 模擬不能直接用，因為垂直方向的限制要折算進這個值。
     N_CLAD=1.44,      # 包覆層 SiO2 的折射率（也是計算區域的背景材料）。
@@ -71,52 +77,63 @@ PARAMS = dict(
     DPML=1.0,         # PML（完美匹配層，吸收邊界）厚度 (µm)。要大於約半個波長，太薄會有反射。
 
     # ================= PN 反向偏壓調變（設計參數）=================
-    # 做法：環內有一圈 p-n 接面，接面兩側有「空乏區」（載子被掃光的區域）。
-    #   OFF = 零偏壓，空乏區窄（W_DEPL_OFF）；ON = 反向偏壓，空乏區變寬（W_DEPL_ON）。
-    #   空乏區內沒有載子：折射率比摻雜矽高 DN_DEPL（共振往長波長移），而且沒有自由載子吸收。
-    #   Meep 的吸收不能是負的，所以「損耗變少」用「摻雜矽有基線吸收 ALPHA_DOPE、空乏區歸零」來表示。
-    PN_FROM_PHYSICS=True,  # True：由下面的 V_REV、NA、ND、TAU_MP、TAU_MN 依「遷移率 -> 有效質量 -> 載子變化 -> Δn」
-                           #   算出 DN_DEPL、W_DEPL_OFF、W_DEPL_ON（會蓋掉下面手動填的這三個值）；
-                           #   False：直接用下面手動填的 DN_DEPL、W_DEPL_OFF、W_DEPL_ON（不經過物理計算）。
-    V_REV=2.0,        # 反向偏壓大小 (V)，填正數（>= 0）。越大空乏區越寬、位移越大；寬度約與 sqrt(Vbi + V) 成正比。
+    # 做法（有效折射率法）：
+    #   1. 反向偏壓使空乏區變寬，「新增的那一層」載子被掃光（p 側電洞、n 側電子）。
+    #   2. 只對這個新增層用 Drude/Soref 公式算折射率變化 Δn_c 與吸收變化 Δα_c（層內的值，不做任何平均）。
+    #   3. 把 Δn_c、Δα_c 代入場加權公式：Δn_eff = ∬Δn_c|E|²dA / ∬|E|²dA（Δα_eff 同理），
+    #      |E|² 取自 OFF 狀態的共振場（見 effective_from_field）。
+    #   4. 模擬時 ON 的環整圈換成 N_SI + Δn_eff、吸收 ALPHA_DOPE + Δα_eff；OFF 就是 N_SI、ALPHA_DOPE。
+    #   Meep 的吸收不能是負的，所以「損耗變少」用「基線吸收 ALPHA_DOPE 加上（負的）Δα_eff，下限 0」表示。
+    PN_FROM_PHYSICS=True,  # True：由下面的 V_REV、NA、ND、M_CE_REL、M_CH_REL 依「遷移率 -> 散射時間 -> 新增層 ΔN -> 新增層 Δn、Δα
+                           #   -> 場加權 Δn_eff、Δα_eff」算出，ALPHA_DOPE 也由摻雜算出（會蓋掉下面手動填的 ALPHA_DOPE）；
+                           #   False：不經物理計算，直接用下面手動填的 DN_EFF、DALPHA_EFF、ALPHA_DOPE。
+    V_REV=2.0,        # 反向偏壓大小 (V)，填正數（>= 0）。越大空乏區越寬、新增層越厚；寬度約與 sqrt(Vbi + V) 成正比。
     NA=5e17,          # p 側受體摻雜濃度 (cm^-3)。常見矽光調變器約 1e17 ~ 1e18。
     ND=5e17,          # n 側施體摻雜濃度 (cm^-3)。空乏區往濃度「較低」的一側延伸得比較多。
-    TAU_MP=3.13e-14,  # 電洞的動量散射（弛豫）時間 τ_mp (s)，視為定值。預設值讓 NA+ND=1e18 時算出的電洞傳導有效質量
-                      #   剛好是常用的 0.39 m0（m = qτ/μ 反推）。
-    TAU_MN=3.77e-14,  # 電子的動量散射時間 τ_mn (s)，視為定值。預設值讓 NA+ND=1e18 時算出的電子傳導有效質量 = 0.26 m0。
+    M_CE_REL=0.26,    # 電子的傳導有效質量 m*_ce，以自由電子質量 m0 為單位，視為定值（常用值 0.26）。
+    M_CH_REL=0.37,    # 電洞的傳導有效質量 m*_ch，以 m0 為單位，視為定值（常用值 0.37）。
+                      #   動量散射時間 τ 不再是輸入：由 μp = qτp/m*_ch、μn = qτn/m*_ce 反推（見 pn_carrier_physics 步驟二）。
     LAMBDA_PHYS_UM=1.55,  # 計算 Δn 用的工作波長 (µm)（Drude 公式裡的 λ，與掃描窗口分開，只影響 Δn 的大小）
     N_SI_BULK=3.476,  # 計算 Δn 用的「體材矽」折射率（公式裡的 n）；不是 2D 模擬用的等效折射率 N_SI
-    COMPUTE_EFFECTIVE=False,  # True：evaluate 在 OFF 共振波長多跑一次模擬，取出共振場 |E|²，用「場加權平均」公式算
-                      #   有效折射率變化 Δn_eff 與有效損耗變化 Δα_eff（見 effective_index_loss）。會多花約一次 OFF 模擬的時間，
-                      #   所以預設關閉；只在 PN_FROM_PHYSICS=True 時有意義。結果放在 evaluate 回傳 dict 的額外鍵，不進 CSV。
+    GAMMA_Y=1.0,      # 垂直方向（晶片厚度方向）的重疊因子 Γ_y，無因次，0~1。論文公式的截面積分是 x、y 兩個方向，
+                      #   2D 模擬把 y 壓縮掉了（假設場可分離 E(x,y)=E_x(x)·E_y(y)，且載子在矽厚度內均勻），
+                      #   y 的積分在分子分母只剩「垂直模態落在矽內的比例」沒消掉：Δn_eff(3D) = Γ_y × Δn_eff(2D 計算值)，Δα_eff 同理。
+                      #   1.0 = 不修正（程式預設）；220 nm 厚的 SOI 大約 0.8~0.9（粗估，請用 MPB/FDE 對你的截面求）。
     EFF_MARGIN=0.3,   # 場加權積分的範圍：環的內外緣各再外擴多少 (µm)。外擴是為了把穿出矽外的消逝場也算進分母；
                       #   太大會碰到直波導（程式會把直波導的格點剔除），太小會漏掉消逝場。
+    EFF_EXCLUDE_BUS=1.0,  # 場加權積分時，剔除「離直波導上緣 EFF_EXCLUDE_BUS µm 以內」的所有格點 (µm)。
+                      #   原因：直波導裡是強的行進波，它的消逝場會漏進環與波導之間的縫隙，混進 |E|² 的積分（分母偏大）。
+                      #   環上的載子分布與共振場沿角度近似均勻，剔除一個角度扇形，分子分母同時少掉，比值不受影響。
     N_G=2.9,          # 環的群折射率 n_g（無因次），只用來由共振位移換算相位調變效率：
                       #   FSR = λ²/(n_g·2πR)，環一圈的相位變化 Δφ = 2π·位移/FSR。
                       #   2.9 是 R=3 µm 時由模擬的 FSR（約 41~44 nm）估出來的值；Meep 窗口只含一個共振時量不到 FSR，
                       #   所以用這個估計值；n_g 差 10%，相位效率就差 10%。可用 derive_n_eff.py 或兩個相鄰共振的間距重新估。
-    ALPHA_DOPE=7.0,   # （PN_FROM_PHYSICS=False 時才用；True 時由摻雜算出）摻雜矽的基線吸收係數 (cm^-1)，OFF 與 ON 的環都有；換算：dB/cm = 4.34 × cm^-1，
-                      #   所以 7 cm^-1 約 30 dB/cm。數值來自摻雜 5e17 cm^-3 的 Soref 估算（示意值，使用前請對照原文）。
-                      #   越大：環自身損耗越大（Q_i 越低）、凹谷越寬；它也決定 OFF/ON 的吸收差有多大。
-    ALPHA_DEPL=0.0,   # （PN_FROM_PHYSICS=False 時才用）空乏區的吸收係數 (cm^-1)，不可為負；0 = 載子被掃光、沒有吸收。
-                      #   PN_FROM_PHYSICS=True 時會被「基線吸收 + Δα」算出的值取代，且 ALPHA_DOPE 也改由摻雜算出。
-    DN_DEPL=0.0017,   # （PN_FROM_PHYSICS=False 時才用）完全空乏的區域，折射率比摻雜矽高多少（無因次，正值）。同樣來自 5e17 cm^-3、電子電洞都被掃光的
-                      #   Soref 估算（示意值）。它乘上「空乏區增加的那一圈所含的光場比例」才是真正的 Δn_eff。
-    W_DEPL_OFF=0.06,  # （PN_FROM_PHYSICS=False 時才用）OFF（零偏壓）的空乏區寬度 (µm)，以接面為中心、往兩側各展開一半。
-                      #   真實的空乏寬度 ≈ sqrt(2·ε·(Vbi + V)/q · (1/Na + 1/Nd))，與摻雜濃度、偏壓有關（約與 √V 成正比）；
-                      #   本程式不模擬電學，直接由你輸入。
-    W_DEPL_ON=0.12,   # （PN_FROM_PHYSICS=False 時才用）ON（反向偏壓）的空乏區寬度 (µm)，必須比 W_DEPL_OFF 寬；
-                      #   位移來自「多出來的這一圈」。
-                      #   兩個寬度的差越大、且越靠近光場最強的地方，位移越大；但空乏區在 2D 圖上最多只能到環的內外緣。
+    ALPHA_DOPE=7.0,   # （PN_FROM_PHYSICS=False 時才用；True 時由摻雜算出）摻雜矽的基線吸收係數 (cm^-1)，OFF 與 ON 的環都有；
+                      #   換算：dB/cm = 4.34 × cm^-1。越大：環自身損耗越大（Q_i 越低）、凹谷越寬。
+    ABSORPTION_MODEL="soref",  # （只在 PN_FROM_PHYSICS=True 時用）摻雜自由載子「吸收」的算法：
+                      #   "soref"：Soref & Bennett (1987) 經驗式，1.55 µm：Δα = 8.5e-18·ΔNe + 6.0e-18·ΔNh（cm^-1，N 單位 cm^-3），
+                      #            與實驗吻合較好，約比 Drude 大 4 倍；此時吸收與 μ、τ、m* 無關。
+                      #   "drude"：由遷移率與有效質量算（e³λ²/(4π²c³ε0 n)·[ΔNe/(m*²μ)…]），數值偏低。
+                      #   折射率 Δn 仍用 Drude（與此選項無關）。
+    ALPHA_SIDEWALL_DBCM=2.0,  # （只在 PN_FROM_PHYSICS=True 時用）側壁粗糙散射造成的傳播損耗 (dB/cm)，OFF 與 ON 都有。
+                      #   2D 的 Meep 邊界是平滑的，算不出粗糙散射，所以用一個「模態損耗」數字補上（功率損耗，換算 cm^-1 = dB/cm ÷ 4.343）。
+                      #   依據：220 nm SOI 的 450~500 nm 寬條形波導，傳播損耗主要來自側壁粗糙，文獻典型 1~2 dB/cm
+                      #   （實測 1.84~2.65 dB/cm；粗糙度 σ≈2 nm、相關長度≈40 nm 時約 2 dB/cm；製程好的可到 0.4 dB/cm）。
+                      #   完整出處見 README 的「損耗來源與依據」。0 = 不加。彎曲輻射不用加（Meep 本來就會算）。
+    ALPHA_EXTRA=0.0,  # （只在 PN_FROM_PHYSICS=True 時用）其他額外背景損耗 (cm^-1)，加在總基線吸收上，OFF 與 ON 都有。
+                      #   用途：彎曲輻射以外、模型沒涵蓋的其他損耗（例如頂底面粗糙、植入損傷）；預設 0。
+                      #   PN_FROM_PHYSICS=False 時請直接改 ALPHA_DOPE。
+    DN_EFF=0.0,       # （PN_FROM_PHYSICS=False 時才用）ON 相對 OFF 的有效折射率變化 Δn_eff（無因次，正值 = 共振往長波長移）。
+    DALPHA_EFF=0.0,   # （PN_FROM_PHYSICS=False 時才用）ON 相對 OFF 的有效吸收變化 Δα_eff (cm^-1)，負值 = 損耗變小。
     X_JUNC=0.0,       # 接面位置 (µm)：相對環中心線的「徑向偏移」，正值往外（遠離環心）、負值往內。
-                      #   接面內側（靠環心）是 p 型、外側是 n 型（示意）；空乏環帶的中心位於半徑 R + X_JUNC。
-                      #   0 = 接面剛好在環的中心線（基模光場最強處附近），位移效率最高；
-                      #   偏離中心線時，空乏區與光場的重疊變小，位移變小；
-                      #   偏移太大（超過 (W - 空乏寬度)/2）時，空乏環帶會被夾到環的內緣或外緣，有效寬度變窄。
+                      #   接面內側（靠環心）是 p 型、外側是 n 型；新增空乏層位於半徑 R + X_JUNC 的兩側。
+                      #   0 = 接面剛好在環的中心線（光場最強處附近），Δn_eff 最大；偏離中心線時新增層與光場重疊變小。
 
     # ================= 模擬收斂與量測（數值參數）=================
     DECAY=1e-6,       # 停止條件：環內（或參考時的出口）的場強衰減到峰值的多少倍就停止模擬。
                       #   越小越準（高 Q 的光要等它漏光漏完）但越慢；太鬆會讓光譜出現假起伏，甚至 T > 1（not_converged）。
+    ER_IL_MAX_DB=3.0, # ER_IL_dB 指標的插入損耗上限 (dB)：只在亮態 IL ≤ 此值的波長中找 ER 最大的雷射位置。
+                      #   不設上限時，接近臨界耦合的凹谷底部幾乎全暗，ER 會趨近無限大但 IL 也很大，沒有意義。
     USE_HARMINV=True, # True：在 OFF 的環模擬中加 Harminv，直接從時域衰減量 Q（比半高寬法可靠）。
                       #   尚未在真實 Meep 上驗證（目前每組都量不到值）；出錯時改成 False，不影響其他功能。
     ISOLATE_DIP=False,# True：窗口可以比 FSR 寬，分析時只取最深那個凹谷附近（掃 R 時由 sweep_resolution_gap.py 設定）。
@@ -131,12 +148,13 @@ PLOT_ZOOM = 1.5
 # ============================================================
 # 1b. 偏壓、摻雜 -> 遷移率 -> 有效質量 -> 載子變化 -> 折射率變化
 # ============================================================
-# 目的：不要手動猜 DN_DEPL（空乏區折射率變化）與空乏區寬度，而是由「反向偏壓 V、摻雜 Na、Nd、
-#       散射時間 τ」依下面四個步驟算出來。V、Na、Nd、τ 都視為定值。
+# 目的：不要手動猜折射率變化與空乏區寬度，而是由「反向偏壓 V、摻雜 Na、Nd、
+#       有效質量 m*」依下面的步驟算出來。V、Na、Nd、m* 都視為定值（散射時間 τ 是算出來的）。
 #   步驟一  由摻雜濃度算遷移率 μp、μn                （經驗公式）
-#   步驟二  由 μ = q·τ/m 反推有效質量 m_p、m_n          （τ 是定值）
-#   步驟三  算出這個偏壓下的空乏區寬度，與空乏區內載子濃度的變化 ΔNa、ΔNd
-#   步驟四  用 Drude 模型（Soref 論文的理論式）由 ΔN 與 m 算出折射率變化 Δn
+#   步驟二  由 μp = q·τp/m*_ch、μn = q·τn/m*_ce 反推動量散射時間 τp、τn   （m* 是定值）
+#   步驟三  算出 0 V 與偏壓下的空乏區寬度，得到「新增空乏層」的位置，層內載子被掃光（ΔN = −Na、−Nd）
+#   步驟四  用 Drude 模型（Soref 論文的理論式）由層內 ΔN 與 m 算出「新增層」的折射率變化 Δn_c、吸收變化 Δα_c
+#   步驟五  把 Δn_c、Δα_c 代入場加權公式得 Δn_eff、Δα_eff（需要共振場，見 effective_from_field）
 # 單位：這一區塊用 SI（m、kg、s、C），但摻雜濃度與遷移率照文獻習慣用 cm^-3 與 cm^2/(V·s)，
 #       進公式前才換算（1 cm^-3 = 1e6 m^-3；1 cm^2/(V·s) = 1e-4 m^2/(V·s)）。
 
@@ -149,9 +167,55 @@ NI_SI_CM3 = 1.0e10           # 300 K 時矽的本徵載子濃度 ni (cm^-3)（�
 KT_Q_300K = 0.025852         # 300 K 的熱電壓 kT/q (V)
 
 
+def slab_te_profile(width_um, n_core, n_clad, lam_um, x_um):
+    """
+    對稱平板波導（寬 width_um、芯折射率 n_core、包覆 n_clad）基模（TE，電場平行界面，對應 2D 的 Ez）的 |E|²(x)。
+    用途：在還沒有 Meep 場的時候，估計共振場在環截面上的分布，算基線損耗的場加權平均（見 baseline_alpha_weighted）。
+    解法：芯內 E = cos(u·x/a)，包覆內 E = cos(u)·exp(-w·(|x|-a)/a)，a = 寬度/2；
+          u、w 滿足 u·tan(u) = w 與 u² + w² = V²，V = k0·a·sqrt(n_core² − n_clad²)；對 u 用二分法解。
+    x_um：要算的位置（µm，0 在波導中心）。回傳與 x_um 同形狀的 |E|²（未歸一化）。
+    """
+    a = width_um / 2.0                                              # 半寬 (µm)
+    v = (2 * np.pi / lam_um) * a * np.sqrt(n_core ** 2 - n_clad ** 2)   # 歸一化頻率 V
+    lo, hi = 1e-9, min(v, np.pi / 2 - 1e-9)                         # 基模的 u 在 (0, min(V, π/2))，f(u) 在此區間單調遞增
+    for _ in range(80):                                             # 二分法：f(u) = u·tan(u) − sqrt(V²−u²)
+        mid = 0.5 * (lo + hi)
+        if mid * np.tan(mid) - np.sqrt(max(v ** 2 - mid ** 2, 0.0)) < 0:
+            lo = mid
+        else:
+            hi = mid
+    u = 0.5 * (lo + hi)
+    w = np.sqrt(max(v ** 2 - u ** 2, 0.0))
+    ax = np.abs(np.asarray(x_um, dtype=float))
+    e = np.where(ax <= a, np.cos(u * ax / a), np.cos(u) * np.exp(-w * (ax - a) / a))
+    return e ** 2
+
+
+def baseline_alpha_weighted(r_um, weight, p, a_h_full, a_e_full, xp_off_um, xn_off_um):
+    """
+    OFF（0 V）狀態的基線摻雜吸收（模態有效值，cm^-1）：
+        α_base = ∬ α_c(r)·|E|² dA / ∬ |E|² dA     （和 Δα_eff 同一種場加權定義，只是 α_c 是 0 V 的「絕對」分布）
+    α_c(r)（只在矽內，|r−R| ≤ W/2）：
+        p 側（r < rj − xp_off）：電洞吸收 a_h_full（全部 Na 個電洞）
+        n 側（r > rj + xn_off）：電子吸收 a_e_full（全部 Nd 個電子）
+        0 V 空乏區（rj−xp_off ≤ r ≤ rj+xn_off）：載子已被掃光，吸收 = 0
+    r_um   ：徑向座標（可為任意形狀的陣列）
+    weight ：對應位置的權重，= |E|² × 積分元（平板用 |E|²，Meep 場用 |E|²·(w/r)·範圍遮罩）
+    舊版把 α_base 定成「p、n 各占一半、全部載子都在」的 0.5·(a_e + a_h)：沒有場加權，也沒有扣掉 0 V 空乏區，
+    與 Δα_eff 的定義不一致。
+    """
+    half_w = p["W"] / 2
+    rj = p["R"] + p.get("X_JUNC", 0.0)                              # 接面的徑向位置
+    in_si = np.abs(r_um - p["R"]) <= half_w                         # 只有矽裡才有載子
+    p_side = in_si & (r_um < rj - xp_off_um)
+    n_side = in_si & (r_um > rj + xn_off_um)
+    a_c = np.where(p_side, a_h_full, 0.0) + np.where(n_side, a_e_full, 0.0)
+    return float(np.sum(a_c * weight) / np.sum(weight))
+
+
 def pn_carrier_physics(p):
     """
-    由 p 裡的 V_REV、NA、ND、TAU_MP、TAU_MN、LAMBDA_PHYS_UM、N_SI_BULK，依四個步驟算出一個 dict，
+    由 p 裡的 V_REV、NA、ND、M_CE_REL、M_CH_REL、LAMBDA_PHYS_UM、N_SI_BULK，依四個步驟算出一個 dict，
     每個中間量都留著，方便檢查與印出。為了方便對照，鍵名後面標了單位。
     """
     na, nd, v = p["NA"], p["ND"], p["V_REV"]          # 摻雜 (cm^-3)、反向偏壓 (V)
@@ -166,10 +230,13 @@ def pn_carrier_physics(p):
     mu_p = 420.0 / (1.0 + (n_tot / 1.6e17) ** 0.7) + 50.0              # 電洞遷移率 μp
     mu_n = 1318.0 / (1.0 + (n_tot / 1.0e17) ** 0.85) + 92.0            # 電子遷移率 μn
 
-    # ---------- 步驟二：有效質量 m_p、m_n (kg) ----------
-    # 遷移率與散射時間的關係 μ = q·τ/m，所以 m = q·τ/μ。τ 是定值；μ 要先換成 m^2/(V·s)。
-    m_ch = Q_E * p["TAU_MP"] / (mu_p * 1e-4)                           # 電洞的傳導有效質量 m*_ch
-    m_ce = Q_E * p["TAU_MN"] / (mu_n * 1e-4)                           # 電子的傳導有效質量 m*_ce
+    # ---------- 步驟二：動量散射時間 τp、τn (s) ----------
+    # 有效質量 m*_ch、m*_ce 是定值（M_CH_REL、M_CE_REL，單位 m0）；遷移率與散射時間的關係 μ = q·τ/m*，
+    # 所以 τ = μ·m*/q。μ 要先換成 m^2/(V·s)。τ 會隨摻雜（經由 μ）改變。
+    m_ch = p["M_CH_REL"] * M0                                          # 電洞的傳導有效質量 m*_ch (kg)
+    m_ce = p["M_CE_REL"] * M0                                          # 電子的傳導有效質量 m*_ce (kg)
+    tau_p = mu_p * 1e-4 * m_ch / Q_E                                   # 電洞的動量散射時間 τp (s)
+    tau_n = mu_n * 1e-4 * m_ce / Q_E                                   # 電子的動量散射時間 τn (s)
 
     # ---------- 步驟三：偏壓下的空乏區與載子變化 ΔNa、ΔNd ----------
     # (a) 內建電位 Vbi = (kT/q)·ln(Na·Nd / ni^2)：p、n 兩邊自然形成的電位差
@@ -184,110 +251,129 @@ def pn_carrier_physics(p):
     #     xp = W·Nd/(Na+Nd)（p 側）、xn = W·Na/(Na+Nd)（n 側）
     xp_on, xn_on = w_on * nd / (na + nd), w_on * na / (na + nd)      # 偏壓 V 下 p、n 側的空乏深度
     xp_off, xn_off = w_off * nd / (na + nd), w_off * na / (na + nd)  # 0 V 下 p、n 側的空乏深度
-    # (d) Na、Nd 是原本就有的摻雜（定值）；偏壓只是把空乏區往外推，新增的那一層載子被掃光。
-    #     ΔN 以「0 V 為基準」：新增那一層（xp_on - xp_off）內的載子全部消失，
-    #     再把它平均到偏壓下整個空乏深度（xp_on），得到「偏壓 V 造成的平均載子變化」（cm^-3）。
-    #     V = 0 時 xp_on = xp_off，所以 ΔN = 0。減少取負號：ΔNh < 0、ΔNe < 0。
-    d_nh = -na * (xp_on - xp_off) / xp_on                            # p 側電洞變化 ΔNh
-    d_ne = -nd * (xn_on - xn_off) / xn_on                            # n 側電子變化 ΔNe
+    # (d) 偏壓 V 相對 0 V 的「新增空乏層」：p 側 xp_off -> xp_on、n 側 xn_off -> xn_on，各約幾十 nm。
+    #     層內載子全部被掃光：p 側 ΔNh = −Na、n 側 ΔNe = −Nd（層外 ΔN = 0）。這是層內的真實值，不做平均。
+    d_nh_layer = -na                                                   # p 側新增層的電洞變化 (cm^-3)
+    d_ne_layer = -nd                                                   # n 側新增層的電子變化 (cm^-3)
 
-    # ---------- 步驟四：折射率變化 Δn（Drude 模型，Soref 論文的理論式）----------
+    # ---------- 步驟四：新增層的折射率變化 Δn_c（Drude 模型，Soref 論文的理論式）----------
     #   Δn = -( e²λ² / (8π²c²ε0 n) ) · [ ΔNe/m*_ce + ΔNh/m*_ch ]
     # 載子「增加」(ΔN>0) 使折射率下降；這裡載子被掃光 (ΔN<0)，所以 Δn 為正。
     lam = p["LAMBDA_PHYS_UM"] * 1e-6                                   # 波長 (m)
     k_drude = Q_E ** 2 * lam ** 2 / (8 * np.pi ** 2 * C_LIGHT ** 2 * EPS0 * p["N_SI_BULK"])
-    dn_e = -k_drude * (d_ne * 1e6) / m_ce                              # n 側（電子）的貢獻（ΔN 先換成 m^-3）
-    dn_h = -k_drude * (d_nh * 1e6) / m_ch                              # p 側（電洞）的貢獻
-    # Meep 的空乏環帶只能放「一個」折射率，所以取兩側的寬度加權平均：
-    # n 側寬度占 Na/(Na+Nd)、p 側占 Nd/(Na+Nd)（與偏壓大小無關）。
-    # 這個 Δn 已經是「相對 0 V」的平均變化，所以模擬時 OFF（0 V）不放環帶、ON 放整個寬度 w_on 的環帶。
-    dn_strip = (na * dn_e + nd * dn_h) / (na + nd)
+    dn_e_layer = -k_drude * (d_ne_layer * 1e6) / m_ce                  # n 側新增層的 Δn_c（ΔN 先換成 m^-3）
+    dn_h_layer = -k_drude * (d_nh_layer * 1e6) / m_ch                  # p 側新增層的 Δn_c
 
-    # ---------- 損耗（自由載子吸收，同樣是 Drude 模型）----------
+    # ---------- 損耗（自由載子吸收；ABSORPTION_MODEL 選 Soref 經驗式或 Drude）----------
     #   Δα = ( e³λ² / (4π²c³ε0 n) ) · [ ΔNe/(m*_ce² μe) + ΔNh/(m*_ch² μh) ]      （單位 m^-1）
-    # 載子增加 (ΔN>0) 損耗變大；載子被掃光 (ΔN<0) 損耗變小，所以空乏區的 Δα 為負。
+    # 載子減少 (ΔN<0) 損耗變小，所以新增層的 Δα_c 為負。
     k_abs = Q_E ** 3 * lam ** 2 / (4 * np.pi ** 2 * C_LIGHT ** 3 * EPS0 * p["N_SI_BULK"])
     mu_e_si, mu_h_si = mu_n * 1e-4, mu_p * 1e-4                        # 遷移率換成 m^2/(V·s)
+    model = p.get("ABSORPTION_MODEL", "soref")
+    if model not in ("soref", "drude"):
+        raise ValueError(f"ABSORPTION_MODEL 只能是 'soref' 或 'drude'，收到 {model!r}")
+    lam_scale2 = (p["LAMBDA_PHYS_UM"] / 1.55) ** 2                     # Soref 係數是 1.55 µm 的值；偏離時按 λ² 估計（自由載子吸收 ∝ λ²）
     def dalpha_cm(dne_cm3, dnh_cm3):
-        # ΔN 先換成 m^-3；結果 m^-1 再換成 cm^-1（除以 100）
+        if model == "soref":
+            # Soref & Bennett 1987 經驗式：Δα(cm^-1) = 8.5e-18·ΔNe + 6.0e-18·ΔNh（ΔN 單位 cm^-3，1.55 µm）
+            return (8.5e-18 * dne_cm3 + 6.0e-18 * dnh_cm3) * lam_scale2
+        # Drude：ΔN 先換成 m^-3；結果 m^-1 再換成 cm^-1（除以 100）
         return k_abs * (dne_cm3 * 1e6 / (m_ce ** 2 * mu_e_si) + dnh_cm3 * 1e6 / (m_ch ** 2 * mu_h_si)) / 100.0
-    da_e = dalpha_cm(d_ne, 0.0)                                        # n 側（電子）的 Δα (cm^-1)，為負
-    da_h = dalpha_cm(0.0, d_nh)                                        # p 側（電洞）的 Δα (cm^-1)，為負
-    da_strip = (na * da_e + nd * da_h) / (na + nd)                     # 與 Δn 相同的寬度加權平均
-    # 摻雜矽本身的基線吸收：把「全部載子 Nd 個電子、Na 個電洞」代進同一條式子；環的 p、n 各占一半寬度，取平均
-    a_e0, a_h0 = dalpha_cm(nd, 0.0), dalpha_cm(0.0, na)                # 電子、電洞各自的吸收 (cm^-1)
-    alpha_dope = 0.5 * (a_e0 + a_h0)                                   # 環的基線吸收（OFF 與環的其餘部分）
-    # Meep 的吸收不能是負的：空乏環帶的吸收 = 基線 + Δα，下限 0
-    alpha_depl = max(alpha_dope + da_strip, 0.0)
-    # 「新增空乏層」內的 Δn、Δα（相對 0 V，層內載子完全被掃光，ΔN = −Na 或 −Nd）：
-    # 場加權公式要的是 Δn_c(x,y) 的真實分布，所以另外留一份「層內」的值（不是上面的平均值）
-    dn_e_full = -k_drude * (-nd * 1e6) / m_ce                          # n 側新增層的 Δn（正）
-    dn_h_full = -k_drude * (-na * 1e6) / m_ch                          # p 側新增層的 Δn（正）
-    da_e_full = dalpha_cm(-nd, 0.0)                                    # n 側新增層的 Δα (cm^-1，負)
-    da_h_full = dalpha_cm(0.0, -na)                                    # p 側新增層的 Δα (cm^-1，負)
+    da_e_layer = dalpha_cm(d_ne_layer, 0.0)                            # n 側新增層的 Δα_c (cm^-1，負)
+    da_h_layer = dalpha_cm(0.0, d_nh_layer)                            # p 側新增層的 Δα_c (cm^-1，負)
+    # 摻雜矽本身的基線吸收（OFF = 0 V 的絕對損耗，OFF 與 ON 共同的背景，不是 Δα；Δα 只在新增層）：
+    # 全部載子（p 側 Na 個電洞、n 側 Nd 個電子）代進同一條式子得到 a_h_full、a_e_full；
+    # 再用「平板模態的 |E|² 加權」並「扣掉 0 V 空乏區（沒有載子）」得到模態有效值，與 Δα_eff 的定義一致。
+    # （真正的共振場要等 OFF 模擬跑完才有，所以這裡用平板模態估計；取場後 effective_from_field 會用真實場再算一次對照。）
+    a_h_full = dalpha_cm(0.0, na)                                      # p 側全部電洞的吸收 (cm^-1)
+    a_e_full = dalpha_cm(nd, 0.0)                                      # n 側全部電子的吸收 (cm^-1)
+    alpha_dope_uniform = 0.5 * (a_e_full + a_h_full)                   # 舊定義（p、n 各一半、不加權、不扣空乏區），只留來對照
+    half_w = p["W"] / 2
+    xs = np.linspace(-(half_w + p.get("EFF_MARGIN", 0.3)), half_w + p.get("EFF_MARGIN", 0.3), 2001)   # 截面位置 (µm)
+    e2_slab = slab_te_profile(p["W"], p["N_SI"], p["N_CLAD"], p["LAMBDA_PHYS_UM"], xs)
+    alpha_dope = baseline_alpha_weighted(p["R"] + xs, e2_slab, p, a_h_full, a_e_full,
+                                         xp_off * 1e6, xn_off * 1e6)   # 環的基線摻雜吸收 (cm^-1)
+    alpha_sidewall = p.get("ALPHA_SIDEWALL_DBCM", 0.0) / 4.343         # 側壁散射：dB/cm -> cm^-1（功率損耗，4.343 = 10/ln10）
 
     return dict(
         mu_p_cm2Vs=mu_p, mu_n_cm2Vs=mu_n,                              # 步驟一
-        m_ch_m0=m_ch / M0, m_ce_m0=m_ce / M0,                          # 步驟二（以 m0 為單位）
-        vbi_V=vbi, w_off_um=w_off * 1e6, w_on_um=w_on * 1e6,           # 步驟三：寬度 (µm)
-        xp_on_um=xp_on * 1e6, xn_on_um=xn_on * 1e6,
-        dNh_cm3=d_nh, dNe_cm3=d_ne,                                    # 步驟三：載子變化 (cm^-3)
-        dn_e=dn_e, dn_h=dn_h, dn_strip=dn_strip,                       # 步驟四：Δn（無因次）
-        dalpha_e_cm=da_e, dalpha_h_cm=da_h, dalpha_strip_cm=da_strip,  # 損耗變化 Δα (cm^-1)
-        alpha_dope_cm=alpha_dope, alpha_depl_cm=alpha_depl,            # 基線吸收與空乏環帶吸收 (cm^-1)
+        m_ch_m0=m_ch / M0, m_ce_m0=m_ce / M0,                          # 有效質量（定值，以 m0 為單位）
+        tau_p_s=tau_p, tau_n_s=tau_n,                                  # 步驟二：算出的動量散射時間 (s)
+        vbi_V=vbi, w_off_um=w_off * 1e6, w_on_um=w_on * 1e6,           # 步驟三：總寬度 (µm)
         xp_off_um=xp_off * 1e6, xn_off_um=xn_off * 1e6,                # 0 V 的空乏深度（新增層的內緣）
-        dn_e_full=dn_e_full, dn_h_full=dn_h_full,                      # 新增層內的 Δn（n 側、p 側）
-        dalpha_e_full_cm=da_e_full, dalpha_h_full_cm=da_h_full)        # 新增層內的 Δα (cm^-1)
+        xp_on_um=xp_on * 1e6, xn_on_um=xn_on * 1e6,                    # 偏壓下的空乏深度（新增層的外緣）
+        dNh_layer_cm3=d_nh_layer, dNe_layer_cm3=d_ne_layer,            # 新增層內的載子變化 (cm^-3)
+        dn_e_layer=dn_e_layer, dn_h_layer=dn_h_layer,                  # 步驟四：新增層內的 Δn_c（無因次）
+        dalpha_e_layer_cm=da_e_layer, dalpha_h_layer_cm=da_h_layer,    # 新增層內的 Δα_c (cm^-1)
+        absorption_model=model,                                        # 吸收所用模型（'soref' 或 'drude'）
+        a_h_full_cm=a_h_full, a_e_full_cm=a_e_full,                    # 全部載子的吸收（p 側電洞、n 側電子）(cm^-1)
+        alpha_dope_cm=alpha_dope,                                      # 基線摻雜吸收（場加權、扣 0 V 空乏區）(cm^-1)
+        alpha_dope_uniform_cm=alpha_dope_uniform,                      # 舊定義（只對照用）(cm^-1)
+        alpha_sidewall_cm=alpha_sidewall)                              # 側壁粗糙散射 (cm^-1)
 
 
 def resolve_pn_params(p):
     """
-    PN_FROM_PHYSICS=True 時，用 pn_carrier_physics 的結果取代 p 裡的 DN_DEPL、ALPHA_DOPE、ALPHA_DEPL、W_DEPL_OFF、W_DEPL_ON，
-    回傳新的 dict（不改到原本的 p）；False 時原樣回傳。可重複呼叫，結果不變。
+    PN_FROM_PHYSICS=True 時，用物理計算的基線吸收取代 p 裡的 ALPHA_DOPE，回傳新的 dict（不改到原本的 p）；
+    False 時原樣回傳。Δn_eff、Δα_eff 需要共振場，不在這裡算（見 effective_index_loss）。可重複呼叫，結果不變。
     """
     if not p.get("PN_FROM_PHYSICS", False):
         return p
-    r = pn_carrier_physics(p)
     q = dict(p)
-    q["DN_DEPL"] = r["dn_strip"]               # 空乏環帶的折射率變化
-    q["ALPHA_DOPE"] = r["alpha_dope_cm"]       # 摻雜矽的基線吸收（由摻雜、遷移率、有效質量算出）
-    q["ALPHA_DEPL"] = r["alpha_depl_cm"]       # 空乏環帶的吸收 = 基線 + Δα（下限 0）
-    q["W_DEPL_OFF"] = 0.0                      # 0 V 是 Δn 的基準，OFF 不放環帶（Δn 已是相對 0 V 的變化）
-    q["W_DEPL_ON"] = r["w_on_um"]              # 偏壓 V_REV 下的整個空乏區寬度 (µm)，平均 Δn 涵蓋這整段
+    # 環的總基線吸收 = 摻雜的自由載子吸收（Drude，場加權、扣 0 V 空乏區）+ 側壁散射 + 其他額外損耗 ALPHA_EXTRA；
+    # 每次都從物理值重算（不是在 q 上累加），所以重複呼叫結果不變
+    r = pn_carrier_physics(p)
+    q["ALPHA_DOPE"] = r["alpha_dope_cm"] + r["alpha_sidewall_cm"] + p.get("ALPHA_EXTRA", 0.0)
     return q
 
 
 def print_pn_physics(p):
-    """把四個步驟的中間結果印出來，方便你檢查每一步的數字合不合理。"""
+    """把各步驟的中間結果印出來，方便你檢查每一步的數字合不合理（Δn_eff、Δα_eff 要等模擬取出共振場後才有）。"""
     r = pn_carrier_physics(p)
     print(f"=== PN 載子物理（V_REV = {p['V_REV']} V，NA = {p['NA']:.2e}，ND = {p['ND']:.2e} cm^-3）===")
     print(f"步驟一  μp = {r['mu_p_cm2Vs']:.1f}，μn = {r['mu_n_cm2Vs']:.1f} cm^2/(V·s)")
-    print(f"步驟二  m_p = {r['m_ch_m0']:.3f} m0（τ_mp = {p['TAU_MP']:.2e} s），"
-          f"m_n = {r['m_ce_m0']:.3f} m0（τ_mn = {p['TAU_MN']:.2e} s）")
-    print(f"步驟三  Vbi = {r['vbi_V']:.3f} V；空乏區寬度 {r['w_off_um']:.4f} µm（0 V）-> {r['w_on_um']:.4f} µm"
-          f"（{p['V_REV']} V），其中 p 側 {r['xp_on_um']:.4f}、n 側 {r['xn_on_um']:.4f} µm")
-    print(f"        相對 0 V 的平均載子變化：ΔNh = {r['dNh_cm3']:.2e}，ΔNe = {r['dNe_cm3']:.2e} cm^-3"
-          f"（V = 0 時為 0；Na、Nd 是固定的摻雜）")
-    print(f"步驟四  Δn_電子 = {r['dn_e']:+.3e}，Δn_電洞 = {r['dn_h']:+.3e}，"
-          f"寬度加權平均 Δn = {r['dn_strip']:+.3e}")
-    print(f"損耗    基線吸收 α_dope = {r['alpha_dope_cm']:.2f} cm^-1（{4.343 * r['alpha_dope_cm']:.1f} dB/cm）；"
-          f"Δα_電子 = {r['dalpha_e_cm']:+.2f}，Δα_電洞 = {r['dalpha_h_cm']:+.2f}，平均 Δα = {r['dalpha_strip_cm']:+.2f} cm^-1；"
-          f"空乏環帶吸收 = {r['alpha_depl_cm']:.2f} cm^-1")
+    print(f"步驟二  τp = {r['tau_p_s']:.2e} s、τn = {r['tau_n_s']:.2e} s（由 μ 與定值有效質量 "
+          f"m_p = {r['m_ch_m0']:.2f} m0、m_n = {r['m_ce_m0']:.2f} m0 反推）")
+    print(f"步驟三  Vbi = {r['vbi_V']:.3f} V；空乏區總寬度 {r['w_off_um']:.4f} µm（0 V）-> {r['w_on_um']:.4f} µm"
+          f"（{p['V_REV']} V）")
+    print(f"        新增層：p 側 {r['xp_off_um']:.4f} -> {r['xp_on_um']:.4f} µm"
+          f"（厚 {r['xp_on_um'] - r['xp_off_um']:.4f}），n 側 {r['xn_off_um']:.4f} -> {r['xn_on_um']:.4f} µm"
+          f"（厚 {r['xn_on_um'] - r['xn_off_um']:.4f}）；層內 ΔNh = {r['dNh_layer_cm3']:.2e}，ΔNe = {r['dNe_layer_cm3']:.2e} cm^-3")
+    print(f"步驟四  新增層內 Δn_c：電洞層 {r['dn_h_layer']:+.3e}，電子層 {r['dn_e_layer']:+.3e}（層內真實值，未平均）")
+    extra = p.get("ALPHA_EXTRA", 0.0)
+    total = r["alpha_dope_cm"] + r["alpha_sidewall_cm"] + extra
+    if r["absorption_model"] == "soref":
+        print("損耗    吸收模型：Soref 經驗式（Δα = 8.5e-18·ΔNe + 6.0e-18·ΔNh）；步驟一、二的 μ、τ 在此模型下不影響吸收")
+    else:
+        print("損耗    吸收模型：Drude（由 μ、m* 算）")
+    print(f"損耗    摻雜基線吸收 {r['alpha_dope_cm']:.2f} cm^-1（{4.343 * r['alpha_dope_cm']:.1f} dB/cm；"
+          f"平板模態場加權、扣掉 0 V 空乏區；舊定義 50/50 平均 = {r['alpha_dope_uniform_cm']:.2f}）")
+    print(f"        + 側壁散射 {r['alpha_sidewall_cm']:.2f} cm^-1（{p.get('ALPHA_SIDEWALL_DBCM', 0.0):.2f} dB/cm）"
+          f" + 其他 ALPHA_EXTRA {extra:.2f} cm^-1 = 環的總基線吸收 {total:.2f} cm^-1（{4.343 * total:.1f} dB/cm）")
+    print(f"        新增層內 Δα_c：電洞層 {r['dalpha_h_layer_cm']:+.2f}，電子層 {r['dalpha_e_layer_cm']:+.2f} cm^-1")
+    print("後續    Δn_eff、Δα_eff = 以 OFF 共振場 |E|² 對 Δn_c、Δα_c 加權平均（模擬中取場後計算，結果放在回傳的 metrics）")
 
 
 # ============================================================
 # 2. 幾何與材料
 # ============================================================
+def bus_width(p):
+    """直波導（匯流排）的寬度 (µm)：PARAMS 的 W_BUS；沒設（None 或不存在）就等於環寬 W。"""
+    wb = p.get("W_BUS")
+    return p["W"] if wb is None else wb
+
+
 def cell_geometry(p):
     """回傳 (直波導 y 位置, 計算區域寬 sx, 高 sy)。環的圓心放在 (0, 0)。"""
-    # 直波導中心到環中心的距離 = R + W/2 (環外緣) + GAP + W/2 (直波導半寬)
-    bus_y = -(p["R"] + p["W"] + p["GAP"])
+    wb = bus_width(p)                                   # 直波導寬
+    # 直波導中心到環中心的距離 = R + W/2 (環外緣) + GAP + Wb/2 (直波導半寬)；Wb = W 時與舊公式 R + W + GAP 相同
+    bus_y = -(p["R"] + p["W"] / 2 + p["GAP"] + wb / 2)
     # sx（計算區寬）= 環直徑 2R + 6.0 µm：左右各留 3 µm，放 PML（DPML）、光源與監測器（各距 PML 內緣 0.5 µm）
     #   與足夠的直波導長度，讓光源與監測器離環的耦合區夠遠。
     sx = 2 * p["R"] + 6.0
     # sy（計算區高）：以環心為中心上下對稱，涵蓋直波導（bus_y 加半個波導寬）、PML（DPML）
     #   以及再多 0.5 µm 的餘裕；乘 2 是因為上下對稱（上方空白區用來容納環的上緣與 PML）。
-    sy = 2 * (abs(bus_y) + p["W"] / 2 + p["DPML"] + 0.5)
+    sy = 2 * (abs(bus_y) + wb / 2 + p["DPML"] + 0.5)
     return bus_y, sx, sy
 
 
@@ -308,60 +394,71 @@ def si_medium(n0, dn=0.0, dalpha_cm=0.0, wvl=1.55):
     return mp.Medium(index=n, D_conductivity=sigma)
 
 
-def depletion_medium(p):
-    """空乏區的材料：折射率比摻雜矽高 DN_DEPL；吸收 = ALPHA_DEPL（載子被掃光所以比 ALPHA_DOPE 小，最低 0）。"""
-    return si_medium(p["N_SI"], p["DN_DEPL"], max(p.get("ALPHA_DEPL", 0.0), 0.0))
-
-
-def depletion_edges(p, depl_width):
-    """
-    空乏環帶的內、外半徑 (µm)：以接面 (R + X_JUNC) 為中心、寬度 depl_width，
-    並夾在環的內外緣之間（空乏區不可能超出波導）。寬度為 0 或被夾到沒有厚度時回傳 None。
-    """
-    r_in, r_out = p["R"] - p["W"] / 2, p["R"] + p["W"] / 2       # 環的內緣、外緣半徑 (µm)
-    r_junc = p["R"] + p["X_JUNC"]                                 # 接面半徑 = 中心線半徑 + 徑向偏移 X_JUNC
-    d_in = max(r_junc - depl_width / 2, r_in)                     # 空乏區內緣：接面往內退半個寬度，但不超出環內緣
-    d_out = min(r_junc + depl_width / 2, r_out)                   # 空乏區外緣：接面往外進半個寬度，但不超出環外緣
-    return (d_in, d_out) if (depl_width > 0 and d_out > d_in) else None
-
-
-def build_geometry(p, with_ring, ring_medium, depl_width=0.0):
+def build_geometry(p, with_ring, ring_medium):
     """
     建立幾何物件清單：直波導，以及（選擇性）環。
-    depl_width > 0 時（PN 模式），在環內加一圈空乏環帶，其材料為 depletion_medium。
+    環整圈用同一種材料 ring_medium（PN 的效果已換算成有效折射率／吸收，不再在環內畫空乏環帶）。
     """
     bus_y, _, _ = cell_geometry(p)
     clad = mp.Medium(index=p["N_CLAD"])         # 包覆層（用來把環的內圓挖空）
     bus_medium = mp.Medium(index=p["N_SI"])     # 直波導不受電壓影響，也沒有摻雜吸收，用原本的矽（無損耗）
 
     # 直波導：沿 x 方向無限延伸（會一路延伸進 PML，避免邊界反射）
-    geometry = [mp.Block(size=mp.Vector3(mp.inf, p["W"], mp.inf),
+    geometry = [mp.Block(size=mp.Vector3(mp.inf, bus_width(p), mp.inf),    # 直波導寬 = W_BUS（沒設就是 W）
                          center=mp.Vector3(0, bus_y),
                          material=bus_medium)]
 
     if with_ring:
         # 環 = 外圓（矽）減去內圓（包覆層）。後放的物件會蓋過先放的。
-        geometry += [mp.Cylinder(radius=p["R"] + p["W"] / 2, material=ring_medium)]
-        edges = depletion_edges(p, depl_width)
-        if edges is not None:
-            d_in, d_out = edges
-            # 先蓋一個「空乏材料」的外圓，再用「環材料」的內圓把 d_in 以內還原，
-            # 剩下 d_in 到 d_out 之間就是空乏環帶
-            geometry += [mp.Cylinder(radius=d_out, material=depletion_medium(p)),
-                         mp.Cylinder(radius=d_in, material=ring_medium)]
-        geometry += [mp.Cylinder(radius=p["R"] - p["W"] / 2, material=clad)]
+        # RING_DX：環心沿 x 的平移 (µm)，預設 0。只給診斷用（平移半個像素可改變環相對網格的對齊，檢查格點造成的假象）；
+        #   沿 x 平移不改變 gap。
+        c = mp.Vector3(p.get("RING_DX", 0.0), 0)
+        geometry += [mp.Cylinder(radius=p["R"] + p["W"] / 2, center=c, material=ring_medium)]
+        geometry += [mp.Cylinder(radius=p["R"] - p["W"] / 2, center=c, material=clad)]
     return geometry
 
 
 # ============================================================
-# 3. 跑一次模擬，回傳各頻率的穿透功率
+# 3a. 取 DFT 區域的座標與權重（各 Meep 版本 API 不同，依序嘗試）
+# ============================================================
+def dft_region_metadata(sim, dft, center, size):
+    """
+    取得 DFT 記錄區域的格點座標 xs、ys（一維）與積分權重 ws（∑ f·w ≈ ∬ f dA）。
+    不同 Meep 版本的 API 不一樣（實測：你的版本 get_array_metadata 不接受 dft 參數，也沒有 get_dft_array_metadata；
+    Meep 文件說明較新版本已把 get_dft_array_metadata 併入 get_array_metadata，改用 dft_cell 參數），
+    所以依序嘗試：
+      1. sim.get_array_metadata(dft_cell=...)         （較新版：get_dft_array_metadata 已併入這裡）
+      2. sim.get_dft_array_metadata(dft=...)          （較舊版）
+      3. sim.get_array_metadata(dft=...)              （部分版本）
+      4. sim.get_array_metadata(center=, size=)       （所有版本都有；DFT 的 where 區域與 get_array 的區域用同一套格點，
+                                                       之後會檢查它與 Ez 的形狀是否一致，不一致就報錯）
+    都失敗時，錯誤訊息會列出你的 Meep 版本與可用的 metadata 相關函式，方便對症修正。
+    """
+    attempts = [lambda: sim.get_array_metadata(dft_cell=dft)]
+    if hasattr(sim, "get_dft_array_metadata"):
+        attempts.append(lambda: sim.get_dft_array_metadata(dft=dft))
+    attempts.append(lambda: sim.get_array_metadata(dft=dft))
+    attempts.append(lambda: sim.get_array_metadata(center=center, size=size))
+    errors = []
+    for k, fn in enumerate(attempts):
+        try:
+            xs, ys, _zs, ws = fn()                         # 回傳 (x, y, z, w)
+            return np.asarray(xs), np.asarray(ys), np.asarray(ws)
+        except Exception as e:                             # noqa: BLE001（這個版本不支援就換下一種）
+            errors.append(f"方法{k + 1}: {type(e).__name__}: {e}")
+    names = [n for n in dir(sim) if "metadata" in n or "dft" in n.lower()]
+    raise RuntimeError(f"取不到 DFT 區域的座標。Meep 版本 {getattr(mp, '__version__', '?')}；"
+                       f"可用的相關函式 {names}；嘗試結果 {errors}")
+
+
+# ============================================================
+# 3b. 跑一次模擬，回傳各頻率的穿透功率
 # ============================================================
 def run_spectrum(p, with_ring, ring_medium=None, want_eps=False, want_harminv=False,
-                 depl_width=0.0, field_wvl_um=None, fields_out=None):
+                 field_wvl_um=None, fields_out=None):
     """
     with_ring=False -> 參考模擬（只有直波導）
     with_ring=True  -> 有環，環的（摻雜矽）材料由 ring_medium 決定
-    depl_width      -> 空乏區寬度 (µm)；OFF 與 ON 的差別就在這（OFF 窄、ON 寬）
     want_harminv=True 且有環時，會在環內放一個 Harminv 監測點，直接由時域的衰減量出 Q。
     field_wvl_um、fields_out：兩個都給（且有環）時，另外在環附近的方形區域記錄波長 field_wvl_um 的
         Ez 頻域場（DFT），把 x、y 座標、積分權重 w、複數場 Ez 放進 fields_out 這個 dict（見 effective_index_loss）。
@@ -386,11 +483,11 @@ def run_spectrum(p, with_ring, ring_medium=None, want_eps=False, want_harminv=Fa
     sources = [mp.Source(mp.GaussianSource(fcen, fwidth=src_fwidth),
                          component=mp.Ez,
                          center=mp.Vector3(src_x, bus_y),
-                         size=mp.Vector3(0, p["W"]))]        # 光源沿 y 鋪開，長度 = 波導寬 W，只激發波導內
+                         size=mp.Vector3(0, bus_width(p)))]  # 光源沿 y 鋪開，長度 = 直波導寬（W_BUS），只激發波導內
 
     sim = mp.Simulation(
         cell_size=mp.Vector3(sx, sy),
-        geometry=build_geometry(p, with_ring, ring_medium, depl_width),
+        geometry=build_geometry(p, with_ring, ring_medium),
         sources=sources,
         boundary_layers=[mp.PML(p["DPML"])],
         resolution=p["RESOLUTION"],
@@ -403,7 +500,7 @@ def run_spectrum(p, with_ring, ring_medium=None, want_eps=False, want_harminv=Fa
     through = sim.add_flux(
         fcen, df, p["NFREQ"],
         mp.FluxRegion(center=mp.Vector3(mon_x, bus_y),
-                      size=mp.Vector3(0, 3 * p["W"])))   # 監測線長 3W：包住波導與兩側的消逝場，才收得到全部功率
+                      size=mp.Vector3(0, 3 * bus_width(p))))   # 監測線長 3 倍直波導寬：包住波導與兩側的消逝場，才收得到全部功率
 
     # --- 決定「什麼時候可以停」---
     # 有環：看環裡的場衰減完（共振光要等它漏光漏完，Q 越高越久）
@@ -435,9 +532,18 @@ def run_spectrum(p, with_ring, ring_medium=None, want_eps=False, want_harminv=Fa
     field_dft = None
     if field_wvl_um is not None and fields_out is not None and with_ring:
         half = p["R"] + p["W"] / 2 + p.get("EFF_MARGIN", 0.3)      # 方形區域的半邊長：包住環與外側的消逝場
-        field_dft = sim.add_dft_fields([mp.Ez], 1.0 / field_wvl_um, 0, 1,    # (分量, 最小頻率, 最大頻率, 頻率點數)：只記一個頻率
-                                       where=mp.Volume(center=mp.Vector3(0, 0),   # 環的圓心在原點
-                                                       size=mp.Vector3(2 * half, 2 * half)))
+        dft_center, dft_size = mp.Vector3(0, 0), mp.Vector3(2 * half, 2 * half)   # 環的圓心在原點的方形區域
+        field_dft = sim.add_dft_fields([mp.Ez], 1.0 / field_wvl_um, 0, 1,    # (分量, 中心頻率 fcen, 頻寬 df, 頻率點數 nfreq)：df=0、nfreq=1 即只記 fcen 這一個頻率
+                                       where=mp.Volume(center=dft_center, size=dft_size))
+        # 座標與權重只和網格有關、與場的數值無關，所以在 sim.run 之前就先取：這個步驟若因 Meep 版本不同而失敗，
+        # 馬上就報錯，不會等模擬跑完才發現（一次模擬要跑十幾分鐘）。
+        # 第一次失敗可能只是網格還沒建好，所以先 init_sim() 再試一次；仍失敗就直接報錯。
+        try:
+            dft_meta = dft_region_metadata(sim, field_dft, dft_center, dft_size)
+        except Exception:                                  # noqa: BLE001
+            if hasattr(sim, "init_sim"):
+                sim.init_sim()
+            dft_meta = dft_region_metadata(sim, field_dft, dft_center, dft_size)
 
     # stop_when_fields_decayed(dt, 分量, 位置, 衰減比例)：每隔 dt = 50 個時間單位檢查一次，
     # 該位置的 Ez 振幅衰減到「峰值的 DECAY 倍」以下就停止（光源關掉之後才開始計）。
@@ -449,12 +555,19 @@ def run_spectrum(p, with_ring, ring_medium=None, want_eps=False, want_harminv=Fa
 
     # 取出 DFT 場（使用 MPI 時這兩個呼叫是「集體操作」，每個 rank 都要呼叫，且每個 rank 都會拿到完整陣列）
     if field_dft is not None:
-        # get_array_metadata 回傳這塊 DFT 區域的格點座標 x、y（一維）與積分權重 w（二維，∑ f·w ≈ ∬ f dA，邊界格點權重較小）
-        xs, ys, _zs, ws = sim.get_array_metadata(dft=field_dft)
+        # 取這塊 DFT 區域的格點座標 x、y（一維）與積分權重 w（二維，∑ f·w ≈ ∬ f dA，邊界格點權重較小）。
+        xs, ys, ws = dft_meta                                # 已在 sim.run 之前取好
         # get_dft_array(DFT 物件, 分量, 第幾個頻率)：回傳該頻率的複數場，形狀 (len(xs), len(ys))；
         # Meep 已把 Yee 格上錯開半格的場內插到格點中心，所以座標與 Ez 的陣列互相對齊
         ez = sim.get_dft_array(field_dft, mp.Ez, 0)
-        fields_out.update(x=np.asarray(xs), y=np.asarray(ys), w=np.asarray(ws), Ez=np.asarray(ez))
+        xs, ys, ws, ez = np.asarray(xs), np.asarray(ys), np.asarray(ws), np.asarray(ez)
+        # 不同 Meep 版本的權重 w 可能是一維（攤平）或多一個長度 1 的 z 維度：統一成與 Ez 相同的 (nx, ny)
+        if ws.shape != ez.shape and ws.size == ez.size:
+            ws = ws.reshape(ez.shape)
+        # 檢查：座標長度必須對得上場的形狀，否則 effective_from_field 的 meshgrid 會錯位（寧可報錯也不要算出錯的數字）
+        if ez.shape != (len(xs), len(ys)) or ws.shape != ez.shape:
+            raise ValueError(f"DFT 場的形狀與座標不一致：Ez {ez.shape}、w {ws.shape}、x {len(xs)}、y {len(ys)}")
+        fields_out.update(x=xs, y=ys, w=ws, Ez=ez)
 
     # 取出介電常數分布，用來畫 2D 結構圖
     eps = None
@@ -528,7 +641,7 @@ def fit_dip(wvl, T, m):
     注意：Q_err 只反映雜訊的隨機部分，漣漪造成的系統偏差不在內。
     """
     bad = dict(lam0=np.nan, fwhm=np.nan, Q=np.nan, ER=np.nan, Q_err=np.nan,
-               rms=np.nan, x=None, y=None)
+               rms=np.nan, x=None, y=None, model=None)
     if not HAVE_SCIPY:
         return bad
 
@@ -565,7 +678,9 @@ def fit_dip(wvl, T, m):
     return dict(lam0=lam0_fit, fwhm=fwhm, Q=lam0_fit / fwhm,
                 ER=10 * np.log10(t0 / t_min), Q_err=float(err),
                 rms=float(np.sqrt(np.mean(resid ** 2))),
-                x=lam0 + x_nm * 1e-3, y=lorentz_dip(x_nm, *popt))
+                x=lam0 + x_nm * 1e-3, y=lorentz_dip(x_nm, *popt),
+                # 擬合參數（給 modulator_metrics 在連續波長上重建 T）：(基線 t0, 深度 a, 中心 λ0 (µm), 半高寬 (µm))
+                model=(float(t0), float(a), float(lam0_fit), float(fwhm)))
 
 
 def pick_harminv_mode(modes, lam0_um, tol_um=5e-4):   # tol_um = 容許誤差 (µm)，5e-4 µm = 0.5 nm
@@ -590,18 +705,64 @@ def isolate_main_dip(wvl, T_off, T_on, half_width_um):
     return wvl[keep], T_off[keep], T_on[keep]
 
 
-def modulator_metrics(wvl, T_off, T_on):
+FIT_RMS_MAX = 0.01      # 洛倫茲擬合殘差 rms 上限：超過就不信任擬合，改用離散取樣點算指標（實測乾淨的單一共振 rms ≈ 0.002）
+
+
+def _laser_metrics(lam, T_off, T_on, il_max_db):
     """
-    把雷射放在「OFF 與 ON 差最大」的波長 λ_L，算調變器指標：
-      OMA = |T_on - T_off|        調變振幅（越大越好）
-      ER  = 10log10(亮/暗)         調變消光比 (dB)
-      IL  = -10log10(亮)           插入損耗 (dB)（越小越好）
+    在給定的波長點上算兩種雷射位置的指標（lam 可以是取樣點，也可以是擬合後的細網格）：
+      (a) 雷射放在 |T_on − T_off| 最大處（= OMA 最大）：ER_mod、IL、OMA
+      (b) 雷射放在「亮態 ≥ 10^(−IL上限/10)」的波長中，亮/暗比最大處：ER_IL、IL_at_ER_IL
     """
-    k = int(np.argmax(np.abs(T_on - T_off)))
-    bright, dark = max(T_on[k], T_off[k]), min(T_on[k], T_off[k])
-    return dict(lam_L=wvl[k], OMA=bright - dark,
-                ER_mod=10 * np.log10(bright / max(dark, 1e-12)),
-                IL=-10 * np.log10(max(bright, 1e-12)))
+    t_off, t_on = np.maximum(T_off, 1e-12), np.maximum(T_on, 1e-12)   # 擬合曲線可能略小於 0，夾到 1e-12 避免 log 出錯
+    bright, dark = np.maximum(t_off, t_on), np.minimum(t_off, t_on)
+    k = int(np.argmax(np.abs(t_on - t_off)))
+    out = dict(lam_L=lam[k], ER_mod=10 * np.log10(bright[k] / dark[k]),
+               IL=-10 * np.log10(bright[k]), OMA=float(abs(t_on[k] - t_off[k])))
+    ok = bright >= 10 ** (-il_max_db / 10)                  # 亮態的插入損耗不超過上限的波長
+    if ok.any():
+        ratio = np.where(ok, bright / dark, -np.inf)
+        j = int(np.argmax(ratio))
+        out.update(lam_L_IL=lam[j], ER_IL=10 * np.log10(ratio[j]), IL_at_ER_IL=-10 * np.log10(bright[j]))
+    else:
+        out.update(lam_L_IL=np.nan, ER_IL=np.nan, IL_at_ER_IL=np.nan)
+    return out
+
+
+def modulator_metrics(wvl, T_off, T_on, fit_off=None, fit_on=None, il_max_db=3.0):
+    """
+    調變器指標（雷射固定在某個波長 λ_L，OFF/ON 兩態的穿透率當成 0/1 兩個位準）：
+      ER  = 10log10(亮/暗)   調變消光比 (dB)
+      IL  = -10log10(亮)     插入損耗 (dB)
+      OMA = |T_on − T_off|   光調變振幅（以輸入功率歸一化）
+    兩種雷射位置：
+      ER_mod：放在 |ΔT| 最大處（OMA 最大，舊版的定義）
+      ER_IL ：在 IL ≤ il_max_db 的波長中，取 ER 最大處（文獻常見的「ER 搭配 IL」報法）
+
+    為什麼要用擬合：|ΔT| 在最大值附近非常平，但 ER 對雷射位置極敏感（R=2.5、gap 0.40 實測：
+    雷射差 2 pm，ER 由 8.7 變 9.9 dB），只在 5 pm 一點的取樣點上取 argmax，ER 會隨取樣網格在 8.7~11.3 dB 間跳。
+    全通環的凹谷是嚴格的洛倫茲形，所以 OFF、ON 各用 fit_dip 擬合後，在 0.01 pm 級的細網格上重建 T 再算。
+    任一擬合失敗或殘差 rms > FIT_RMS_MAX 時，退回離散取樣點（method='discrete'）。
+    ER_raw 永遠是離散取樣點、ER_mod 定義的舊值，只供對照。
+    """
+    raw = _laser_metrics(wvl, T_off, T_on, il_max_db)
+    good = all(f is not None and f.get("model") is not None and np.isfinite(f.get("rms", np.nan))
+               and f["rms"] <= FIT_RMS_MAX for f in (fit_off, fit_on))
+    if good:
+        (t0a, aa, la, ga), (t0b, ab, lb, gb) = fit_off["model"], fit_on["model"]
+        lo = min(la, lb) - 5 * max(ga, gb)                  # 細網格範圍：兩個凹谷外各 5 倍半高寬
+        hi = max(la, lb) + 5 * max(ga, gb)
+        step = min(ga, gb) / 2000                           # 取樣間隔 = 半高寬的 1/2000（約 0.03 pm），遠細於 ER 的變化尺度
+        lam = np.arange(lo, hi, step)
+        to = t0a - aa / (1 + ((lam - la) / (ga / 2)) ** 2)
+        tn = t0b - ab / (1 + ((lam - lb) / (gb / 2)) ** 2)
+        out = _laser_metrics(lam, to, tn, il_max_db)
+        out["method"] = "fit"
+    else:
+        out = dict(raw, method="discrete")
+    out["ER_raw"] = raw["ER_mod"]
+    out["il_max_db"] = il_max_db
+    return out
 
 
 def phase_efficiency(shift_um, lam0_um, p):
@@ -636,14 +797,15 @@ def phase_efficiency(shift_um, lam0_um, p):
 #
 # 2D 模型怎麼對應這個公式（重點）：
 #   - 公式裡的 S 是「垂直於傳播方向」的截面。我們的 Meep 是 2D，模擬平面 (x,y) 就是環的「俯視圖」，
-#     光沿著環的角度方向 φ 傳播，垂直於傳播方向的截面只剩「徑向 r」這一條線（垂直方向 z 被等效折射率 N_SI 吸收掉了）。
+#     光沿著環的角度方向 φ 傳播，垂直於傳播方向的截面只剩「徑向 r」這一條線（文獻公式的 y＝垂直方向被等效折射率 N_SI 吸收掉了；
+#     注意文獻的 z 是傳播方向、x 是橫向，Meep 的 (x,y) 是俯視圖＝文獻的 x–z 平面，Meep 的 y 不是文獻的 y）。
 #   - 環上摻雜沿 φ 均勻，共振場 |E|² 沿 φ 也近似均勻（駐波的節點會讓 |E|² 隨 φ 起伏，
 #     但 Δn_c 只依賴 r，分子分母的 φ 起伏相消），所以做法是：
-#     對「環的環形區域」的每個格點取 |Ez|²，用 Meep 給的面積權重 w 積分（∬ dA = r dr dφ），
-#     得到的結果等於「以 r 為權重的徑向加權平均」。
+#     對「環的環形區域」的每個格點取 |Ez|²，把 Meep 給的面積權重 w（≈ r dr dφ）除以 r 換成截面的線元 dr dφ
+#     （截面是 dr × 垂直方向，沒有 r 因子），對 φ 加總就是沿環各截面的平均。
 #   - 2D 的「電場」只有 Ez 一個分量（光源是 Ez，TM 偏振），所以 |E|² = |Ez|²。
-#   - 限制：Δn_c 是體材矽的值，沒有 3D 的垂直重疊；所以 Δn_eff 是「2D 等效折射率變化」，
-#     若要換成真實波導的 Δn_eff，還要再乘垂直方向光場落在矽裡的比例（本程式沒有做）。
+#   - 壓縮 y：假設 E(x,y) = E_x(x)·E_y(y)，且 Δn_c 在矽厚度內只隨 x 變，則垂直積分在分子分母各出現一次、互相消掉，
+#     只剩分母多出「垂直模態落在矽外的那部分」：Δn_eff(3D) = Γ_y × Δn_eff(2D 計算值)。Γ_y 由參數 GAMMA_Y 給（預設 1.0 = 不修正）。
 
 def effective_from_field(p, x, y, w, ez, lam0_um, phys, bus_y):
     """
@@ -653,7 +815,7 @@ def effective_from_field(p, x, y, w, ez, lam0_um, phys, bus_y):
     w       : 積分權重（二維，形狀 (len(x), len(y))，∑ f·w ≈ ∬ f dA）
     ez      : 共振頻率的複數 Ez（二維，形狀同 w）
     lam0_um : 共振波長 (µm)，只用來換算位移
-    phys    : pn_carrier_physics(p) 的結果（取空乏深度與完整空乏層的 Δn、Δα）
+    phys    : pn_carrier_physics(p) 的結果（取新增層的位置，與層內的 Δn_c、Δα_c）
     bus_y   : 直波導中心的 y 座標（用來把直波導的格點剔除）
     回傳 dict：dn_eff、dalpha_eff_cm、gamma_p、gamma_n、shift_pert_nm、shift_pert_eps_nm、E2_in_ring。
     """
@@ -664,8 +826,13 @@ def effective_from_field(p, x, y, w, ez, lam0_um, phys, bus_y):
     # --- 積分範圍：環形區域，剔除直波導的格點 ---
     half_w, margin = p["W"] / 2, p.get("EFF_MARGIN", 0.3)
     in_annulus = np.abs(r - p["R"]) <= half_w + margin  # 環的內外緣各外擴 margin
-    in_bus = np.abs(Y - bus_y) <= half_w                # 直波導內的格點不屬於環
-    weight = w * in_annulus * (~in_bus)                 # 積分權重（範圍外為 0）
+    # 剔除直波導與它附近的格點：離直波導上緣 EFF_EXCLUDE_BUS 以內（含直波導本身）都不算，
+    # 避免直波導的行進波與消逝場混進環的 |E|²（見 PARAMS 的 EFF_EXCLUDE_BUS）
+    near_bus = Y <= bus_y + bus_width(p) / 2 + p.get("EFF_EXCLUDE_BUS", 1.0)   # 直波導上緣 = bus_y + 直波導半寬
+    # 論文公式的 ∬ dx dy 是「垂直於傳播方向的截面」：環上對應徑向 r 與垂直方向，線元是 dr，不含 r。
+    # Meep 給的權重 w 是面積元（≈ r dr dφ），所以除以 r 換成 dr dφ（再對 φ 加總 = 對沿環各截面取平均）。
+    # 不除的話多了一個 r 因子（把截面積分變成環形面積積分），對稱時影響很小，但接面偏離中心線時會偏。
+    weight = (w / np.maximum(r, 1e-9)) * in_annulus * (~near_bus)   # 積分權重（範圍外為 0）
     denom = np.sum(e2 * weight)                         # 分母 ∬|E|² dA
     if not np.isfinite(denom) or denom <= 0:
         raise ValueError("場加權積分的分母為 0（區域內沒有場）")
@@ -678,8 +845,9 @@ def effective_from_field(p, x, y, w, ez, lam0_um, phys, bus_y):
     n_layer = (r > rj + phys["xn_off_um"]) & (r <= rj + phys["xn_on_um"])    # n 側新增層
     in_si = np.abs(r - p["R"]) <= half_w                # 只有矽裡才有載子（空乏層超出環寬的部分沒有材料）
     p_layer, n_layer = p_layer & in_si, n_layer & in_si
-    dn_c = np.where(p_layer, phys["dn_h_full"], 0.0) + np.where(n_layer, phys["dn_e_full"], 0.0)
-    da_c = np.where(p_layer, phys["dalpha_h_full_cm"], 0.0) + np.where(n_layer, phys["dalpha_e_full_cm"], 0.0)
+    gy = p.get("GAMMA_Y", 1.0)                        # 垂直方向的重疊因子（2D 模擬看不到，見 PARAMS 的 GAMMA_Y）
+    dn_c = gy * (np.where(p_layer, phys["dn_h_layer"], 0.0) + np.where(n_layer, phys["dn_e_layer"], 0.0))
+    da_c = gy * (np.where(p_layer, phys["dalpha_h_layer_cm"], 0.0) + np.where(n_layer, phys["dalpha_e_layer_cm"], 0.0))
 
     # --- 兩條公式 ---
     dn_eff = np.sum(dn_c * e2 * weight) / denom         # Δn_eff（無因次）
@@ -691,7 +859,11 @@ def effective_from_field(p, x, y, w, ez, lam0_um, phys, bus_y):
     # (b) 嚴格的一階微擾：Δλ/λ = ∬ n·Δn·|E|² / ∬ n²·|E|²（用實際的 n(r)，不需要 n_g）
     n_loc = np.where(in_si, p["N_SI"], p["N_CLAD"])     # 每個格點的折射率（環內矽、環外包覆層）
     shift_b = lam0_um * np.sum(n_loc * dn_c * e2 * weight) / np.sum(n_loc ** 2 * e2 * weight) * 1e3  # nm
+    # --- 基線摻雜吸收：用「真實的 OFF 共振場」算一次（和 pn_carrier_physics 用平板模態估的值對照）---
+    alpha_base_field = baseline_alpha_weighted(r, e2 * weight, p, phys["a_h_full_cm"], phys["a_e_full_cm"],
+                                               phys["xp_off_um"], phys["xn_off_um"])
     return dict(dn_eff=float(dn_eff), dalpha_eff_cm=float(da_eff),
+                alpha_base_field_cm=float(alpha_base_field),            # 真實場算的基線摻雜吸收 (cm^-1)
                 gamma_p=float(np.sum(p_layer * e2 * weight) / denom),    # 光場落在 p 側新增層的比例
                 gamma_n=float(np.sum(n_layer * e2 * weight) / denom),    # 光場落在 n 側新增層的比例
                 shift_pert_nm=float(shift_a), shift_pert_eps_nm=float(shift_b))
@@ -699,16 +871,17 @@ def effective_from_field(p, x, y, w, ez, lam0_um, phys, bus_y):
 
 def effective_index_loss(p, lam0_um):
     """
-    跑一次 OFF 狀態的模擬，在共振波長 lam0_um 取出 Ez 頻域場，再呼叫 effective_from_field。
-    p 必須是 resolve_pn_params 之後的參數（要有 V_REV、NA、ND 等）。回傳 dict（失敗時由呼叫者處理）。
+    跑一次 OFF 狀態的模擬，在共振波長 lam0_um 取出 Ez 頻域場，再呼叫 effective_from_field，
+    得到 Δn_eff、Δα_eff（以及 gamma_p、gamma_n 與位移估計）。
+    PN_FROM_PHYSICS=False 時不取場，直接回傳手動填的 DN_EFF、DALPHA_EFF。
+    取場是 Meep 的集體操作，所有 MPI rank 都要呼叫。
     """
     if not p.get("PN_FROM_PHYSICS", False):
-        raise ValueError("場加權公式需要 PN_FROM_PHYSICS=True（要有空乏層的位置與完整層內的 Δn、Δα）")
+        return dict(dn_eff=float(p["DN_EFF"]), dalpha_eff_cm=float(p["DALPHA_EFF"]))
     phys = pn_carrier_physics(p)
-    ring_medium = si_medium(p["N_SI"], 0.0, p["ALPHA_DOPE"])        # OFF 的環材料（與 _simulate_once 相同）
+    ring_medium = si_medium(p["N_SI"], 0.0, p["ALPHA_DOPE"])        # OFF 的環材料
     fields = {}
-    run_spectrum(p, True, ring_medium, depl_width=p["W_DEPL_OFF"],  # OFF 的幾何
-                 field_wvl_um=lam0_um, fields_out=fields)
+    run_spectrum(p, True, ring_medium, field_wvl_um=lam0_um, fields_out=fields)
     bus_y, _, _ = cell_geometry(p)
     return effective_from_field(p, fields["x"], fields["y"], fields["w"], fields["Ez"],
                                 lam0_um, phys, bus_y)
@@ -852,7 +1025,7 @@ def adjust_for_retry(p, wvl, T_off, T_on, c_off, c_on):
 # ============================================================
 # 5. 畫圖
 # ============================================================
-def plot_structure(eps, p, filename="mrm_structure.png"):
+def plot_structure(eps, p, eff=None, filename="mrm_structure.png"):
     """畫 2D 結構平面圖：顏色越深 = 折射率越高（矽）。"""
     bus_y, sx, sy = cell_geometry(p)
     fig, ax = plt.subplots(figsize=(7, 6))                   # 圖的大小（英吋）；存檔時 dpi=200，所以約 1400x1200 像素
@@ -900,31 +1073,33 @@ def plot_structure(eps, p, filename="mrm_structure.png"):
                 ha="center", va="center", fontsize=9, bbox=box,
                 arrowprops=dict(arrowstyle="->", color="black", lw=0.8))
 
-    # 空乏區只有幾十 nm 厚、折射率差只有 0.001 左右，在介電常數圖上看不出來，
-    # 所以用圓弧畫出接面（虛線）與 OFF、ON 的空乏區邊界（細線、點線）
+    # 新增空乏層只有幾十 nm 厚、折射率差只有 0.001 左右，在介電常數圖上看不出來，
+    # 所以用圓弧畫出接面（虛線）與新增層的四條邊界（PN_FROM_PHYSICS=True 時才有層的位置）
     th = np.linspace(0, 2 * np.pi, 400)
-    ax.plot((R + p["X_JUNC"]) * np.cos(th), (R + p["X_JUNC"]) * np.sin(th),
-            color="tab:purple", ls="--", lw=1.0, label="pn junction")
-    for wd, ls, nm in ((p["W_DEPL_OFF"], "-", "depletion OFF"), (p["W_DEPL_ON"], ":", "depletion ON")):
-        e = depletion_edges(p, wd)
-        if e is not None:
-            for k, rr in enumerate(e):                 # 內、外兩條邊界；只在第一條加圖例
-                ax.plot(rr * np.cos(th), rr * np.sin(th), color="tab:cyan", ls=ls, lw=0.9,
-                        label=nm if k == 0 else None)
+    rj = R + p["X_JUNC"]
+    ax.plot(rj * np.cos(th), rj * np.sin(th), color="tab:purple", ls="--", lw=1.0, label="pn junction")
+    if p.get("PN_FROM_PHYSICS", False):
+        ph = pn_carrier_physics(p)
+        # 四條邊界：p 側 rj−xp_on、rj−xp_off；n 側 rj+xn_off、rj+xn_on（兩條之間就是新增層）
+        for k, rr in enumerate((rj - ph["xp_on_um"], rj - ph["xp_off_um"], rj + ph["xn_off_um"], rj + ph["xn_on_um"])):
+            ax.plot(rr * np.cos(th), rr * np.sin(th), color="tab:cyan", ls=":", lw=0.9,
+                    label="new depletion layer" if k == 0 else None)
     # 內側（環中央的白色區）標 p，外側（環外的白色背景）標 n，不蓋在黑色的矽上
     ax.text(-(R - W / 2) + 0.15, 0.0, "p", color="tab:purple", fontsize=13,
             fontweight="bold", ha="left", va="center")
     ax.text(R + W / 2 + 0.15, 0.0, "n", color="tab:purple", fontsize=13,
             fontweight="bold", ha="left", va="center")
     # PN 參數：放左下角的空白處
-    pn_info = (f"PN depletion: {p['W_DEPL_OFF']:.3f} → {p['W_DEPL_ON']:.3f} µm (OFF → ON)\n"
-               f"$\\Delta n_{{depl}}$ = +{p['DN_DEPL']:.2e},  "
-               f"$\\alpha_{{dope}}$ = {p['ALPHA_DOPE']:.2f},  $\\alpha_{{depl}}$ = {p.get('ALPHA_DEPL', 0.0):.2f} cm$^{{-1}}$")
+    pn_info = f"$\\alpha_{{base}}$ = {p['ALPHA_DOPE']:.2f} cm$^{{-1}}$"
+    if eff is not None:
+        pn_info = (f"$\\Delta n_{{eff}}$ = +{eff['dn_eff']:.2e},  $\\Delta\\alpha_{{eff}}$ = {eff['dalpha_eff_cm']:+.2f} cm$^{{-1}}$\n"
+                   + pn_info)
     ax.text(0.02, 0.02, pn_info, transform=ax.transAxes, ha="left", va="bottom", fontsize=8,
             bbox=dict(boxstyle="round", fc="white", ec="gray", alpha=0.9))
 
     # 參數總表：放在左上角（計算區的空角落，不會擋到結構）
-    info = (f"R = {R} µm\nW = {W} µm\ngap = {gap} µm\n"
+    info = (f"R = {R} µm\nW = {W} µm\n" + (f"W_bus = {bus_width(p)} µm\n" if bus_width(p) != W else "")
+            + f"gap = {gap} µm\n"
             f"$n_{{Si}}$ = {p['N_SI']}\n$n_{{SiO_2}}$ = {p['N_CLAD']}")
     ax.text(0.02, 0.98, info, transform=ax.transAxes, ha="left", va="top", fontsize=9,
             bbox=dict(boxstyle="round", fc="white", ec="gray", alpha=0.9))
@@ -1014,40 +1189,49 @@ def plot_transmission(wvl, T_off, T_on, m_off, m_on, mod, filename="mrm_transmis
 # evaluate 回傳的欄位（無效時數值欄位為 nan，欄位固定，方便存成表格）
 # 目前只保留兩個指標：ER_dB（調變消光比）與相位調變效率（phase_eff_rad_per_V、VpiL_Vcm）。
 # lam0_off_nm（OFF 共振波長，掃描時用來追蹤窗口）與 shift_nm（共振位移，相位效率由它算出）是中間量，一併保留。
-METRIC_KEYS = ("lam0_off_nm", "shift_nm", "ER_dB", "phase_eff_rad_per_V", "VpiL_Vcm")
+METRIC_KEYS = ("lam0_off_nm", "shift_nm", "tuning_pm_per_V", "ER_dB", "IL_dB", "OMA", "ER_IL_dB", "IL_at_ER_IL_dB",
+               "ER_raw_dB", "phase_eff_rad_per_V", "VpiL_Vcm")
 
 
 def _simulate_once(p, make_plots, ref_cache):
     """
-    跑完「參考 + OFF + ON」三次模擬，回傳 (波長, T_off, T_on, 介電常數圖, Harminv 模態)。
+    依序跑「參考 -> OFF -> OFF 共振場 -> ON」四次模擬，
+    回傳 (波長, T_off, T_on, 介電常數圖, Harminv 模態, 有效折射率/損耗 dict)。
     參考光譜只和直波導、解析度、掃描窗口有關，所以用 ref_cache 重用：
     只要這些沒變，就不用重跑。（R、GAP 只影響計算區域大小，
     對直波導的功率頻譜影響很小，視為可重用。）
+    順序不能換：ON 的環材料要用 Δn_eff、Δα_eff，它們需要 OFF 的共振場，而共振場要先知道 OFF 的共振波長。
     """
-    key = (p["W"], p["N_SI"], p["N_CLAD"], p["RESOLUTION"], p["DPML"],
+    key = (bus_width(p), p["N_SI"], p["N_CLAD"], p["RESOLUTION"], p["DPML"],
            p["NFREQ"], round(p["WVL_MIN"], 6), round(p["WVL_MAX"], 6))
     if key not in ref_cache:
         freqs, flux, _, _ = run_spectrum(p, with_ring=False)
         ref_cache[key] = (freqs, flux)
     freqs, ref_flux = ref_cache[key]
 
-    # PN 反向偏壓：OFF 與 ON 用同一種摻雜矽（有基線吸收），差別只在空乏區寬度
-    ring_medium = si_medium(p["N_SI"], 0.0, p["ALPHA_DOPE"])
-    w_off, w_on = p["W_DEPL_OFF"], p["W_DEPL_ON"]
-
-    # 電壓 OFF（零偏壓，空乏區窄）
+    # 電壓 OFF（零偏壓）：摻雜矽，有基線吸收，折射率 N_SI
+    off_medium = si_medium(p["N_SI"], 0.0, p["ALPHA_DOPE"])
     _, off_flux, eps, modes = run_spectrum(
-        p, True, ring_medium, want_eps=make_plots,
-        want_harminv=p.get("USE_HARMINV", False),          # Harminv 只在 OFF 的環模擬中使用
-        depl_width=w_off)
-    # 電壓 ON（反向偏壓，空乏區寬）
-    _, on_flux, _, _ = run_spectrum(p, True, ring_medium, depl_width=w_on)
+        p, True, off_medium, want_eps=make_plots,
+        want_harminv=p.get("USE_HARMINV", False))          # Harminv 只在 OFF 的環模擬中使用
 
     # 穿透率 = 有環 / 參考；頻率轉波長後，排成由短到長
     wvl = 1 / freqs
     order = np.argsort(wvl)
-    return (wvl[order], (off_flux / ref_flux)[order],
-            (on_flux / ref_flux)[order], eps, modes)
+    wvl, T_off = wvl[order], (off_flux / ref_flux)[order]
+
+    # OFF 的共振波長（取最深的凹谷）：取場要用這個波長；找不到時退而用窗口中心
+    lam0 = analyze_dip(wvl, T_off)["lam0"]
+    if not np.isfinite(lam0):
+        lam0 = 0.5 * (p["WVL_MIN"] + p["WVL_MAX"])
+
+    # 取 OFF 共振場 -> 場加權得到 Δn_eff、Δα_eff（PN_FROM_PHYSICS=False 時直接用手動值）
+    eff = effective_index_loss(p, lam0)
+
+    # 電壓 ON：整個環換成「N_SI + Δn_eff、吸收 = 基線 + Δα_eff（下限 0，Meep 吸收不能為負）」
+    on_medium = si_medium(p["N_SI"], eff["dn_eff"], max(p["ALPHA_DOPE"] + eff["dalpha_eff_cm"], 0.0))
+    _, on_flux, _, _ = run_spectrum(p, True, on_medium)
+    return wvl, T_off, (on_flux / ref_flux)[order], eps, modes, eff
 
 
 def evaluate(p, make_plots=False, ref_cache=None, center_um=None, max_retry=2, spectra_out=None):
@@ -1069,7 +1253,7 @@ def evaluate(p, make_plots=False, ref_cache=None, center_um=None, max_retry=2, s
     以及 METRIC_KEYS 列出的各項指標。
     """
     p = dict(p)                                 # 複製一份，避免改到呼叫者的參數
-    p = resolve_pn_params(p)                    # PN_FROM_PHYSICS=True：由偏壓、摻雜、τ 算出 DN_DEPL 與空乏區寬度
+    p = resolve_pn_params(p)                    # PN_FROM_PHYSICS=True：由摻雜、遷移率、有效質量算出基線吸收 ALPHA_DOPE
     if ref_cache is None:
         ref_cache = {}
     if center_um is not None:
@@ -1078,8 +1262,10 @@ def evaluate(p, make_plots=False, ref_cache=None, center_um=None, max_retry=2, s
     for attempt in range(max_retry + 1):
         # --- 第一層：模擬失敗（當機、記憶體不足等）也要當成「無效」，不要讓批次中斷 ---
         try:
-            wvl_full, Toff_full, Ton_full, eps, modes = _simulate_once(p, make_plots, ref_cache)
+            wvl_full, Toff_full, Ton_full, eps, modes, eff = _simulate_once(p, make_plots, ref_cache)
         except Exception as e:                  # noqa: BLE001（刻意攔下所有錯誤）
+            if mp.am_master():
+                traceback.print_exc()           # 印出完整錯誤追蹤，方便找出是哪個 Meep 函式出錯
             return _invalid_result(p, attempt, f"模擬失敗: {e}")
 
         # --- 窗口比 FSR 寬時，只取最深的那個凹谷附近來分析（掃 R 用）---
@@ -1110,9 +1296,10 @@ def evaluate(p, make_plots=False, ref_cache=None, center_um=None, max_retry=2, s
 
     # 算指標（無效時仍會算，但數字只供除錯）
     m_off, m_on = analyze_dip(wvl, T_off), analyze_dip(wvl, T_on)
-    mod = modulator_metrics(wvl, T_off, T_on)
     fit = fit_dip(wvl, T_off, m_off)                         # 洛倫茲擬合（OFF 的凹谷）
-    fit_on = fit_dip(wvl, T_on, m_on)                        # 洛倫茲擬合（ON 的凹谷），只為了量位移
+    fit_on = fit_dip(wvl, T_on, m_on)                        # 洛倫茲擬合（ON 的凹谷）
+    # 指標在擬合後的連續曲線上算（避免 ER 隨頻率取樣網格跳動）；擬合不可信時自動退回取樣點
+    mod = modulator_metrics(wvl, T_off, T_on, fit_off=fit, fit_on=fit_on, il_max_db=p.get("ER_IL_MAX_DB", 3.0))
     # 位移：PN 的位移只有約 0.1 nm，和頻率取樣間隔（0.005~0.02 nm）同量級，
     # 取離散最低點會有量化誤差；兩邊擬合都成功時，改用兩個擬合中心的差（可以細過取樣間隔）
     if np.isfinite(fit["lam0"]) and np.isfinite(fit_on["lam0"]):
@@ -1127,20 +1314,31 @@ def evaluate(p, make_plots=False, ref_cache=None, center_um=None, max_retry=2, s
         window_nm=(p["WVL_MIN"] * 1e3, p["WVL_MAX"] * 1e3),
         lam0_off_nm=m_off["lam0"] * 1e3,                   # 中間量：窗口追蹤用
         shift_nm=shift_um * 1e3,                           # 中間量：相位效率由它算出
-        ER_dB=mod["ER_mod"],                               # 指標一：調變消光比（雷射放在 OFF/ON 差最大的波長）
-        phase_eff_rad_per_V=eta, VpiL_Vcm=vpil)            # 指標二：相位調變效率
+        ER_dB=mod["ER_mod"],                               # 指標一：調變消光比（雷射放在 |ΔT| 最大的波長；擬合後的連續曲線上算）
+        IL_dB=mod["IL"], OMA=mod["OMA"],                   # 同一雷射位置的插入損耗、光調變振幅
+        ER_IL_dB=mod["ER_IL"],                             # 指標一之二：IL ≤ ER_IL_MAX_DB 條件下的最大 ER
+        IL_at_ER_IL_dB=mod["IL_at_ER_IL"],                 # 上一項所在雷射位置的實際 IL
+        ER_raw_dB=mod["ER_raw"],                           # 舊算法（只在取樣點上取 argmax|ΔT|），只供對照
+        metric_method=mod["method"],                       # 'fit'（連續曲線）或 'discrete'（擬合不可信，退回取樣點）
+        phase_eff_rad_per_V=eta, VpiL_Vcm=vpil,            # 指標二：相位調變效率
+        # 指標三：調變效率（共振位移 / 偏壓，單位 pm/V）。shift_um 是 µm，×1e6 換成 pm；0 V 沒有意義所以留 nan。
+        # 這是文獻常用的 tuning efficiency（例如 20~30 pm/V），不依賴 N_G 的估計值
+        tuning_pm_per_V=(shift_um * 1e6 / p["V_REV"]) if (p["V_REV"] > 0 and np.isfinite(shift_um)) else np.nan)
 
-    # 選擇性：場加權的有效折射率／損耗（要多跑一次 OFF 模擬）。所有 rank 都要呼叫（取場是集體操作）。
-    if p.get("COMPUTE_EFFECTIVE") and valid:
-        try:
-            eff = effective_index_loss(p, lam0_ref)
-            metrics.update(eff)                              # 額外鍵：dn_eff、dalpha_eff_cm、gamma_p、gamma_n、shift_pert_*
-        except Exception as e:                               # noqa: BLE001（失敗不影響主要指標）
-            metrics["effective_error"] = str(e)
+    # 場加權的有效折射率／損耗（已在 _simulate_once 算好）：放進額外鍵，不進 CSV
+    metrics.update(eff)                                      # dn_eff、dalpha_eff_cm（物理模式還有 gamma_p、gamma_n、shift_pert_*）
+    # 基線摻雜吸收的檢查：模擬用的是平板模態估計值（OFF 光譜要先跑才有共振場），這裡用真實 OFF 共振場再算一次對照；
+    # 差距大（例如 > 10%）代表平板估計不準，可把 pn_carrier_physics 的估計改成兩段式（先跑一次取場再重跑 OFF）
+    if mp.am_master() and "alpha_base_field_cm" in eff:
+        a_slab = pn_carrier_physics(p)["alpha_dope_cm"]
+        print(f"基線摻雜吸收檢查：平板估計 {a_slab:.3f} cm^-1，真實場 {eff['alpha_base_field_cm']:.3f} cm^-1"
+              f"（差 {100 * (eff['alpha_base_field_cm'] / a_slab - 1):+.1f}%）")
+        print(f"有效值：Δn_eff = {eff['dn_eff']:+.3e}，Δα_eff = {eff['dalpha_eff_cm']:+.3f} cm^-1；"
+              f"OFF 總吸收 {p['ALPHA_DOPE']:.3f} -> ON {max(p['ALPHA_DOPE'] + eff['dalpha_eff_cm'], 0.0):.3f} cm^-1")
 
     # 只讓主程序存檔（用 MPI 平行時避免每個 rank 都寫檔）
     if make_plots and mp.am_master():
-        plot_structure(eps, p)
+        plot_structure(eps, p, eff)
         plot_transmission(wvl, T_off, T_on, m_off, m_on, mod, fit=fit)
         plot_transmission(wvl, T_off, T_on, m_off, m_on, mod,
                           filename="mrm_transmission_full.png", zoom=False)   # 完整範圍總覽
@@ -1203,7 +1401,8 @@ def main():
         print("=== Micro-ring modulator metrics ===")
         for k, v in metrics.items():
             print(f"{k:>14s} : {v}")
-        print("Saved: mrm_structure.png, mrm_transmission.png, mrm_spectra.npz")
+        if not str(metrics.get("reason", "")).startswith("模擬失敗"):   # 模擬失敗時沒有存任何檔，不要印 Saved
+            print("Saved: mrm_structure.png, mrm_transmission.png, mrm_spectra.npz")
 
 
 if __name__ == "__main__":

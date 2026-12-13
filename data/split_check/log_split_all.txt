@@ -1,0 +1,10 @@
+log_split_A_res20.txt:gauss     T_flux   0.999   0.403   0.596   1523.48       0.143       35.7
+log_split_A_res20.txt:gauss     T_mode   0.999   0.403   0.596   1523.48       0.143       35.7
+log_split_A_res20.txt:光源 gauss：反射（環 -> 光源方向，基模）最大 0.0992 @ 1523.464 nm；無環參考的反射最大 4.13e-04（應≈0）；環心平移 0.0 像素
+log_split_B_res20_dx0.5.txt:gauss     T_flux   0.999   0.173   0.826   1523.50       0.072       17.9
+log_split_B_res20_dx0.5.txt:gauss     T_mode   0.999   0.173   0.826   1523.50       0.072       17.9
+log_split_B_res20_dx0.5.txt:光源 gauss：反射（環 -> 光源方向，基模）最大 0.0351 @ 1523.500 nm；無環參考的反射最大 4.13e-04（應≈0）；環心平移 0.5 像素
+log_split_C_res30.txt:gauss     T_flux   1.000   1.000   0.000   1517.47         nan        nan
+log_split_C_res30.txt:gauss     T_mode   1.000   1.000   0.000   1517.47         nan        nan
+log_split_C_res30.txt:光源 gauss：反射（環 -> 光源方向，基模）最大 0.0001 @ 1519.995 nm；無環參考的反射最大 1.30e-04（應≈0）；環心平移 0.0 像素
+grep: log_split_all.txt: input file is also the output

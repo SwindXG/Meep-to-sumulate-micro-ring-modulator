@@ -1,0 +1,2447 @@
+Using MPI version 4.1, 4 processes
+[直波導診斷] 解析度 20，窗口 1522.0~1542.0 nm，400 點；Ez 線源（與主程式相同）
+-----------
+Initializing structure...
+Splitting into 4 chunks by voxels
+time for choose_chunkdivision = 0.000216249 s
+Working in 2D dimensions.
+Computational cell is 11 x 10 x 0 with resolution 20
+     block, center = (0,-3.25,0)
+          size (1e+20,0.5,1e+20)
+          axes (1,0,0), (0,1,0), (0,0,1)
+          dielectric constant epsilon diagonal = (7.84,7.84,7.84)
+time for set_epsilon = 0.00994825 s
+-----------
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+field decay(t = 50.025000000000006): 1.1934228071736577e-10 / 1.1934228071736577e-10 = 1.0
+field decay(t = 100.05000000000001): 5.298545278955683e-07 / 5.298545278955683e-07 = 1.0
+field decay(t = 150.07500000000002): 0.00023064908188102787 / 0.00023064908188102787 = 1.0
+field decay(t = 200.10000000000002): 0.010219712885791762 / 0.010219712885791762 = 1.0
+field decay(t = 250.125): 0.047711550058942245 / 0.047711550058942245 = 1.0
+field decay(t = 300.15000000000003): 0.04959330875464608 / 0.04959330875464608 = 1.0
+field decay(t = 350.175): 0.02217169702759957 / 0.04959330875464608 = 0.44707033235652877
+field decay(t = 400.20000000000005): 0.0010712665564799103 / 0.04959330875464608 = 0.021601030126459354
+field decay(t = 450.225): 5.471107768664404e-06 / 0.04959330875464608 = 0.00011031947466404632
+field decay(t = 500.25): 2.5745471757813427e-09 / 0.04959330875464608 = 5.1913196365228404e-08
+run 0 finished at t = 500.25 (20010 timesteps)
+MPB solved for frequency_1(1.81578,0,0) = 0.700406 after 10 iters
+MPB solved for frequency_1(1.66604,0,0) = 0.648514 after 6 iters
+MPB solved for frequency_1(1.66597,0,0) = 0.648492 after 3 iters
+Dominant planewave for band 1: (1.665972,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66603,0,0) = 0.648513 after 10 iters
+Dominant planewave for band 1: (1.666034,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.6661,0,0) = 0.648534 after 10 iters
+Dominant planewave for band 1: (1.666096,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66616,0,0) = 0.648556 after 10 iters
+Dominant planewave for band 1: (1.666157,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66622,0,0) = 0.648577 after 10 iters
+Dominant planewave for band 1: (1.666219,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66628,0,0) = 0.648598 after 10 iters
+Dominant planewave for band 1: (1.666281,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66634,0,0) = 0.64862 after 10 iters
+Dominant planewave for band 1: (1.666342,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.6664,0,0) = 0.648641 after 10 iters
+Dominant planewave for band 1: (1.666404,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66647,0,0) = 0.648662 after 10 iters
+Dominant planewave for band 1: (1.666466,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66653,0,0) = 0.648684 after 10 iters
+Dominant planewave for band 1: (1.666527,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66659,0,0) = 0.648705 after 10 iters
+Dominant planewave for band 1: (1.666589,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66665,0,0) = 0.648727 after 10 iters
+Dominant planewave for band 1: (1.666651,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66671,0,0) = 0.648748 after 10 iters
+Dominant planewave for band 1: (1.666712,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66677,0,0) = 0.648769 after 10 iters
+Dominant planewave for band 1: (1.666774,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66684,0,0) = 0.648791 after 10 iters
+Dominant planewave for band 1: (1.666836,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.6669,0,0) = 0.648812 after 10 iters
+Dominant planewave for band 1: (1.666897,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66696,0,0) = 0.648833 after 10 iters
+Dominant planewave for band 1: (1.666959,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66702,0,0) = 0.648855 after 10 iters
+Dominant planewave for band 1: (1.667021,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66708,0,0) = 0.648876 after 10 iters
+Dominant planewave for band 1: (1.667082,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66714,0,0) = 0.648897 after 10 iters
+Dominant planewave for band 1: (1.667144,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66721,0,0) = 0.648919 after 10 iters
+Dominant planewave for band 1: (1.667205,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66727,0,0) = 0.64894 after 10 iters
+Dominant planewave for band 1: (1.667267,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66733,0,0) = 0.648961 after 10 iters
+Dominant planewave for band 1: (1.667329,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66739,0,0) = 0.648983 after 10 iters
+Dominant planewave for band 1: (1.667390,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66745,0,0) = 0.649004 after 10 iters
+Dominant planewave for band 1: (1.667452,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66751,0,0) = 0.649026 after 10 iters
+Dominant planewave for band 1: (1.667514,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66758,0,0) = 0.649047 after 10 iters
+Dominant planewave for band 1: (1.667575,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66764,0,0) = 0.649068 after 10 iters
+Dominant planewave for band 1: (1.667637,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.6677,0,0) = 0.64909 after 10 iters
+Dominant planewave for band 1: (1.667699,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66776,0,0) = 0.649111 after 10 iters
+Dominant planewave for band 1: (1.667760,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66782,0,0) = 0.649132 after 10 iters
+Dominant planewave for band 1: (1.667822,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66788,0,0) = 0.649154 after 10 iters
+Dominant planewave for band 1: (1.667884,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66795,0,0) = 0.649175 after 10 iters
+Dominant planewave for band 1: (1.667945,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66801,0,0) = 0.649196 after 10 iters
+Dominant planewave for band 1: (1.668007,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66807,0,0) = 0.649218 after 10 iters
+Dominant planewave for band 1: (1.668069,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66813,0,0) = 0.649239 after 10 iters
+Dominant planewave for band 1: (1.668130,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66819,0,0) = 0.64926 after 10 iters
+Dominant planewave for band 1: (1.668192,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66825,0,0) = 0.649282 after 10 iters
+Dominant planewave for band 1: (1.668254,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66832,0,0) = 0.649303 after 10 iters
+Dominant planewave for band 1: (1.668315,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66838,0,0) = 0.649325 after 10 iters
+Dominant planewave for band 1: (1.668377,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66844,0,0) = 0.649346 after 10 iters
+Dominant planewave for band 1: (1.668438,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.6685,0,0) = 0.649367 after 10 iters
+Dominant planewave for band 1: (1.668500,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66856,0,0) = 0.649389 after 10 iters
+Dominant planewave for band 1: (1.668562,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66862,0,0) = 0.64941 after 10 iters
+Dominant planewave for band 1: (1.668623,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66869,0,0) = 0.649431 after 10 iters
+Dominant planewave for band 1: (1.668685,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66875,0,0) = 0.649453 after 10 iters
+Dominant planewave for band 1: (1.668747,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66881,0,0) = 0.649474 after 10 iters
+Dominant planewave for band 1: (1.668808,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66887,0,0) = 0.649495 after 10 iters
+Dominant planewave for band 1: (1.668870,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66893,0,0) = 0.649517 after 10 iters
+Dominant planewave for band 1: (1.668932,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66899,0,0) = 0.649538 after 10 iters
+Dominant planewave for band 1: (1.668993,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66905,0,0) = 0.649559 after 10 iters
+Dominant planewave for band 1: (1.669055,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66912,0,0) = 0.649581 after 10 iters
+Dominant planewave for band 1: (1.669117,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66918,0,0) = 0.649602 after 10 iters
+Dominant planewave for band 1: (1.669178,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66924,0,0) = 0.649624 after 10 iters
+Dominant planewave for band 1: (1.669240,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.6693,0,0) = 0.649645 after 10 iters
+Dominant planewave for band 1: (1.669302,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66936,0,0) = 0.649666 after 10 iters
+Dominant planewave for band 1: (1.669363,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66942,0,0) = 0.649688 after 10 iters
+Dominant planewave for band 1: (1.669425,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66949,0,0) = 0.649709 after 10 iters
+Dominant planewave for band 1: (1.669487,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66955,0,0) = 0.64973 after 10 iters
+Dominant planewave for band 1: (1.669548,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66961,0,0) = 0.649752 after 10 iters
+Dominant planewave for band 1: (1.669610,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66967,0,0) = 0.649773 after 10 iters
+Dominant planewave for band 1: (1.669671,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66973,0,0) = 0.649794 after 10 iters
+Dominant planewave for band 1: (1.669733,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66979,0,0) = 0.649816 after 10 iters
+Dominant planewave for band 1: (1.669795,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66986,0,0) = 0.649837 after 10 iters
+Dominant planewave for band 1: (1.669856,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66992,0,0) = 0.649858 after 10 iters
+Dominant planewave for band 1: (1.669918,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.66998,0,0) = 0.64988 after 10 iters
+Dominant planewave for band 1: (1.669980,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67004,0,0) = 0.649901 after 10 iters
+Dominant planewave for band 1: (1.670041,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.6701,0,0) = 0.649923 after 10 iters
+Dominant planewave for band 1: (1.670103,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67016,0,0) = 0.649944 after 10 iters
+Dominant planewave for band 1: (1.670165,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67023,0,0) = 0.649965 after 10 iters
+Dominant planewave for band 1: (1.670226,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67029,0,0) = 0.649987 after 10 iters
+Dominant planewave for band 1: (1.670288,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67035,0,0) = 0.650008 after 10 iters
+Dominant planewave for band 1: (1.670350,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67041,0,0) = 0.650029 after 10 iters
+Dominant planewave for band 1: (1.670411,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67047,0,0) = 0.650051 after 10 iters
+Dominant planewave for band 1: (1.670473,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67053,0,0) = 0.650072 after 10 iters
+Dominant planewave for band 1: (1.670535,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.6706,0,0) = 0.650093 after 10 iters
+Dominant planewave for band 1: (1.670596,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67066,0,0) = 0.650115 after 10 iters
+Dominant planewave for band 1: (1.670658,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67072,0,0) = 0.650136 after 10 iters
+Dominant planewave for band 1: (1.670720,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67078,0,0) = 0.650157 after 10 iters
+Dominant planewave for band 1: (1.670781,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67084,0,0) = 0.650179 after 10 iters
+Dominant planewave for band 1: (1.670843,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.6709,0,0) = 0.6502 after 10 iters
+Dominant planewave for band 1: (1.670904,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67097,0,0) = 0.650222 after 10 iters
+Dominant planewave for band 1: (1.670966,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67103,0,0) = 0.650243 after 10 iters
+Dominant planewave for band 1: (1.671028,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67109,0,0) = 0.650264 after 10 iters
+Dominant planewave for band 1: (1.671089,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67115,0,0) = 0.650286 after 10 iters
+Dominant planewave for band 1: (1.671151,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67121,0,0) = 0.650307 after 10 iters
+Dominant planewave for band 1: (1.671213,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67127,0,0) = 0.650328 after 10 iters
+Dominant planewave for band 1: (1.671274,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67134,0,0) = 0.65035 after 10 iters
+Dominant planewave for band 1: (1.671336,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.6714,0,0) = 0.650371 after 10 iters
+Dominant planewave for band 1: (1.671398,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67146,0,0) = 0.650392 after 10 iters
+Dominant planewave for band 1: (1.671459,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67152,0,0) = 0.650414 after 10 iters
+Dominant planewave for band 1: (1.671521,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67158,0,0) = 0.650435 after 10 iters
+Dominant planewave for band 1: (1.671583,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67164,0,0) = 0.650456 after 10 iters
+Dominant planewave for band 1: (1.671644,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67171,0,0) = 0.650478 after 10 iters
+Dominant planewave for band 1: (1.671706,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67177,0,0) = 0.650499 after 10 iters
+Dominant planewave for band 1: (1.671768,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67183,0,0) = 0.650521 after 10 iters
+Dominant planewave for band 1: (1.671829,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67189,0,0) = 0.650542 after 10 iters
+Dominant planewave for band 1: (1.671891,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67195,0,0) = 0.650563 after 10 iters
+Dominant planewave for band 1: (1.671952,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67201,0,0) = 0.650585 after 10 iters
+Dominant planewave for band 1: (1.672014,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67208,0,0) = 0.650606 after 10 iters
+Dominant planewave for band 1: (1.672076,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67214,0,0) = 0.650627 after 10 iters
+Dominant planewave for band 1: (1.672137,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.6722,0,0) = 0.650649 after 10 iters
+Dominant planewave for band 1: (1.672199,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67226,0,0) = 0.65067 after 10 iters
+Dominant planewave for band 1: (1.672261,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67232,0,0) = 0.650691 after 10 iters
+Dominant planewave for band 1: (1.672322,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67238,0,0) = 0.650713 after 10 iters
+Dominant planewave for band 1: (1.672384,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67245,0,0) = 0.650734 after 10 iters
+Dominant planewave for band 1: (1.672446,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67251,0,0) = 0.650755 after 10 iters
+Dominant planewave for band 1: (1.672507,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67257,0,0) = 0.650777 after 10 iters
+Dominant planewave for band 1: (1.672569,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67263,0,0) = 0.650798 after 10 iters
+Dominant planewave for band 1: (1.672631,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67269,0,0) = 0.650819 after 10 iters
+Dominant planewave for band 1: (1.672692,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67275,0,0) = 0.650841 after 10 iters
+Dominant planewave for band 1: (1.672754,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67282,0,0) = 0.650862 after 10 iters
+Dominant planewave for band 1: (1.672816,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67288,0,0) = 0.650884 after 10 iters
+Dominant planewave for band 1: (1.672877,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67294,0,0) = 0.650905 after 10 iters
+Dominant planewave for band 1: (1.672939,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.673,0,0) = 0.650926 after 10 iters
+Dominant planewave for band 1: (1.673001,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67306,0,0) = 0.650948 after 10 iters
+Dominant planewave for band 1: (1.673062,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67312,0,0) = 0.650969 after 10 iters
+Dominant planewave for band 1: (1.673124,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67319,0,0) = 0.65099 after 10 iters
+Dominant planewave for band 1: (1.673185,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67325,0,0) = 0.651012 after 10 iters
+Dominant planewave for band 1: (1.673247,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67331,0,0) = 0.651033 after 10 iters
+Dominant planewave for band 1: (1.673309,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67337,0,0) = 0.651054 after 10 iters
+Dominant planewave for band 1: (1.673370,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67343,0,0) = 0.651076 after 10 iters
+Dominant planewave for band 1: (1.673432,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67349,0,0) = 0.651097 after 10 iters
+Dominant planewave for band 1: (1.673494,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67356,0,0) = 0.651118 after 10 iters
+Dominant planewave for band 1: (1.673555,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67362,0,0) = 0.65114 after 10 iters
+Dominant planewave for band 1: (1.673617,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67368,0,0) = 0.651161 after 10 iters
+Dominant planewave for band 1: (1.673679,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67374,0,0) = 0.651183 after 10 iters
+Dominant planewave for band 1: (1.673740,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.6738,0,0) = 0.651204 after 10 iters
+Dominant planewave for band 1: (1.673802,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67386,0,0) = 0.651225 after 10 iters
+Dominant planewave for band 1: (1.673864,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67393,0,0) = 0.651247 after 10 iters
+Dominant planewave for band 1: (1.673925,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67399,0,0) = 0.651268 after 10 iters
+Dominant planewave for band 1: (1.673987,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67405,0,0) = 0.651289 after 10 iters
+Dominant planewave for band 1: (1.674049,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67411,0,0) = 0.651311 after 10 iters
+Dominant planewave for band 1: (1.674110,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67417,0,0) = 0.651332 after 10 iters
+Dominant planewave for band 1: (1.674172,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67423,0,0) = 0.651353 after 10 iters
+Dominant planewave for band 1: (1.674233,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.6743,0,0) = 0.651375 after 10 iters
+Dominant planewave for band 1: (1.674295,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67436,0,0) = 0.651396 after 10 iters
+Dominant planewave for band 1: (1.674357,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67442,0,0) = 0.651417 after 10 iters
+Dominant planewave for band 1: (1.674418,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67448,0,0) = 0.651439 after 10 iters
+Dominant planewave for band 1: (1.674480,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67454,0,0) = 0.65146 after 10 iters
+Dominant planewave for band 1: (1.674542,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.6746,0,0) = 0.651482 after 10 iters
+Dominant planewave for band 1: (1.674603,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67467,0,0) = 0.651503 after 10 iters
+Dominant planewave for band 1: (1.674665,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67473,0,0) = 0.651524 after 10 iters
+Dominant planewave for band 1: (1.674727,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67479,0,0) = 0.651546 after 10 iters
+Dominant planewave for band 1: (1.674788,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67485,0,0) = 0.651567 after 10 iters
+Dominant planewave for band 1: (1.674850,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67491,0,0) = 0.651588 after 10 iters
+Dominant planewave for band 1: (1.674912,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67497,0,0) = 0.65161 after 10 iters
+Dominant planewave for band 1: (1.674973,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67503,0,0) = 0.651631 after 10 iters
+Dominant planewave for band 1: (1.675035,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.6751,0,0) = 0.651652 after 10 iters
+Dominant planewave for band 1: (1.675097,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67516,0,0) = 0.651674 after 10 iters
+Dominant planewave for band 1: (1.675158,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67522,0,0) = 0.651695 after 10 iters
+Dominant planewave for band 1: (1.675220,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67528,0,0) = 0.651716 after 10 iters
+Dominant planewave for band 1: (1.675281,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67534,0,0) = 0.651738 after 10 iters
+Dominant planewave for band 1: (1.675343,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.6754,0,0) = 0.651759 after 10 iters
+Dominant planewave for band 1: (1.675405,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67547,0,0) = 0.651781 after 10 iters
+Dominant planewave for band 1: (1.675466,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67553,0,0) = 0.651802 after 10 iters
+Dominant planewave for band 1: (1.675528,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67559,0,0) = 0.651823 after 10 iters
+Dominant planewave for band 1: (1.675590,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67565,0,0) = 0.651845 after 10 iters
+Dominant planewave for band 1: (1.675651,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67571,0,0) = 0.651866 after 10 iters
+Dominant planewave for band 1: (1.675713,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67577,0,0) = 0.651887 after 10 iters
+Dominant planewave for band 1: (1.675775,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67584,0,0) = 0.651909 after 10 iters
+Dominant planewave for band 1: (1.675836,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.6759,0,0) = 0.65193 after 10 iters
+Dominant planewave for band 1: (1.675898,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67596,0,0) = 0.651951 after 10 iters
+Dominant planewave for band 1: (1.675960,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67602,0,0) = 0.651973 after 10 iters
+Dominant planewave for band 1: (1.676021,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67608,0,0) = 0.651994 after 10 iters
+Dominant planewave for band 1: (1.676083,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67614,0,0) = 0.652015 after 10 iters
+Dominant planewave for band 1: (1.676145,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67621,0,0) = 0.652037 after 10 iters
+Dominant planewave for band 1: (1.676206,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67627,0,0) = 0.652058 after 10 iters
+Dominant planewave for band 1: (1.676268,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67633,0,0) = 0.65208 after 10 iters
+Dominant planewave for band 1: (1.676330,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67639,0,0) = 0.652101 after 10 iters
+Dominant planewave for band 1: (1.676391,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67645,0,0) = 0.652122 after 10 iters
+Dominant planewave for band 1: (1.676453,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67651,0,0) = 0.652144 after 10 iters
+Dominant planewave for band 1: (1.676514,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67658,0,0) = 0.652165 after 10 iters
+Dominant planewave for band 1: (1.676576,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67664,0,0) = 0.652186 after 10 iters
+Dominant planewave for band 1: (1.676638,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.6767,0,0) = 0.652208 after 10 iters
+Dominant planewave for band 1: (1.676699,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67676,0,0) = 0.652229 after 10 iters
+Dominant planewave for band 1: (1.676761,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67682,0,0) = 0.65225 after 10 iters
+Dominant planewave for band 1: (1.676823,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67688,0,0) = 0.652272 after 10 iters
+Dominant planewave for band 1: (1.676884,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67695,0,0) = 0.652293 after 10 iters
+Dominant planewave for band 1: (1.676946,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67701,0,0) = 0.652314 after 10 iters
+Dominant planewave for band 1: (1.677008,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67707,0,0) = 0.652336 after 10 iters
+Dominant planewave for band 1: (1.677069,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67713,0,0) = 0.652357 after 10 iters
+Dominant planewave for band 1: (1.677131,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67719,0,0) = 0.652379 after 10 iters
+Dominant planewave for band 1: (1.677193,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67725,0,0) = 0.6524 after 10 iters
+Dominant planewave for band 1: (1.677254,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67732,0,0) = 0.652421 after 10 iters
+Dominant planewave for band 1: (1.677316,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67738,0,0) = 0.652443 after 10 iters
+Dominant planewave for band 1: (1.677378,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67744,0,0) = 0.652464 after 10 iters
+Dominant planewave for band 1: (1.677439,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.6775,0,0) = 0.652485 after 10 iters
+Dominant planewave for band 1: (1.677501,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67756,0,0) = 0.652507 after 10 iters
+Dominant planewave for band 1: (1.677562,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67762,0,0) = 0.652528 after 10 iters
+Dominant planewave for band 1: (1.677624,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67769,0,0) = 0.652549 after 10 iters
+Dominant planewave for band 1: (1.677686,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67775,0,0) = 0.652571 after 10 iters
+Dominant planewave for band 1: (1.677747,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67781,0,0) = 0.652592 after 10 iters
+Dominant planewave for band 1: (1.677809,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67787,0,0) = 0.652613 after 10 iters
+Dominant planewave for band 1: (1.677871,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67793,0,0) = 0.652635 after 10 iters
+Dominant planewave for band 1: (1.677932,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67799,0,0) = 0.652656 after 10 iters
+Dominant planewave for band 1: (1.677994,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67806,0,0) = 0.652678 after 10 iters
+Dominant planewave for band 1: (1.678056,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67812,0,0) = 0.652699 after 10 iters
+Dominant planewave for band 1: (1.678117,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67818,0,0) = 0.65272 after 10 iters
+Dominant planewave for band 1: (1.678179,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67824,0,0) = 0.652742 after 10 iters
+Dominant planewave for band 1: (1.678241,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.6783,0,0) = 0.652763 after 10 iters
+Dominant planewave for band 1: (1.678302,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67836,0,0) = 0.652784 after 10 iters
+Dominant planewave for band 1: (1.678364,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67843,0,0) = 0.652806 after 10 iters
+Dominant planewave for band 1: (1.678426,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67849,0,0) = 0.652827 after 10 iters
+Dominant planewave for band 1: (1.678487,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67855,0,0) = 0.652848 after 10 iters
+Dominant planewave for band 1: (1.678549,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67861,0,0) = 0.65287 after 10 iters
+Dominant planewave for band 1: (1.678610,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67867,0,0) = 0.652891 after 10 iters
+Dominant planewave for band 1: (1.678672,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67873,0,0) = 0.652912 after 10 iters
+Dominant planewave for band 1: (1.678734,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.6788,0,0) = 0.652934 after 10 iters
+Dominant planewave for band 1: (1.678795,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67886,0,0) = 0.652955 after 10 iters
+Dominant planewave for band 1: (1.678857,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67892,0,0) = 0.652977 after 10 iters
+Dominant planewave for band 1: (1.678919,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67898,0,0) = 0.652998 after 10 iters
+Dominant planewave for band 1: (1.678980,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67904,0,0) = 0.653019 after 10 iters
+Dominant planewave for band 1: (1.679042,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.6791,0,0) = 0.653041 after 10 iters
+Dominant planewave for band 1: (1.679104,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67917,0,0) = 0.653062 after 10 iters
+Dominant planewave for band 1: (1.679165,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67923,0,0) = 0.653083 after 10 iters
+Dominant planewave for band 1: (1.679227,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67929,0,0) = 0.653105 after 10 iters
+Dominant planewave for band 1: (1.679289,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67935,0,0) = 0.653126 after 10 iters
+Dominant planewave for band 1: (1.679350,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67941,0,0) = 0.653147 after 10 iters
+Dominant planewave for band 1: (1.679412,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67947,0,0) = 0.653169 after 10 iters
+Dominant planewave for band 1: (1.679474,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67954,0,0) = 0.65319 after 10 iters
+Dominant planewave for band 1: (1.679535,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.6796,0,0) = 0.653211 after 10 iters
+Dominant planewave for band 1: (1.679597,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67966,0,0) = 0.653233 after 10 iters
+Dominant planewave for band 1: (1.679658,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67972,0,0) = 0.653254 after 10 iters
+Dominant planewave for band 1: (1.679720,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67978,0,0) = 0.653276 after 10 iters
+Dominant planewave for band 1: (1.679782,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67984,0,0) = 0.653297 after 10 iters
+Dominant planewave for band 1: (1.679843,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67991,0,0) = 0.653318 after 10 iters
+Dominant planewave for band 1: (1.679905,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.67997,0,0) = 0.65334 after 10 iters
+Dominant planewave for band 1: (1.679967,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68003,0,0) = 0.653361 after 10 iters
+Dominant planewave for band 1: (1.680028,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68009,0,0) = 0.653382 after 10 iters
+Dominant planewave for band 1: (1.680090,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68015,0,0) = 0.653404 after 10 iters
+Dominant planewave for band 1: (1.680152,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68021,0,0) = 0.653425 after 10 iters
+Dominant planewave for band 1: (1.680213,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68027,0,0) = 0.653446 after 10 iters
+Dominant planewave for band 1: (1.680275,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68034,0,0) = 0.653468 after 10 iters
+Dominant planewave for band 1: (1.680337,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.6804,0,0) = 0.653489 after 10 iters
+Dominant planewave for band 1: (1.680398,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68046,0,0) = 0.65351 after 10 iters
+Dominant planewave for band 1: (1.680460,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68052,0,0) = 0.653532 after 10 iters
+Dominant planewave for band 1: (1.680522,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68058,0,0) = 0.653553 after 10 iters
+Dominant planewave for band 1: (1.680583,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68064,0,0) = 0.653575 after 10 iters
+Dominant planewave for band 1: (1.680645,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68071,0,0) = 0.653596 after 10 iters
+Dominant planewave for band 1: (1.680706,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68077,0,0) = 0.653617 after 10 iters
+Dominant planewave for band 1: (1.680768,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68083,0,0) = 0.653639 after 10 iters
+Dominant planewave for band 1: (1.680830,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68089,0,0) = 0.65366 after 10 iters
+Dominant planewave for band 1: (1.680891,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68095,0,0) = 0.653681 after 10 iters
+Dominant planewave for band 1: (1.680953,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68101,0,0) = 0.653703 after 10 iters
+Dominant planewave for band 1: (1.681015,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68108,0,0) = 0.653724 after 10 iters
+Dominant planewave for band 1: (1.681076,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68114,0,0) = 0.653745 after 10 iters
+Dominant planewave for band 1: (1.681138,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.6812,0,0) = 0.653767 after 10 iters
+Dominant planewave for band 1: (1.681200,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68126,0,0) = 0.653788 after 10 iters
+Dominant planewave for band 1: (1.681261,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68132,0,0) = 0.653809 after 10 iters
+Dominant planewave for band 1: (1.681323,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68138,0,0) = 0.653831 after 10 iters
+Dominant planewave for band 1: (1.681385,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68145,0,0) = 0.653852 after 10 iters
+Dominant planewave for band 1: (1.681446,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68151,0,0) = 0.653874 after 10 iters
+Dominant planewave for band 1: (1.681508,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68157,0,0) = 0.653895 after 10 iters
+Dominant planewave for band 1: (1.681569,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68163,0,0) = 0.653916 after 10 iters
+Dominant planewave for band 1: (1.681631,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68169,0,0) = 0.653938 after 10 iters
+Dominant planewave for band 1: (1.681693,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68175,0,0) = 0.653959 after 10 iters
+Dominant planewave for band 1: (1.681754,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68182,0,0) = 0.65398 after 10 iters
+Dominant planewave for band 1: (1.681816,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68188,0,0) = 0.654002 after 10 iters
+Dominant planewave for band 1: (1.681878,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68194,0,0) = 0.654023 after 10 iters
+Dominant planewave for band 1: (1.681939,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.682,0,0) = 0.654044 after 10 iters
+Dominant planewave for band 1: (1.682001,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68206,0,0) = 0.654066 after 10 iters
+Dominant planewave for band 1: (1.682063,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68212,0,0) = 0.654087 after 10 iters
+Dominant planewave for band 1: (1.682124,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68219,0,0) = 0.654108 after 10 iters
+Dominant planewave for band 1: (1.682186,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68225,0,0) = 0.65413 after 10 iters
+Dominant planewave for band 1: (1.682248,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68231,0,0) = 0.654151 after 10 iters
+Dominant planewave for band 1: (1.682309,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68237,0,0) = 0.654173 after 10 iters
+Dominant planewave for band 1: (1.682371,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68243,0,0) = 0.654194 after 10 iters
+Dominant planewave for band 1: (1.682433,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68249,0,0) = 0.654215 after 10 iters
+Dominant planewave for band 1: (1.682494,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68256,0,0) = 0.654237 after 10 iters
+Dominant planewave for band 1: (1.682556,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68262,0,0) = 0.654258 after 10 iters
+Dominant planewave for band 1: (1.682617,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68268,0,0) = 0.654279 after 10 iters
+Dominant planewave for band 1: (1.682679,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68274,0,0) = 0.654301 after 10 iters
+Dominant planewave for band 1: (1.682741,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.6828,0,0) = 0.654322 after 10 iters
+Dominant planewave for band 1: (1.682802,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68286,0,0) = 0.654343 after 10 iters
+Dominant planewave for band 1: (1.682864,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68293,0,0) = 0.654365 after 10 iters
+Dominant planewave for band 1: (1.682926,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68299,0,0) = 0.654386 after 10 iters
+Dominant planewave for band 1: (1.682987,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68305,0,0) = 0.654407 after 10 iters
+Dominant planewave for band 1: (1.683049,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68311,0,0) = 0.654429 after 10 iters
+Dominant planewave for band 1: (1.683111,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68317,0,0) = 0.65445 after 10 iters
+Dominant planewave for band 1: (1.683172,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68323,0,0) = 0.654472 after 10 iters
+Dominant planewave for band 1: (1.683234,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.6833,0,0) = 0.654493 after 10 iters
+Dominant planewave for band 1: (1.683296,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68336,0,0) = 0.654514 after 10 iters
+Dominant planewave for band 1: (1.683357,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68342,0,0) = 0.654536 after 10 iters
+Dominant planewave for band 1: (1.683419,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68348,0,0) = 0.654557 after 10 iters
+Dominant planewave for band 1: (1.683481,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68354,0,0) = 0.654578 after 10 iters
+Dominant planewave for band 1: (1.683542,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.6836,0,0) = 0.6546 after 10 iters
+Dominant planewave for band 1: (1.683604,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68367,0,0) = 0.654621 after 10 iters
+Dominant planewave for band 1: (1.683665,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68373,0,0) = 0.654642 after 10 iters
+Dominant planewave for band 1: (1.683727,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68379,0,0) = 0.654664 after 10 iters
+Dominant planewave for band 1: (1.683789,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68385,0,0) = 0.654685 after 10 iters
+Dominant planewave for band 1: (1.683850,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68391,0,0) = 0.654706 after 10 iters
+Dominant planewave for band 1: (1.683912,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68397,0,0) = 0.654728 after 10 iters
+Dominant planewave for band 1: (1.683974,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68404,0,0) = 0.654749 after 10 iters
+Dominant planewave for band 1: (1.684035,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.6841,0,0) = 0.65477 after 10 iters
+Dominant planewave for band 1: (1.684097,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68416,0,0) = 0.654792 after 10 iters
+Dominant planewave for band 1: (1.684159,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68422,0,0) = 0.654813 after 10 iters
+Dominant planewave for band 1: (1.684220,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68428,0,0) = 0.654835 after 10 iters
+Dominant planewave for band 1: (1.684282,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68434,0,0) = 0.654856 after 10 iters
+Dominant planewave for band 1: (1.684344,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68441,0,0) = 0.654877 after 10 iters
+Dominant planewave for band 1: (1.684405,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68447,0,0) = 0.654899 after 10 iters
+Dominant planewave for band 1: (1.684467,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68453,0,0) = 0.65492 after 10 iters
+Dominant planewave for band 1: (1.684529,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68459,0,0) = 0.654941 after 10 iters
+Dominant planewave for band 1: (1.684590,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68465,0,0) = 0.654963 after 10 iters
+Dominant planewave for band 1: (1.684652,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68471,0,0) = 0.654984 after 10 iters
+Dominant planewave for band 1: (1.684713,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68478,0,0) = 0.655005 after 10 iters
+Dominant planewave for band 1: (1.684775,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68484,0,0) = 0.655027 after 10 iters
+Dominant planewave for band 1: (1.684837,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.6849,0,0) = 0.655048 after 10 iters
+Dominant planewave for band 1: (1.684898,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68496,0,0) = 0.655069 after 10 iters
+Dominant planewave for band 1: (1.684960,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68502,0,0) = 0.655091 after 10 iters
+Dominant planewave for band 1: (1.685022,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68508,0,0) = 0.655112 after 10 iters
+Dominant planewave for band 1: (1.685083,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68514,0,0) = 0.655134 after 10 iters
+Dominant planewave for band 1: (1.685145,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68521,0,0) = 0.655155 after 10 iters
+Dominant planewave for band 1: (1.685207,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68527,0,0) = 0.655176 after 10 iters
+Dominant planewave for band 1: (1.685268,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68533,0,0) = 0.655198 after 10 iters
+Dominant planewave for band 1: (1.685330,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68539,0,0) = 0.655219 after 10 iters
+Dominant planewave for band 1: (1.685392,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68545,0,0) = 0.65524 after 10 iters
+Dominant planewave for band 1: (1.685453,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68551,0,0) = 0.655262 after 10 iters
+Dominant planewave for band 1: (1.685515,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68558,0,0) = 0.655283 after 10 iters
+Dominant planewave for band 1: (1.685576,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68564,0,0) = 0.655304 after 10 iters
+Dominant planewave for band 1: (1.685638,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.6857,0,0) = 0.655326 after 10 iters
+Dominant planewave for band 1: (1.685700,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68576,0,0) = 0.655347 after 10 iters
+Dominant planewave for band 1: (1.685761,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68582,0,0) = 0.655368 after 10 iters
+Dominant planewave for band 1: (1.685823,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68588,0,0) = 0.65539 after 10 iters
+Dominant planewave for band 1: (1.685885,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68595,0,0) = 0.655411 after 10 iters
+Dominant planewave for band 1: (1.685946,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68601,0,0) = 0.655433 after 10 iters
+Dominant planewave for band 1: (1.686008,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68607,0,0) = 0.655454 after 10 iters
+Dominant planewave for band 1: (1.686070,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68613,0,0) = 0.655475 after 10 iters
+Dominant planewave for band 1: (1.686131,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68619,0,0) = 0.655497 after 10 iters
+Dominant planewave for band 1: (1.686193,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68625,0,0) = 0.655518 after 10 iters
+Dominant planewave for band 1: (1.686255,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68632,0,0) = 0.655539 after 10 iters
+Dominant planewave for band 1: (1.686316,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68638,0,0) = 0.655561 after 10 iters
+Dominant planewave for band 1: (1.686378,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68644,0,0) = 0.655582 after 10 iters
+Dominant planewave for band 1: (1.686440,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.6865,0,0) = 0.655603 after 10 iters
+Dominant planewave for band 1: (1.686501,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68656,0,0) = 0.655625 after 10 iters
+Dominant planewave for band 1: (1.686563,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68662,0,0) = 0.655646 after 10 iters
+Dominant planewave for band 1: (1.686624,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68669,0,0) = 0.655667 after 10 iters
+Dominant planewave for band 1: (1.686686,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68675,0,0) = 0.655689 after 10 iters
+Dominant planewave for band 1: (1.686748,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68681,0,0) = 0.65571 after 10 iters
+Dominant planewave for band 1: (1.686809,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68687,0,0) = 0.655732 after 10 iters
+Dominant planewave for band 1: (1.686871,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68693,0,0) = 0.655753 after 10 iters
+Dominant planewave for band 1: (1.686933,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68699,0,0) = 0.655774 after 10 iters
+Dominant planewave for band 1: (1.686994,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68706,0,0) = 0.655796 after 10 iters
+Dominant planewave for band 1: (1.687056,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68712,0,0) = 0.655817 after 10 iters
+Dominant planewave for band 1: (1.687118,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68718,0,0) = 0.655838 after 10 iters
+Dominant planewave for band 1: (1.687179,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68724,0,0) = 0.65586 after 10 iters
+Dominant planewave for band 1: (1.687241,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.6873,0,0) = 0.655881 after 10 iters
+Dominant planewave for band 1: (1.687303,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68736,0,0) = 0.655902 after 10 iters
+Dominant planewave for band 1: (1.687364,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68743,0,0) = 0.655924 after 10 iters
+Dominant planewave for band 1: (1.687426,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68749,0,0) = 0.655945 after 10 iters
+Dominant planewave for band 1: (1.687487,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68755,0,0) = 0.655966 after 10 iters
+Dominant planewave for band 1: (1.687549,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68761,0,0) = 0.655988 after 10 iters
+Dominant planewave for band 1: (1.687611,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68767,0,0) = 0.656009 after 10 iters
+Dominant planewave for band 1: (1.687672,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68773,0,0) = 0.656031 after 10 iters
+Dominant planewave for band 1: (1.687734,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.6878,0,0) = 0.656052 after 10 iters
+Dominant planewave for band 1: (1.687796,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68786,0,0) = 0.656073 after 10 iters
+Dominant planewave for band 1: (1.687857,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68792,0,0) = 0.656095 after 10 iters
+Dominant planewave for band 1: (1.687919,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68798,0,0) = 0.656116 after 10 iters
+Dominant planewave for band 1: (1.687981,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68804,0,0) = 0.656137 after 10 iters
+Dominant planewave for band 1: (1.688042,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.6881,0,0) = 0.656159 after 10 iters
+Dominant planewave for band 1: (1.688104,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68817,0,0) = 0.65618 after 10 iters
+Dominant planewave for band 1: (1.688166,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68823,0,0) = 0.656201 after 10 iters
+Dominant planewave for band 1: (1.688227,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68829,0,0) = 0.656223 after 10 iters
+Dominant planewave for band 1: (1.688289,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68835,0,0) = 0.656244 after 10 iters
+Dominant planewave for band 1: (1.688350,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68841,0,0) = 0.656265 after 10 iters
+Dominant planewave for band 1: (1.688412,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68847,0,0) = 0.656287 after 10 iters
+Dominant planewave for band 1: (1.688474,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68854,0,0) = 0.656308 after 10 iters
+Dominant planewave for band 1: (1.688535,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.6886,0,0) = 0.65633 after 10 iters
+Dominant planewave for band 1: (1.688597,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68866,0,0) = 0.656351 after 10 iters
+Dominant planewave for band 1: (1.688659,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68872,0,0) = 0.656372 after 10 iters
+Dominant planewave for band 1: (1.688720,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68878,0,0) = 0.656394 after 10 iters
+Dominant planewave for band 1: (1.688782,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68884,0,0) = 0.656415 after 10 iters
+Dominant planewave for band 1: (1.688844,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68891,0,0) = 0.656436 after 10 iters
+Dominant planewave for band 1: (1.688905,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68897,0,0) = 0.656458 after 10 iters
+Dominant planewave for band 1: (1.688967,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68903,0,0) = 0.656479 after 10 iters
+Dominant planewave for band 1: (1.689029,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68909,0,0) = 0.6565 after 10 iters
+Dominant planewave for band 1: (1.689090,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68915,0,0) = 0.656522 after 10 iters
+Dominant planewave for band 1: (1.689152,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68921,0,0) = 0.656543 after 10 iters
+Dominant planewave for band 1: (1.689214,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68928,0,0) = 0.656564 after 10 iters
+Dominant planewave for band 1: (1.689275,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68934,0,0) = 0.656586 after 10 iters
+Dominant planewave for band 1: (1.689337,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.6894,0,0) = 0.656607 after 10 iters
+Dominant planewave for band 1: (1.689398,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68946,0,0) = 0.656629 after 10 iters
+Dominant planewave for band 1: (1.689460,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68952,0,0) = 0.65665 after 10 iters
+Dominant planewave for band 1: (1.689522,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68958,0,0) = 0.656671 after 10 iters
+Dominant planewave for band 1: (1.689583,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68965,0,0) = 0.656693 after 10 iters
+Dominant planewave for band 1: (1.689645,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68971,0,0) = 0.656714 after 10 iters
+Dominant planewave for band 1: (1.689707,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68977,0,0) = 0.656735 after 10 iters
+Dominant planewave for band 1: (1.689768,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68983,0,0) = 0.656757 after 10 iters
+Dominant planewave for band 1: (1.689830,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68989,0,0) = 0.656778 after 10 iters
+Dominant planewave for band 1: (1.689892,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.68995,0,0) = 0.656799 after 10 iters
+Dominant planewave for band 1: (1.689953,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.69001,0,0) = 0.656821 after 10 iters
+Dominant planewave for band 1: (1.690015,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.69008,0,0) = 0.656842 after 10 iters
+Dominant planewave for band 1: (1.690077,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.69014,0,0) = 0.656863 after 10 iters
+Dominant planewave for band 1: (1.690138,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.6902,0,0) = 0.656885 after 10 iters
+Dominant planewave for band 1: (1.690200,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.69026,0,0) = 0.656906 after 10 iters
+Dominant planewave for band 1: (1.690261,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.69032,0,0) = 0.656928 after 10 iters
+Dominant planewave for band 1: (1.690323,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.69038,0,0) = 0.656949 after 10 iters
+Dominant planewave for band 1: (1.690385,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.69045,0,0) = 0.65697 after 10 iters
+Dominant planewave for band 1: (1.690446,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.69051,0,0) = 0.656992 after 10 iters
+Dominant planewave for band 1: (1.690508,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.69057,0,0) = 0.657013 after 10 iters
+Dominant planewave for band 1: (1.690570,-0.000000,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.81578,0,0) = 0.845825 after 10 iters
+MPB solved for frequency_1(1.19992,0,0) = 0.649454 after 7 iters
+MPB solved for frequency_1(1.19689,0,0) = 0.648492 after 5 iters
+MPB solved for frequency_1(1.19689,0,0) = 0.648492 after 1 iters
+Dominant planewave for band 1: (1.196887,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.19695,0,0) = 0.648513 after 9 iters
+Dominant planewave for band 1: (1.196955,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.19702,0,0) = 0.648534 after 9 iters
+Dominant planewave for band 1: (1.197022,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.19709,0,0) = 0.648556 after 9 iters
+Dominant planewave for band 1: (1.197089,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.19716,0,0) = 0.648577 after 9 iters
+Dominant planewave for band 1: (1.197156,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.19722,0,0) = 0.648598 after 9 iters
+Dominant planewave for band 1: (1.197223,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.19729,0,0) = 0.64862 after 9 iters
+Dominant planewave for band 1: (1.197290,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.19736,0,0) = 0.648641 after 9 iters
+Dominant planewave for band 1: (1.197358,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.19742,0,0) = 0.648662 after 9 iters
+Dominant planewave for band 1: (1.197425,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.19749,0,0) = 0.648684 after 9 iters
+Dominant planewave for band 1: (1.197492,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.19756,0,0) = 0.648705 after 9 iters
+Dominant planewave for band 1: (1.197559,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.19763,0,0) = 0.648727 after 9 iters
+Dominant planewave for band 1: (1.197626,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.19769,0,0) = 0.648748 after 9 iters
+Dominant planewave for band 1: (1.197693,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.19776,0,0) = 0.648769 after 9 iters
+Dominant planewave for band 1: (1.197761,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.19783,0,0) = 0.648791 after 9 iters
+Dominant planewave for band 1: (1.197828,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.19789,0,0) = 0.648812 after 9 iters
+Dominant planewave for band 1: (1.197895,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.19796,0,0) = 0.648833 after 9 iters
+Dominant planewave for band 1: (1.197962,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.19803,0,0) = 0.648855 after 9 iters
+Dominant planewave for band 1: (1.198029,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.1981,0,0) = 0.648876 after 9 iters
+Dominant planewave for band 1: (1.198096,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.19816,0,0) = 0.648897 after 9 iters
+Dominant planewave for band 1: (1.198164,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.19823,0,0) = 0.648919 after 9 iters
+Dominant planewave for band 1: (1.198231,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.1983,0,0) = 0.64894 after 9 iters
+Dominant planewave for band 1: (1.198298,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.19836,0,0) = 0.648961 after 9 iters
+Dominant planewave for band 1: (1.198365,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.19843,0,0) = 0.648983 after 9 iters
+Dominant planewave for band 1: (1.198432,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.1985,0,0) = 0.649004 after 9 iters
+Dominant planewave for band 1: (1.198499,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.19857,0,0) = 0.649026 after 9 iters
+Dominant planewave for band 1: (1.198566,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.19863,0,0) = 0.649047 after 9 iters
+Dominant planewave for band 1: (1.198634,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.1987,0,0) = 0.649068 after 9 iters
+Dominant planewave for band 1: (1.198701,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.19877,0,0) = 0.64909 after 9 iters
+Dominant planewave for band 1: (1.198768,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.19884,0,0) = 0.649111 after 9 iters
+Dominant planewave for band 1: (1.198835,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.1989,0,0) = 0.649132 after 9 iters
+Dominant planewave for band 1: (1.198902,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.19897,0,0) = 0.649154 after 9 iters
+Dominant planewave for band 1: (1.198969,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.19904,0,0) = 0.649175 after 9 iters
+Dominant planewave for band 1: (1.199037,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.1991,0,0) = 0.649196 after 9 iters
+Dominant planewave for band 1: (1.199104,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.19917,0,0) = 0.649218 after 9 iters
+Dominant planewave for band 1: (1.199171,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.19924,0,0) = 0.649239 after 9 iters
+Dominant planewave for band 1: (1.199238,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.19931,0,0) = 0.64926 after 9 iters
+Dominant planewave for band 1: (1.199305,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.19937,0,0) = 0.649282 after 9 iters
+Dominant planewave for band 1: (1.199372,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.19944,0,0) = 0.649303 after 9 iters
+Dominant planewave for band 1: (1.199440,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.19951,0,0) = 0.649325 after 9 iters
+Dominant planewave for band 1: (1.199507,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.19957,0,0) = 0.649346 after 9 iters
+Dominant planewave for band 1: (1.199574,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.19964,0,0) = 0.649367 after 9 iters
+Dominant planewave for band 1: (1.199641,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.19971,0,0) = 0.649389 after 9 iters
+Dominant planewave for band 1: (1.199708,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.19978,0,0) = 0.64941 after 9 iters
+Dominant planewave for band 1: (1.199775,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.19984,0,0) = 0.649431 after 9 iters
+Dominant planewave for band 1: (1.199842,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.19991,0,0) = 0.649453 after 9 iters
+Dominant planewave for band 1: (1.199910,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.19998,0,0) = 0.649474 after 9 iters
+Dominant planewave for band 1: (1.199977,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20004,0,0) = 0.649495 after 9 iters
+Dominant planewave for band 1: (1.200044,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20011,0,0) = 0.649517 after 9 iters
+Dominant planewave for band 1: (1.200111,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20018,0,0) = 0.649538 after 9 iters
+Dominant planewave for band 1: (1.200178,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20025,0,0) = 0.649559 after 9 iters
+Dominant planewave for band 1: (1.200245,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20031,0,0) = 0.649581 after 9 iters
+Dominant planewave for band 1: (1.200313,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20038,0,0) = 0.649602 after 9 iters
+Dominant planewave for band 1: (1.200380,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20045,0,0) = 0.649624 after 9 iters
+Dominant planewave for band 1: (1.200447,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20051,0,0) = 0.649645 after 9 iters
+Dominant planewave for band 1: (1.200514,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20058,0,0) = 0.649666 after 9 iters
+Dominant planewave for band 1: (1.200581,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20065,0,0) = 0.649688 after 9 iters
+Dominant planewave for band 1: (1.200648,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20072,0,0) = 0.649709 after 9 iters
+Dominant planewave for band 1: (1.200716,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20078,0,0) = 0.64973 after 9 iters
+Dominant planewave for band 1: (1.200783,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20085,0,0) = 0.649752 after 9 iters
+Dominant planewave for band 1: (1.200850,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20092,0,0) = 0.649773 after 9 iters
+Dominant planewave for band 1: (1.200917,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20098,0,0) = 0.649794 after 9 iters
+Dominant planewave for band 1: (1.200984,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20105,0,0) = 0.649816 after 9 iters
+Dominant planewave for band 1: (1.201051,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20112,0,0) = 0.649837 after 9 iters
+Dominant planewave for band 1: (1.201118,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20119,0,0) = 0.649858 after 9 iters
+Dominant planewave for band 1: (1.201186,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20125,0,0) = 0.64988 after 9 iters
+Dominant planewave for band 1: (1.201253,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20132,0,0) = 0.649901 after 9 iters
+Dominant planewave for band 1: (1.201320,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20139,0,0) = 0.649923 after 9 iters
+Dominant planewave for band 1: (1.201387,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20145,0,0) = 0.649944 after 9 iters
+Dominant planewave for band 1: (1.201454,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20152,0,0) = 0.649965 after 9 iters
+Dominant planewave for band 1: (1.201521,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20159,0,0) = 0.649987 after 9 iters
+Dominant planewave for band 1: (1.201589,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20166,0,0) = 0.650008 after 9 iters
+Dominant planewave for band 1: (1.201656,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20172,0,0) = 0.650029 after 9 iters
+Dominant planewave for band 1: (1.201723,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20179,0,0) = 0.650051 after 9 iters
+Dominant planewave for band 1: (1.201790,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20186,0,0) = 0.650072 after 9 iters
+Dominant planewave for band 1: (1.201857,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20192,0,0) = 0.650093 after 9 iters
+Dominant planewave for band 1: (1.201924,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20199,0,0) = 0.650115 after 9 iters
+Dominant planewave for band 1: (1.201992,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20206,0,0) = 0.650136 after 9 iters
+Dominant planewave for band 1: (1.202059,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20213,0,0) = 0.650157 after 9 iters
+Dominant planewave for band 1: (1.202126,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20219,0,0) = 0.650179 after 9 iters
+Dominant planewave for band 1: (1.202193,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20226,0,0) = 0.6502 after 9 iters
+Dominant planewave for band 1: (1.202260,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20233,0,0) = 0.650222 after 9 iters
+Dominant planewave for band 1: (1.202327,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20239,0,0) = 0.650243 after 9 iters
+Dominant planewave for band 1: (1.202394,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20246,0,0) = 0.650264 after 9 iters
+Dominant planewave for band 1: (1.202462,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20253,0,0) = 0.650286 after 9 iters
+Dominant planewave for band 1: (1.202529,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.2026,0,0) = 0.650307 after 9 iters
+Dominant planewave for band 1: (1.202596,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20266,0,0) = 0.650328 after 9 iters
+Dominant planewave for band 1: (1.202663,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20273,0,0) = 0.65035 after 9 iters
+Dominant planewave for band 1: (1.202730,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.2028,0,0) = 0.650371 after 9 iters
+Dominant planewave for band 1: (1.202797,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20286,0,0) = 0.650392 after 9 iters
+Dominant planewave for band 1: (1.202865,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20293,0,0) = 0.650414 after 9 iters
+Dominant planewave for band 1: (1.202932,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.203,0,0) = 0.650435 after 9 iters
+Dominant planewave for band 1: (1.202999,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20307,0,0) = 0.650456 after 9 iters
+Dominant planewave for band 1: (1.203066,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20313,0,0) = 0.650478 after 9 iters
+Dominant planewave for band 1: (1.203133,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.2032,0,0) = 0.650499 after 9 iters
+Dominant planewave for band 1: (1.203200,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20327,0,0) = 0.650521 after 9 iters
+Dominant planewave for band 1: (1.203267,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20333,0,0) = 0.650542 after 9 iters
+Dominant planewave for band 1: (1.203335,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.2034,0,0) = 0.650563 after 9 iters
+Dominant planewave for band 1: (1.203402,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20347,0,0) = 0.650585 after 9 iters
+Dominant planewave for band 1: (1.203469,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20354,0,0) = 0.650606 after 9 iters
+Dominant planewave for band 1: (1.203536,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.2036,0,0) = 0.650627 after 9 iters
+Dominant planewave for band 1: (1.203603,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20367,0,0) = 0.650649 after 9 iters
+Dominant planewave for band 1: (1.203670,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20374,0,0) = 0.65067 after 9 iters
+Dominant planewave for band 1: (1.203738,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.2038,0,0) = 0.650691 after 9 iters
+Dominant planewave for band 1: (1.203805,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20387,0,0) = 0.650713 after 9 iters
+Dominant planewave for band 1: (1.203872,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20394,0,0) = 0.650734 after 9 iters
+Dominant planewave for band 1: (1.203939,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20401,0,0) = 0.650755 after 9 iters
+Dominant planewave for band 1: (1.204006,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20407,0,0) = 0.650777 after 9 iters
+Dominant planewave for band 1: (1.204073,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20414,0,0) = 0.650798 after 9 iters
+Dominant planewave for band 1: (1.204141,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20421,0,0) = 0.650819 after 9 iters
+Dominant planewave for band 1: (1.204208,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20427,0,0) = 0.650841 after 9 iters
+Dominant planewave for band 1: (1.204275,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20434,0,0) = 0.650862 after 9 iters
+Dominant planewave for band 1: (1.204342,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20441,0,0) = 0.650884 after 9 iters
+Dominant planewave for band 1: (1.204409,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20448,0,0) = 0.650905 after 9 iters
+Dominant planewave for band 1: (1.204476,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20454,0,0) = 0.650926 after 9 iters
+Dominant planewave for band 1: (1.204543,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20461,0,0) = 0.650948 after 9 iters
+Dominant planewave for band 1: (1.204611,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20468,0,0) = 0.650969 after 9 iters
+Dominant planewave for band 1: (1.204678,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20474,0,0) = 0.65099 after 9 iters
+Dominant planewave for band 1: (1.204745,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20481,0,0) = 0.651012 after 9 iters
+Dominant planewave for band 1: (1.204812,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20488,0,0) = 0.651033 after 9 iters
+Dominant planewave for band 1: (1.204879,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20495,0,0) = 0.651054 after 9 iters
+Dominant planewave for band 1: (1.204946,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20501,0,0) = 0.651076 after 9 iters
+Dominant planewave for band 1: (1.205014,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20508,0,0) = 0.651097 after 9 iters
+Dominant planewave for band 1: (1.205081,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20515,0,0) = 0.651118 after 9 iters
+Dominant planewave for band 1: (1.205148,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20521,0,0) = 0.65114 after 9 iters
+Dominant planewave for band 1: (1.205215,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20528,0,0) = 0.651161 after 9 iters
+Dominant planewave for band 1: (1.205282,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20535,0,0) = 0.651183 after 9 iters
+Dominant planewave for band 1: (1.205349,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20542,0,0) = 0.651204 after 9 iters
+Dominant planewave for band 1: (1.205416,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20548,0,0) = 0.651225 after 9 iters
+Dominant planewave for band 1: (1.205484,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20555,0,0) = 0.651247 after 9 iters
+Dominant planewave for band 1: (1.205551,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20562,0,0) = 0.651268 after 9 iters
+Dominant planewave for band 1: (1.205618,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20569,0,0) = 0.651289 after 9 iters
+Dominant planewave for band 1: (1.205685,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20575,0,0) = 0.651311 after 9 iters
+Dominant planewave for band 1: (1.205752,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20582,0,0) = 0.651332 after 9 iters
+Dominant planewave for band 1: (1.205819,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20589,0,0) = 0.651353 after 9 iters
+Dominant planewave for band 1: (1.205887,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20595,0,0) = 0.651375 after 9 iters
+Dominant planewave for band 1: (1.205954,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20602,0,0) = 0.651396 after 9 iters
+Dominant planewave for band 1: (1.206021,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20609,0,0) = 0.651417 after 9 iters
+Dominant planewave for band 1: (1.206088,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20616,0,0) = 0.651439 after 9 iters
+Dominant planewave for band 1: (1.206155,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20622,0,0) = 0.65146 after 9 iters
+Dominant planewave for band 1: (1.206222,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20629,0,0) = 0.651482 after 9 iters
+Dominant planewave for band 1: (1.206289,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20636,0,0) = 0.651503 after 9 iters
+Dominant planewave for band 1: (1.206357,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20642,0,0) = 0.651524 after 9 iters
+Dominant planewave for band 1: (1.206424,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20649,0,0) = 0.651546 after 9 iters
+Dominant planewave for band 1: (1.206491,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20656,0,0) = 0.651567 after 9 iters
+Dominant planewave for band 1: (1.206558,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20663,0,0) = 0.651588 after 9 iters
+Dominant planewave for band 1: (1.206625,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20669,0,0) = 0.65161 after 9 iters
+Dominant planewave for band 1: (1.206692,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20676,0,0) = 0.651631 after 9 iters
+Dominant planewave for band 1: (1.206760,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20683,0,0) = 0.651652 after 9 iters
+Dominant planewave for band 1: (1.206827,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20689,0,0) = 0.651674 after 9 iters
+Dominant planewave for band 1: (1.206894,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20696,0,0) = 0.651695 after 9 iters
+Dominant planewave for band 1: (1.206961,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20703,0,0) = 0.651716 after 9 iters
+Dominant planewave for band 1: (1.207028,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.2071,0,0) = 0.651738 after 9 iters
+Dominant planewave for band 1: (1.207095,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20716,0,0) = 0.651759 after 9 iters
+Dominant planewave for band 1: (1.207162,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20723,0,0) = 0.651781 after 9 iters
+Dominant planewave for band 1: (1.207230,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.2073,0,0) = 0.651802 after 9 iters
+Dominant planewave for band 1: (1.207297,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20736,0,0) = 0.651823 after 9 iters
+Dominant planewave for band 1: (1.207364,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20743,0,0) = 0.651845 after 9 iters
+Dominant planewave for band 1: (1.207431,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.2075,0,0) = 0.651866 after 9 iters
+Dominant planewave for band 1: (1.207498,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20757,0,0) = 0.651887 after 9 iters
+Dominant planewave for band 1: (1.207565,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20763,0,0) = 0.651909 after 9 iters
+Dominant planewave for band 1: (1.207633,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.2077,0,0) = 0.65193 after 9 iters
+Dominant planewave for band 1: (1.207700,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20777,0,0) = 0.651951 after 9 iters
+Dominant planewave for band 1: (1.207767,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20783,0,0) = 0.651973 after 9 iters
+Dominant planewave for band 1: (1.207834,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.2079,0,0) = 0.651994 after 9 iters
+Dominant planewave for band 1: (1.207901,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20797,0,0) = 0.652015 after 9 iters
+Dominant planewave for band 1: (1.207968,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20804,0,0) = 0.652037 after 9 iters
+Dominant planewave for band 1: (1.208036,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.2081,0,0) = 0.652058 after 9 iters
+Dominant planewave for band 1: (1.208103,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20817,0,0) = 0.65208 after 9 iters
+Dominant planewave for band 1: (1.208170,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20824,0,0) = 0.652101 after 9 iters
+Dominant planewave for band 1: (1.208237,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.2083,0,0) = 0.652122 after 9 iters
+Dominant planewave for band 1: (1.208304,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20837,0,0) = 0.652144 after 9 iters
+Dominant planewave for band 1: (1.208371,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20844,0,0) = 0.652165 after 9 iters
+Dominant planewave for band 1: (1.208438,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20851,0,0) = 0.652186 after 9 iters
+Dominant planewave for band 1: (1.208506,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20857,0,0) = 0.652208 after 9 iters
+Dominant planewave for band 1: (1.208573,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20864,0,0) = 0.652229 after 9 iters
+Dominant planewave for band 1: (1.208640,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20871,0,0) = 0.65225 after 9 iters
+Dominant planewave for band 1: (1.208707,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20877,0,0) = 0.652272 after 9 iters
+Dominant planewave for band 1: (1.208774,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20884,0,0) = 0.652293 after 9 iters
+Dominant planewave for band 1: (1.208841,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20891,0,0) = 0.652314 after 9 iters
+Dominant planewave for band 1: (1.208909,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20898,0,0) = 0.652336 after 9 iters
+Dominant planewave for band 1: (1.208976,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20904,0,0) = 0.652357 after 9 iters
+Dominant planewave for band 1: (1.209043,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20911,0,0) = 0.652379 after 9 iters
+Dominant planewave for band 1: (1.209110,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20918,0,0) = 0.6524 after 9 iters
+Dominant planewave for band 1: (1.209177,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20924,0,0) = 0.652421 after 9 iters
+Dominant planewave for band 1: (1.209244,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20931,0,0) = 0.652443 after 9 iters
+Dominant planewave for band 1: (1.209311,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20938,0,0) = 0.652464 after 9 iters
+Dominant planewave for band 1: (1.209379,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20945,0,0) = 0.652485 after 9 iters
+Dominant planewave for band 1: (1.209446,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20951,0,0) = 0.652507 after 9 iters
+Dominant planewave for band 1: (1.209513,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20958,0,0) = 0.652528 after 9 iters
+Dominant planewave for band 1: (1.209580,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20965,0,0) = 0.652549 after 9 iters
+Dominant planewave for band 1: (1.209647,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20971,0,0) = 0.652571 after 9 iters
+Dominant planewave for band 1: (1.209714,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20978,0,0) = 0.652592 after 9 iters
+Dominant planewave for band 1: (1.209782,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20985,0,0) = 0.652613 after 9 iters
+Dominant planewave for band 1: (1.209849,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20992,0,0) = 0.652635 after 9 iters
+Dominant planewave for band 1: (1.209916,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.20998,0,0) = 0.652656 after 9 iters
+Dominant planewave for band 1: (1.209983,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21005,0,0) = 0.652678 after 9 iters
+Dominant planewave for band 1: (1.210050,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21012,0,0) = 0.652699 after 9 iters
+Dominant planewave for band 1: (1.210117,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21018,0,0) = 0.65272 after 9 iters
+Dominant planewave for band 1: (1.210184,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21025,0,0) = 0.652742 after 9 iters
+Dominant planewave for band 1: (1.210252,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21032,0,0) = 0.652763 after 9 iters
+Dominant planewave for band 1: (1.210319,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21039,0,0) = 0.652784 after 9 iters
+Dominant planewave for band 1: (1.210386,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21045,0,0) = 0.652806 after 9 iters
+Dominant planewave for band 1: (1.210453,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21052,0,0) = 0.652827 after 9 iters
+Dominant planewave for band 1: (1.210520,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21059,0,0) = 0.652848 after 9 iters
+Dominant planewave for band 1: (1.210587,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21065,0,0) = 0.65287 after 9 iters
+Dominant planewave for band 1: (1.210655,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21072,0,0) = 0.652891 after 9 iters
+Dominant planewave for band 1: (1.210722,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21079,0,0) = 0.652912 after 9 iters
+Dominant planewave for band 1: (1.210789,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21086,0,0) = 0.652934 after 9 iters
+Dominant planewave for band 1: (1.210856,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21092,0,0) = 0.652955 after 9 iters
+Dominant planewave for band 1: (1.210923,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21099,0,0) = 0.652977 after 9 iters
+Dominant planewave for band 1: (1.210990,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21106,0,0) = 0.652998 after 9 iters
+Dominant planewave for band 1: (1.211057,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21112,0,0) = 0.653019 after 9 iters
+Dominant planewave for band 1: (1.211125,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21119,0,0) = 0.653041 after 9 iters
+Dominant planewave for band 1: (1.211192,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21126,0,0) = 0.653062 after 9 iters
+Dominant planewave for band 1: (1.211259,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21133,0,0) = 0.653083 after 9 iters
+Dominant planewave for band 1: (1.211326,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21139,0,0) = 0.653105 after 9 iters
+Dominant planewave for band 1: (1.211393,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21146,0,0) = 0.653126 after 9 iters
+Dominant planewave for band 1: (1.211460,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21153,0,0) = 0.653147 after 9 iters
+Dominant planewave for band 1: (1.211527,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21159,0,0) = 0.653169 after 9 iters
+Dominant planewave for band 1: (1.211595,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21166,0,0) = 0.65319 after 9 iters
+Dominant planewave for band 1: (1.211662,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21173,0,0) = 0.653211 after 9 iters
+Dominant planewave for band 1: (1.211729,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.2118,0,0) = 0.653233 after 9 iters
+Dominant planewave for band 1: (1.211796,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21186,0,0) = 0.653254 after 9 iters
+Dominant planewave for band 1: (1.211863,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21193,0,0) = 0.653276 after 9 iters
+Dominant planewave for band 1: (1.211930,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.212,0,0) = 0.653297 after 9 iters
+Dominant planewave for band 1: (1.211998,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21206,0,0) = 0.653318 after 9 iters
+Dominant planewave for band 1: (1.212065,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21213,0,0) = 0.65334 after 9 iters
+Dominant planewave for band 1: (1.212132,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.2122,0,0) = 0.653361 after 9 iters
+Dominant planewave for band 1: (1.212199,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21227,0,0) = 0.653382 after 9 iters
+Dominant planewave for band 1: (1.212266,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21233,0,0) = 0.653404 after 9 iters
+Dominant planewave for band 1: (1.212333,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.2124,0,0) = 0.653425 after 9 iters
+Dominant planewave for band 1: (1.212400,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21247,0,0) = 0.653446 after 9 iters
+Dominant planewave for band 1: (1.212468,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21253,0,0) = 0.653468 after 9 iters
+Dominant planewave for band 1: (1.212535,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.2126,0,0) = 0.653489 after 9 iters
+Dominant planewave for band 1: (1.212602,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21267,0,0) = 0.65351 after 9 iters
+Dominant planewave for band 1: (1.212669,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21274,0,0) = 0.653532 after 9 iters
+Dominant planewave for band 1: (1.212736,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.2128,0,0) = 0.653553 after 9 iters
+Dominant planewave for band 1: (1.212803,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21287,0,0) = 0.653575 after 9 iters
+Dominant planewave for band 1: (1.212871,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21294,0,0) = 0.653596 after 9 iters
+Dominant planewave for band 1: (1.212938,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.213,0,0) = 0.653617 after 9 iters
+Dominant planewave for band 1: (1.213005,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21307,0,0) = 0.653639 after 9 iters
+Dominant planewave for band 1: (1.213072,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21314,0,0) = 0.65366 after 9 iters
+Dominant planewave for band 1: (1.213139,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21321,0,0) = 0.653681 after 9 iters
+Dominant planewave for band 1: (1.213206,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21327,0,0) = 0.653703 after 9 iters
+Dominant planewave for band 1: (1.213273,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21334,0,0) = 0.653724 after 9 iters
+Dominant planewave for band 1: (1.213341,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21341,0,0) = 0.653745 after 9 iters
+Dominant planewave for band 1: (1.213408,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21347,0,0) = 0.653767 after 9 iters
+Dominant planewave for band 1: (1.213475,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21354,0,0) = 0.653788 after 9 iters
+Dominant planewave for band 1: (1.213542,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21361,0,0) = 0.653809 after 9 iters
+Dominant planewave for band 1: (1.213609,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21368,0,0) = 0.653831 after 9 iters
+Dominant planewave for band 1: (1.213676,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21374,0,0) = 0.653852 after 9 iters
+Dominant planewave for band 1: (1.213744,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21381,0,0) = 0.653874 after 9 iters
+Dominant planewave for band 1: (1.213811,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21388,0,0) = 0.653895 after 9 iters
+Dominant planewave for band 1: (1.213878,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21394,0,0) = 0.653916 after 9 iters
+Dominant planewave for band 1: (1.213945,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21401,0,0) = 0.653938 after 9 iters
+Dominant planewave for band 1: (1.214012,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21408,0,0) = 0.653959 after 9 iters
+Dominant planewave for band 1: (1.214079,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21415,0,0) = 0.65398 after 9 iters
+Dominant planewave for band 1: (1.214146,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21421,0,0) = 0.654002 after 9 iters
+Dominant planewave for band 1: (1.214214,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21428,0,0) = 0.654023 after 9 iters
+Dominant planewave for band 1: (1.214281,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21435,0,0) = 0.654044 after 9 iters
+Dominant planewave for band 1: (1.214348,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21442,0,0) = 0.654066 after 9 iters
+Dominant planewave for band 1: (1.214415,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21448,0,0) = 0.654087 after 9 iters
+Dominant planewave for band 1: (1.214482,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21455,0,0) = 0.654108 after 9 iters
+Dominant planewave for band 1: (1.214549,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21462,0,0) = 0.65413 after 9 iters
+Dominant planewave for band 1: (1.214616,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21468,0,0) = 0.654151 after 9 iters
+Dominant planewave for band 1: (1.214684,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21475,0,0) = 0.654173 after 9 iters
+Dominant planewave for band 1: (1.214751,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21482,0,0) = 0.654194 after 9 iters
+Dominant planewave for band 1: (1.214818,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21489,0,0) = 0.654215 after 9 iters
+Dominant planewave for band 1: (1.214885,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21495,0,0) = 0.654237 after 9 iters
+Dominant planewave for band 1: (1.214952,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21502,0,0) = 0.654258 after 9 iters
+Dominant planewave for band 1: (1.215019,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21509,0,0) = 0.654279 after 9 iters
+Dominant planewave for band 1: (1.215087,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21515,0,0) = 0.654301 after 9 iters
+Dominant planewave for band 1: (1.215154,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21522,0,0) = 0.654322 after 9 iters
+Dominant planewave for band 1: (1.215221,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21529,0,0) = 0.654343 after 9 iters
+Dominant planewave for band 1: (1.215288,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21536,0,0) = 0.654365 after 9 iters
+Dominant planewave for band 1: (1.215355,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21542,0,0) = 0.654386 after 9 iters
+Dominant planewave for band 1: (1.215422,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21549,0,0) = 0.654407 after 9 iters
+Dominant planewave for band 1: (1.215489,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21556,0,0) = 0.654429 after 9 iters
+Dominant planewave for band 1: (1.215557,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21562,0,0) = 0.65445 after 9 iters
+Dominant planewave for band 1: (1.215624,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21569,0,0) = 0.654472 after 9 iters
+Dominant planewave for band 1: (1.215691,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21576,0,0) = 0.654493 after 9 iters
+Dominant planewave for band 1: (1.215758,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21583,0,0) = 0.654514 after 9 iters
+Dominant planewave for band 1: (1.215825,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21589,0,0) = 0.654536 after 9 iters
+Dominant planewave for band 1: (1.215892,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21596,0,0) = 0.654557 after 9 iters
+Dominant planewave for band 1: (1.215960,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21603,0,0) = 0.654578 after 9 iters
+Dominant planewave for band 1: (1.216027,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21609,0,0) = 0.6546 after 9 iters
+Dominant planewave for band 1: (1.216094,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21616,0,0) = 0.654621 after 9 iters
+Dominant planewave for band 1: (1.216161,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21623,0,0) = 0.654642 after 9 iters
+Dominant planewave for band 1: (1.216228,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.2163,0,0) = 0.654664 after 9 iters
+Dominant planewave for band 1: (1.216295,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21636,0,0) = 0.654685 after 9 iters
+Dominant planewave for band 1: (1.216362,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21643,0,0) = 0.654706 after 9 iters
+Dominant planewave for band 1: (1.216430,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.2165,0,0) = 0.654728 after 9 iters
+Dominant planewave for band 1: (1.216497,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21656,0,0) = 0.654749 after 9 iters
+Dominant planewave for band 1: (1.216564,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21663,0,0) = 0.65477 after 9 iters
+Dominant planewave for band 1: (1.216631,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.2167,0,0) = 0.654792 after 9 iters
+Dominant planewave for band 1: (1.216698,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21677,0,0) = 0.654813 after 9 iters
+Dominant planewave for band 1: (1.216765,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21683,0,0) = 0.654835 after 9 iters
+Dominant planewave for band 1: (1.216832,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.2169,0,0) = 0.654856 after 9 iters
+Dominant planewave for band 1: (1.216900,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21697,0,0) = 0.654877 after 9 iters
+Dominant planewave for band 1: (1.216967,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21703,0,0) = 0.654899 after 9 iters
+Dominant planewave for band 1: (1.217034,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.2171,0,0) = 0.65492 after 9 iters
+Dominant planewave for band 1: (1.217101,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21717,0,0) = 0.654941 after 9 iters
+Dominant planewave for band 1: (1.217168,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21724,0,0) = 0.654963 after 9 iters
+Dominant planewave for band 1: (1.217235,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.2173,0,0) = 0.654984 after 9 iters
+Dominant planewave for band 1: (1.217303,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21737,0,0) = 0.655005 after 9 iters
+Dominant planewave for band 1: (1.217370,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21744,0,0) = 0.655027 after 9 iters
+Dominant planewave for band 1: (1.217437,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.2175,0,0) = 0.655048 after 9 iters
+Dominant planewave for band 1: (1.217504,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21757,0,0) = 0.655069 after 9 iters
+Dominant planewave for band 1: (1.217571,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21764,0,0) = 0.655091 after 9 iters
+Dominant planewave for band 1: (1.217638,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21771,0,0) = 0.655112 after 9 iters
+Dominant planewave for band 1: (1.217705,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21777,0,0) = 0.655134 after 9 iters
+Dominant planewave for band 1: (1.217773,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21784,0,0) = 0.655155 after 9 iters
+Dominant planewave for band 1: (1.217840,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21791,0,0) = 0.655176 after 9 iters
+Dominant planewave for band 1: (1.217907,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21797,0,0) = 0.655198 after 9 iters
+Dominant planewave for band 1: (1.217974,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21804,0,0) = 0.655219 after 9 iters
+Dominant planewave for band 1: (1.218041,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21811,0,0) = 0.65524 after 9 iters
+Dominant planewave for band 1: (1.218108,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21818,0,0) = 0.655262 after 9 iters
+Dominant planewave for band 1: (1.218175,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21824,0,0) = 0.655283 after 9 iters
+Dominant planewave for band 1: (1.218243,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21831,0,0) = 0.655304 after 9 iters
+Dominant planewave for band 1: (1.218310,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21838,0,0) = 0.655326 after 9 iters
+Dominant planewave for band 1: (1.218377,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21844,0,0) = 0.655347 after 9 iters
+Dominant planewave for band 1: (1.218444,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21851,0,0) = 0.655368 after 9 iters
+Dominant planewave for band 1: (1.218511,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21858,0,0) = 0.65539 after 9 iters
+Dominant planewave for band 1: (1.218578,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21865,0,0) = 0.655411 after 9 iters
+Dominant planewave for band 1: (1.218646,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21871,0,0) = 0.655433 after 9 iters
+Dominant planewave for band 1: (1.218713,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21878,0,0) = 0.655454 after 9 iters
+Dominant planewave for band 1: (1.218780,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21885,0,0) = 0.655475 after 9 iters
+Dominant planewave for band 1: (1.218847,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21891,0,0) = 0.655497 after 9 iters
+Dominant planewave for band 1: (1.218914,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21898,0,0) = 0.655518 after 9 iters
+Dominant planewave for band 1: (1.218981,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21905,0,0) = 0.655539 after 9 iters
+Dominant planewave for band 1: (1.219048,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21912,0,0) = 0.655561 after 9 iters
+Dominant planewave for band 1: (1.219116,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21918,0,0) = 0.655582 after 9 iters
+Dominant planewave for band 1: (1.219183,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21925,0,0) = 0.655603 after 9 iters
+Dominant planewave for band 1: (1.219250,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21932,0,0) = 0.655625 after 9 iters
+Dominant planewave for band 1: (1.219317,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21938,0,0) = 0.655646 after 9 iters
+Dominant planewave for band 1: (1.219384,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21945,0,0) = 0.655667 after 9 iters
+Dominant planewave for band 1: (1.219451,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21952,0,0) = 0.655689 after 9 iters
+Dominant planewave for band 1: (1.219518,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21959,0,0) = 0.65571 after 9 iters
+Dominant planewave for band 1: (1.219586,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21965,0,0) = 0.655732 after 9 iters
+Dominant planewave for band 1: (1.219653,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21972,0,0) = 0.655753 after 9 iters
+Dominant planewave for band 1: (1.219720,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21979,0,0) = 0.655774 after 9 iters
+Dominant planewave for band 1: (1.219787,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21985,0,0) = 0.655796 after 9 iters
+Dominant planewave for band 1: (1.219854,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21992,0,0) = 0.655817 after 9 iters
+Dominant planewave for band 1: (1.219921,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.21999,0,0) = 0.655838 after 9 iters
+Dominant planewave for band 1: (1.219989,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22006,0,0) = 0.65586 after 9 iters
+Dominant planewave for band 1: (1.220056,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22012,0,0) = 0.655881 after 9 iters
+Dominant planewave for band 1: (1.220123,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22019,0,0) = 0.655902 after 9 iters
+Dominant planewave for band 1: (1.220190,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22026,0,0) = 0.655924 after 9 iters
+Dominant planewave for band 1: (1.220257,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22032,0,0) = 0.655945 after 9 iters
+Dominant planewave for band 1: (1.220324,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22039,0,0) = 0.655966 after 9 iters
+Dominant planewave for band 1: (1.220391,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22046,0,0) = 0.655988 after 9 iters
+Dominant planewave for band 1: (1.220459,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22053,0,0) = 0.656009 after 9 iters
+Dominant planewave for band 1: (1.220526,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22059,0,0) = 0.656031 after 9 iters
+Dominant planewave for band 1: (1.220593,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22066,0,0) = 0.656052 after 9 iters
+Dominant planewave for band 1: (1.220660,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22073,0,0) = 0.656073 after 9 iters
+Dominant planewave for band 1: (1.220727,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22079,0,0) = 0.656095 after 9 iters
+Dominant planewave for band 1: (1.220794,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22086,0,0) = 0.656116 after 9 iters
+Dominant planewave for band 1: (1.220861,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22093,0,0) = 0.656137 after 9 iters
+Dominant planewave for band 1: (1.220929,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.221,0,0) = 0.656159 after 9 iters
+Dominant planewave for band 1: (1.220996,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22106,0,0) = 0.65618 after 9 iters
+Dominant planewave for band 1: (1.221063,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22113,0,0) = 0.656201 after 9 iters
+Dominant planewave for band 1: (1.221130,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.2212,0,0) = 0.656223 after 9 iters
+Dominant planewave for band 1: (1.221197,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22126,0,0) = 0.656244 after 9 iters
+Dominant planewave for band 1: (1.221264,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22133,0,0) = 0.656265 after 9 iters
+Dominant planewave for band 1: (1.221332,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.2214,0,0) = 0.656287 after 9 iters
+Dominant planewave for band 1: (1.221399,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22147,0,0) = 0.656308 after 9 iters
+Dominant planewave for band 1: (1.221466,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22153,0,0) = 0.65633 after 9 iters
+Dominant planewave for band 1: (1.221533,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.2216,0,0) = 0.656351 after 9 iters
+Dominant planewave for band 1: (1.221600,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22167,0,0) = 0.656372 after 9 iters
+Dominant planewave for band 1: (1.221667,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22173,0,0) = 0.656394 after 9 iters
+Dominant planewave for band 1: (1.221734,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.2218,0,0) = 0.656415 after 9 iters
+Dominant planewave for band 1: (1.221802,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22187,0,0) = 0.656436 after 9 iters
+Dominant planewave for band 1: (1.221869,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22194,0,0) = 0.656458 after 9 iters
+Dominant planewave for band 1: (1.221936,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.222,0,0) = 0.656479 after 9 iters
+Dominant planewave for band 1: (1.222003,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22207,0,0) = 0.6565 after 9 iters
+Dominant planewave for band 1: (1.222070,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22214,0,0) = 0.656522 after 9 iters
+Dominant planewave for band 1: (1.222137,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.2222,0,0) = 0.656543 after 9 iters
+Dominant planewave for band 1: (1.222204,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22227,0,0) = 0.656564 after 9 iters
+Dominant planewave for band 1: (1.222272,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22234,0,0) = 0.656586 after 9 iters
+Dominant planewave for band 1: (1.222339,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22241,0,0) = 0.656607 after 9 iters
+Dominant planewave for band 1: (1.222406,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22247,0,0) = 0.656629 after 9 iters
+Dominant planewave for band 1: (1.222473,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22254,0,0) = 0.65665 after 9 iters
+Dominant planewave for band 1: (1.222540,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22261,0,0) = 0.656671 after 9 iters
+Dominant planewave for band 1: (1.222607,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22267,0,0) = 0.656693 after 9 iters
+Dominant planewave for band 1: (1.222675,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22274,0,0) = 0.656714 after 9 iters
+Dominant planewave for band 1: (1.222742,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22281,0,0) = 0.656735 after 9 iters
+Dominant planewave for band 1: (1.222809,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22288,0,0) = 0.656757 after 9 iters
+Dominant planewave for band 1: (1.222876,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22294,0,0) = 0.656778 after 9 iters
+Dominant planewave for band 1: (1.222943,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22301,0,0) = 0.656799 after 9 iters
+Dominant planewave for band 1: (1.223010,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22308,0,0) = 0.656821 after 9 iters
+Dominant planewave for band 1: (1.223077,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22314,0,0) = 0.656842 after 9 iters
+Dominant planewave for band 1: (1.223145,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22321,0,0) = 0.656863 after 9 iters
+Dominant planewave for band 1: (1.223212,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22328,0,0) = 0.656885 after 9 iters
+Dominant planewave for band 1: (1.223279,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22335,0,0) = 0.656906 after 9 iters
+Dominant planewave for band 1: (1.223346,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22341,0,0) = 0.656928 after 9 iters
+Dominant planewave for band 1: (1.223413,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22348,0,0) = 0.656949 after 9 iters
+Dominant planewave for band 1: (1.223480,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22355,0,0) = 0.65697 after 9 iters
+Dominant planewave for band 1: (1.223547,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22361,0,0) = 0.656992 after 9 iters
+Dominant planewave for band 1: (1.223615,-0.675676,0.000000)
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+MPB solved for frequency_1(1.22368,0,0) = 0.657013 after 9 iters
+Dominant planewave for band 1: (1.223682,-0.675676,0.000000)
+
+模擬結束時間 500（Meep 時間單位）
+波長(nm)   總通量(3W)   基模功率    基模/總通量   奇模/總通量
+ 1522.04        5.102       5.103        1.000        0.000
+ 1532.00        24.42       24.43        1.000        0.000
+ 1542.04        4.968       4.969        1.000        0.000
+全窗口平均：基模/總通量 = 1.000，奇模/總通量 = 0.000
+
+不同監測線／位置的通量（相對於 3W 線，窗口平均）：
+  1W 線（長 0.50 µm）：0.930
+  2W 線（長 1.00 µm）：0.999
+  往光源方向 3 µm 的 3W 線（長 1.48 µm）：1.000
+
+判讀：基模/總通量 >= 0.9 且上面三個比值接近 1 -> 監測器沒有稀釋凹谷；否則光源/監測器要改成本徵模式。
+已存 bus_modes.npz
+
+Elapsed run time = 2.0684 s
