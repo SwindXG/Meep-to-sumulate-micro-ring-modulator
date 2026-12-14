@@ -393,6 +393,7 @@ python replot_from_npz.py --xlim 1537 1542      # 手動指定 x 軸範圍 (nm)
 | `gap_er/` | `scripts/run_gap_er.sh` | W_BUS=0.30 下 gap 對 ER 的驗證 |
 | `split_check/` | `scripts/run_split_check.sh` | R=5 共振分裂（網格階梯效應）檢查 |
 | `fast_eval/` | `fast_eval.py`、`sweep_bias_doping.py` | Harminv + CMT 快速評估的 gap 掃描、偏壓 × 摻雜掃描、只有環的 Q_i 快取 |
+| `dyn_eval/` | `dyn_eval.py` | 由 fast_eval 結果算 25 Gb/s NRZ、0 到 −2 V 的動態 ER / OMA / 眼高（時域 CMT，不跑 Meep） |
 | `sweep_results_pn.csv` | 掃描結果（預設輸出檔名），每組一列、共 15 欄（欄位見 7.2），每跑完一組就寫入一列 |
 | `mrm_cross_compare.xlsx` | R × gap × 解析度 交叉比對表：把 CSV 貼進去，自動填好各指標的對照表與收斂檢查（用法見 9.2） |
 
