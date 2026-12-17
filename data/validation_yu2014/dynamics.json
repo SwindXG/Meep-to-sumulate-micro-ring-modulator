@@ -1,0 +1,38 @@
+{
+ "-95pm": {
+  "ours": 14.91675754873504,
+  "paper_model": 15.1,
+  "paper_measured": 13,
+  "peak_dB": 0.0
+ },
+ "-35pm": {
+  "ours": 6.141881796759817,
+  "paper_model": 6.2,
+  "paper_measured": 6.1,
+  "peak_dB": 0.0
+ },
+ "-15pm": {
+  "ours": 4.81408217535852,
+  "paper_model": 5,
+  "paper_measured": 5.6,
+  "peak_dB": 0.0
+ },
+ "+35pm": {
+  "ours": 6.733960030805806,
+  "paper_model": 6.9,
+  "paper_measured": 6.4,
+  "peak_dB": 0.0
+ },
+ "+75pm": {
+  "ours": 14.115263103117554,
+  "paper_model": 14.2,
+  "paper_measured": 14.4,
+  "peak_dB": 0.4679516379816006
+ },
+ "+105pm": {
+  "ours": 20.952126412660256,
+  "paper_model": 21,
+  "paper_measured": 19.5,
+  "peak_dB": 2.319183599326621
+ }
+}

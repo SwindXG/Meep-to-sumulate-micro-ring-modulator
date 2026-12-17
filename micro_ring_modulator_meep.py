@@ -114,7 +114,14 @@ PARAMS = dict(
                       #   "soref"：Soref & Bennett (1987) 經驗式，1.55 µm：Δα = 8.5e-18·ΔNe + 6.0e-18·ΔNh（cm^-1，N 單位 cm^-3），
                       #            與實驗吻合較好，約比 Drude 大 4 倍；此時吸收與 μ、τ、m* 無關。
                       #   "drude"：由遷移率與有效質量算（e³λ²/(4π²c³ε0 n)·[ΔNe/(m*²μ)…]），數值偏低。
-                      #   折射率 Δn 仍用 Drude（與此選項無關）。
+                      #   折射率 Δn 由下面的 INDEX_MODEL 決定（與此選項無關）。
+    EFF_SUBGRID=False,  # Δn_eff、Δα_eff 的積分方式。False：只在 Meep 格點上取值（舊行為，所有舊結果都用這個）；
+                      #   True：把共振場內插到極座標細網格（徑向 0.25 nm）再積分，空乏層比格點薄時才準。
+    INDEX_MODEL="drude",  # （只在 PN_FROM_PHYSICS=True 時用）載子造成的「折射率」變化 Δn 的算法：
+                      #   "drude"：Drude 理論式 Δn = −(e²λ²/(8π²c²ε0 n))·[ΔNe/m*_ce + ΔNh/m*_ch]（預設，舊結果都用這個）。
+                      #   "soref"：Soref & Bennett (1987) 經驗式，1.55 µm：Δn = −8.8e-22·ΔNe − 8.5e-18·(ΔNh)^0.8
+                      #            （N 單位 cm^-3；電洞為非線性），文獻最常用；電洞的 Δn 約為 Drude 的 3 倍，
+                      #            波長偏離 1.55 µm 時按 λ² 縮放（與吸收的處理相同）。
     ALPHA_SIDEWALL_DBCM=2.0,  # （只在 PN_FROM_PHYSICS=True 時用）側壁粗糙散射造成的傳播損耗 (dB/cm)，OFF 與 ON 都有。
                       #   2D 的 Meep 邊界是平滑的，算不出粗糙散射，所以用一個「模態損耗」數字補上（功率損耗，換算 cm^-1 = dB/cm ÷ 4.343）。
                       #   依據：220 nm SOI 的 450~500 nm 寬條形波導，傳播損耗主要來自側壁粗糙，文獻典型 1~2 dB/cm
@@ -256,13 +263,23 @@ def pn_carrier_physics(p):
     d_nh_layer = -na                                                   # p 側新增層的電洞變化 (cm^-3)
     d_ne_layer = -nd                                                   # n 側新增層的電子變化 (cm^-3)
 
-    # ---------- 步驟四：新增層的折射率變化 Δn_c（Drude 模型，Soref 論文的理論式）----------
+    # ---------- 步驟四：新增層的折射率變化 Δn_c（INDEX_MODEL：Drude 理論式或 Soref 經驗式）----------
     #   Δn = -( e²λ² / (8π²c²ε0 n) ) · [ ΔNe/m*_ce + ΔNh/m*_ch ]
     # 載子「增加」(ΔN>0) 使折射率下降；這裡載子被掃光 (ΔN<0)，所以 Δn 為正。
     lam = p["LAMBDA_PHYS_UM"] * 1e-6                                   # 波長 (m)
     k_drude = Q_E ** 2 * lam ** 2 / (8 * np.pi ** 2 * C_LIGHT ** 2 * EPS0 * p["N_SI_BULK"])
-    dn_e_layer = -k_drude * (d_ne_layer * 1e6) / m_ce                  # n 側新增層的 Δn_c（ΔN 先換成 m^-3）
-    dn_h_layer = -k_drude * (d_nh_layer * 1e6) / m_ch                  # p 側新增層的 Δn_c
+    index_model = p.get("INDEX_MODEL", "drude")
+    if index_model not in ("drude", "soref"):
+        raise ValueError(f"INDEX_MODEL 只能是 'drude' 或 'soref'，收到 {index_model!r}")
+    if index_model == "drude":
+        dn_e_layer = -k_drude * (d_ne_layer * 1e6) / m_ce              # n 側新增層的 Δn_c（ΔN 先換成 m^-3）
+        dn_h_layer = -k_drude * (d_nh_layer * 1e6) / m_ch              # p 側新增層的 Δn_c
+    else:
+        # Soref & Bennett 1987 經驗式（1.55 µm）：Δn = −8.8e-22·ΔNe − 8.5e-18·(ΔNh)^0.8，ΔN 單位 cm^-3。
+        # 電洞項是非線性的 (ΔNh)^0.8：對「載子被掃光」(ΔN = −N) 取 −[N^0.8]，也就是層內 Δn = +8.5e-18·N^0.8。
+        lam_scale2_n = (p["LAMBDA_PHYS_UM"] / 1.55) ** 2
+        dn_e_layer = -8.8e-22 * d_ne_layer * lam_scale2_n
+        dn_h_layer = 8.5e-18 * abs(d_nh_layer) ** 0.8 * np.sign(-d_nh_layer) * lam_scale2_n
 
     # ---------- 損耗（自由載子吸收；ABSORPTION_MODEL 選 Soref 經驗式或 Drude）----------
     #   Δα = ( e³λ² / (4π²c³ε0 n) ) · [ ΔNe/(m*_ce² μe) + ΔNh/(m*_ch² μh) ]      （單位 m^-1）
@@ -304,6 +321,7 @@ def pn_carrier_physics(p):
         xp_on_um=xp_on * 1e6, xn_on_um=xn_on * 1e6,                    # 偏壓下的空乏深度（新增層的外緣）
         dNh_layer_cm3=d_nh_layer, dNe_layer_cm3=d_ne_layer,            # 新增層內的載子變化 (cm^-3)
         dn_e_layer=dn_e_layer, dn_h_layer=dn_h_layer,                  # 步驟四：新增層內的 Δn_c（無因次）
+        index_model=index_model,                                       # Δn 所用模型（'drude' 或 'soref'）
         dalpha_e_layer_cm=da_e_layer, dalpha_h_layer_cm=da_h_layer,    # 新增層內的 Δα_c (cm^-1)
         absorption_model=model,                                        # 吸收所用模型（'soref' 或 'drude'）
         a_h_full_cm=a_h_full, a_e_full_cm=a_e_full,                    # 全部載子的吸收（p 側電洞、n 側電子）(cm^-1)
@@ -339,7 +357,8 @@ def print_pn_physics(p):
     print(f"        新增層：p 側 {r['xp_off_um']:.4f} -> {r['xp_on_um']:.4f} µm"
           f"（厚 {r['xp_on_um'] - r['xp_off_um']:.4f}），n 側 {r['xn_off_um']:.4f} -> {r['xn_on_um']:.4f} µm"
           f"（厚 {r['xn_on_um'] - r['xn_off_um']:.4f}）；層內 ΔNh = {r['dNh_layer_cm3']:.2e}，ΔNe = {r['dNe_layer_cm3']:.2e} cm^-3")
-    print(f"步驟四  新增層內 Δn_c：電洞層 {r['dn_h_layer']:+.3e}，電子層 {r['dn_e_layer']:+.3e}（層內真實值，未平均）")
+    print(f"步驟四  新增層內 Δn_c（{'Soref 經驗式' if r['index_model'] == 'soref' else 'Drude'}）："
+          f"電洞層 {r['dn_h_layer']:+.3e}，電子層 {r['dn_e_layer']:+.3e}（層內真實值，未平均）")
     extra = p.get("ALPHA_EXTRA", 0.0)
     total = r["alpha_dope_cm"] + r["alpha_sidewall_cm"] + extra
     if r["absorption_model"] == "soref":
@@ -807,6 +826,30 @@ def phase_efficiency(shift_um, lam0_um, p):
 #   - 壓縮 y：假設 E(x,y) = E_x(x)·E_y(y)，且 Δn_c 在矽厚度內只隨 x 變，則垂直積分在分子分母各出現一次、互相消掉，
 #     只剩分母多出「垂直模態落在矽外的那部分」：Δn_eff(3D) = Γ_y × Δn_eff(2D 計算值)。Γ_y 由參數 GAMMA_Y 給（預設 1.0 = 不修正）。
 
+def polar_resample(p, x, y, ez, bus_y, dr=2.5e-4, nphi=721):
+    """
+    把直角格點上的 Ez 內插到極座標細網格，回傳 (x, y, w, ez)，形狀與意義和原本的格點資料相同
+    （二維陣列 x、y；w = r·dr·dφ），給 effective_from_field 用。只取直波導影響範圍以外的角度。
+    """
+    from scipy.interpolate import RegularGridInterpolator
+    x, ix = np.unique(np.asarray(x), return_index=True)
+    y, iy = np.unique(np.asarray(y), return_index=True)
+    f = np.asarray(ez)[np.ix_(ix, iy)]
+    half = p["W"] / 2 + p.get("EFF_MARGIN", 0.3)
+    n = int(round(2 * half / dr))
+    r = p["R"] - half + (np.arange(n) + 0.5) * (2 * half / n)       # 每一小格的中點
+    phi = np.linspace(0, 2 * np.pi, nphi)[:-1]
+    # 整條徑向線都離開直波導影響範圍的角度才用，避免部分角度只算到環的一側
+    y_min = bus_y + bus_width(p) / 2 + p.get("EFF_EXCLUDE_BUS", 1.0)
+    phi = phi[np.minimum(r[0] * np.sin(phi), r[-1] * np.sin(phi)) > y_min]
+    rr, pp = np.meshgrid(r, phi, indexing="ij")
+    xx, yy = rr * np.cos(pp), rr * np.sin(pp)
+    pts = np.stack([xx, yy], axis=-1)
+    e = (RegularGridInterpolator((x, y), f.real, method="cubic")(pts)
+         + 1j * RegularGridInterpolator((x, y), f.imag, method="cubic")(pts))
+    return xx, yy, rr, e
+
+
 def effective_from_field(p, x, y, w, ez, lam0_um, phys, bus_y):
     """
     純 numpy 的核心計算（不需要 Meep，方便用合成的場測試）。
@@ -819,7 +862,10 @@ def effective_from_field(p, x, y, w, ez, lam0_um, phys, bus_y):
     bus_y   : 直波導中心的 y 座標（用來把直波導的格點剔除）
     回傳 dict：dn_eff、dalpha_eff_cm、gamma_p、gamma_n、shift_pert_nm、shift_pert_eps_nm、E2_in_ring。
     """
-    X, Y = np.meshgrid(x, y, indexing="ij")            # 二維座標網格，索引順序與 ez、w 相同
+    if p.get("EFF_SUBGRID", False):
+        X, Y, w, ez = polar_resample(p, x, y, ez, bus_y)   # 細網格（見 PARAMS 的 EFF_SUBGRID）
+    else:
+        X, Y = np.meshgrid(x, y, indexing="ij")        # 二維座標網格，索引順序與 ez、w 相同
     r = np.hypot(X, Y)                                 # 每個格點到環心的距離（徑向座標）
     e2 = np.abs(ez) ** 2                               # |E|² = |Ez|²（2D、Ez 偏振）
 

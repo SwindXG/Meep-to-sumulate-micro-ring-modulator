@@ -14,7 +14,8 @@ dyn_eval.py —— 微環調變器的「動態」評估：時域耦合模方程�
   電壓相依（突變 PN 接面、空乏近似）：共振位移與 Δα 都正比於空乏寬度變化
       g(V) = √(Vbi + V) − √Vbi       （以 CSV 的 V_REV 那一點校準；fast_bias_doping 的 1–4 V 資料在 ±10% 內符合，
                                         偏差主要來自 Δn_eff 的網格量化）
-  驅動：PRBS7 NRZ，0 V ↔ −Vpp（逆偏 0 到 Vpp），可選一階電學低通（驅動器 + RC，--f-el-ghz）。
+  驅動：PRBS7 NRZ，0 V ↔ −Vpp（逆偏 0 到 Vpp），先經解析 RC 低通（rc_estimate；--no-rc 關閉），
+        可再串接驅動器頻寬（--f-el-ghz）。另輸出接面電容、串聯電阻、f_RC 與每位元能耗。
   取樣：每個位元在眼睛中央取值（內側眼高接近最大的那段相位的中心；切換瞬間的過衝不算）；「1」「0」的平均準位算動態 ER、OMA，
         最內側的兩條軌跡算眼高。
 
@@ -27,6 +28,9 @@ dyn_eval.py —— 微環調變器的「動態」評估：時域耦合模方程�
   雷射波長在共振附近掃描。優化目標預設為「內側眼高最大」（--objective eye；也可用 oma），
   在「動態 ER ≥ er_min、IL ≤ il_max、眼睛張開」的限制下挑雷射波長，該點的目標值即 score（逆向設計直接用它）。
   另附無限制下「OMA 最大」「眼高最大」兩個點的指標供參考。
+
+  csv 指令預設先用 rib_correct 把位移與環損耗換成真實肋形截面的值（含彎曲漏光）；--raw-2d 用 2D 原值。
+  直接呼叫 dynamic_metrics(row) 不會自動修正，要先呼叫 rib_correct.correct_row。
 
 用法
   python3 dyn_eval.py csv data/fast_eval/fast_bias_doping.csv                 25 Gb/s、2 Vpp（預設）
@@ -46,6 +50,19 @@ import numpy as np
 C_NM_PS = 2.99792458e5           # 光速 (nm/ps)
 KT_Q = 0.025852                  # 300 K 的 kT/q (V)；與主程式 KT_Q_300K 一致
 NI = 1.0e10                      # 矽本徵載子濃度 (cm^-3)；與主程式 NI_SI_CM3 一致
+Q_E = 1.602176634e-19            # 電子電荷 (C)
+EPS_SI = 11.7 * 8.8541878128e-12 # 矽的介電常數 (F/m)；與主程式 EPS_SI_REL 一致
+
+# 解析 RC 的預設值（真實 3D 截面的假設；2D Meep 模型裡沒有這些尺寸）
+RC_DEFAULTS = dict(
+    h_rib_um=0.22,      # 肋形波導高度 = 垂直接面的高度 (µm)，220 nm SOI
+    t_slab_um=0.05,     # 兩側 slab（平板）厚度 (µm)；2026-12-16 起用 50 nm，舊結果是 90 nm（0.09）
+    w_rib_um=0.5,       # 肋寬 (µm)，與主程式 W 相同
+    d_contact_um=1.0,   # 肋邊緣到重摻雜接觸區的距離 (µm)；這段 slab 用接面同樣的摻雜（保守）
+    r_contact_ohm=0.0,  # 每一側的接觸電阻 + 重摻雜區電阻 (Ω)；預設不計
+    r_driver_ohm=50.0,  # 驅動器輸出阻抗 (Ω)
+    c_par_ff=0.0,       # 寄生電容（焊墊、走線）(fF)；接在驅動器端，只經過 R_driver 充電
+)
 
 DEFAULTS = dict(bitrate_gbps=25.0, vpp=2.0, f_el_ghz=None, samples_per_bit=32, prbs_order=7,
                 n_laser=241, laser_span_fwhm=3.0, er_min_db=4.5, il_max_db=3.0, objective="eye")
@@ -60,6 +77,60 @@ def vbi(na, nd):
 def g_depl(v, vb):
     """空乏寬度變化的形狀函數 √(Vbi+V) − √Vbi（V 為逆偏大小，≥ 0）。"""
     return np.sqrt(vb + np.maximum(v, 0.0)) - math.sqrt(vb)
+
+
+def mobility(na, nd):
+    """遷移率 (cm²/V·s)，與主程式 pn_carrier_physics 的經驗式相同（以 Na + Nd 代入）。"""
+    n_tot = na + nd
+    mu_p = 420.0 / (1.0 + (n_tot / 1.6e17) ** 0.7) + 50.0
+    mu_n = 1318.0 / (1.0 + (n_tot / 1.0e17) ** 0.85) + 92.0
+    return mu_p, mu_n
+
+
+def rc_estimate(row, vpp, **kw):
+    """
+    解析估計環形 PN 接面的電容、串聯電阻、RC 頻寬與每位元能耗（突變接面、空乏近似）。
+    row 需要 R、NA、ND（X_JUNC 可省略）。回傳 dict，單位寫在鍵名。
+    """
+    p = dict(RC_DEFAULTS, **{k: v for k, v in kw.items() if v is not None})
+    na, nd = float(row["NA"]), float(row["ND"])
+    R_um = float(row["R"]) + float(row.get("X_JUNC", 0.0) or 0.0)
+    vb = vbi(na, nd)
+    na_m, nd_m = na * 1e6, nd * 1e6                           # m^-3
+    n_eff = na_m * nd_m / (na_m + nd_m)                       # 等效摻雜 Na·Nd/(Na+Nd)
+    L = 2 * math.pi * R_um * 1e-6                             # 接面沿環的長度 (m)
+    A = L * p["h_rib_um"] * 1e-6                              # 接面面積 (m²)
+
+    def W(v):                                                 # 空乏寬度 (m)
+        return math.sqrt(2 * EPS_SI * (vb + v) / Q_E * (1 / na_m + 1 / nd_m))
+
+    def Qd(v):                                                # 空乏區單側電荷 (C) = q·N_eff·W·A
+        return Q_E * n_eff * W(v) * A
+
+    c0 = EPS_SI * A / W(0.0)                                  # 0 V 小訊號電容
+    c1 = EPS_SI * A / W(vpp)                                  # Vpp 小訊號電容
+    c_avg = (Qd(vpp) - Qd(0.0)) / vpp                         # 大訊號平均電容 = ΔQ / ΔV
+    # 串聯電阻：電流沿徑向橫越環（截面 = 周長 × 厚度），每側 = 肋內剩下的未空乏段 + slab 段
+    mu_p, mu_n = mobility(na, nd)
+    rho_p = 1 / (Q_E * mu_p * 1e-4 * na_m)                    # Ω·m
+    rho_n = 1 / (Q_E * mu_n * 1e-4 * nd_m)
+    w0 = W(0.0)
+    xp, xn = w0 * nd_m / (na_m + nd_m), w0 * na_m / (na_m + nd_m)
+    half = p["w_rib_um"] * 1e-6 / 2
+    h, t, d = p["h_rib_um"] * 1e-6, p["t_slab_um"] * 1e-6, p["d_contact_um"] * 1e-6
+    r_p = rho_p * (max(half - xp, 0) / (L * h) + d / (L * t)) + p["r_contact_ohm"]
+    r_n = rho_n * (max(half - xn, 0) / (L * h) + d / (L * t)) + p["r_contact_ohm"]
+    r_s = r_p + r_n
+    c_par = p["c_par_ff"] * 1e-15
+    # 一階近似：接面經 (R_driver + R_s) 充電，寄生電容只經 R_driver 充電；時間常數相加（開路時間常數法）
+    tau_s = (p["r_driver_ohm"] + r_s) * c_avg + p["r_driver_ohm"] * c_par
+    f_rc = 1 / (2 * math.pi * tau_s)
+    # NRZ 隨機資料：1/4 的位元是 0→1 充電，每次從電源取 ΔQ·Vpp → 每位元 E = (ΔQ_j + C_par·Vpp)·Vpp / 4
+    e_bit = ((Qd(vpp) - Qd(0.0)) + c_par * vpp) * vpp / 4
+    return dict(C0_fF=c0 * 1e15, Cvpp_fF=c1 * 1e15, Cavg_fF=c_avg * 1e15, Cpar_fF=p["c_par_ff"],
+                Rp_ohm=r_p, Rn_ohm=r_n, Rs_ohm=r_s, Rdrv_ohm=p["r_driver_ohm"],
+                tau_RC_ps=tau_s * 1e12, f_RC_ghz=f_rc * 1e-9, E_fJ_bit=e_bit * 1e15,
+                W0_nm=w0 * 1e9, Wvpp_nm=W(vpp) * 1e9, rho_p_ohm_cm=rho_p * 100, rho_n_ohm_cm=rho_n * 100)
 
 
 def prbs(order=7):
@@ -130,19 +201,25 @@ def simulate(ring, lam_L, v_t, dt):
 
 
 def drive_waveform(bits, spb, vpp, dt, f_el_ghz=None):
-    """NRZ：bit=1 → 逆偏 Vpp，bit=0 → 0 V；可選一階低通（電學頻寬 f_el）。"""
+    """NRZ：bit=1 → 逆偏 Vpp，bit=0 → 0 V；可選一階低通。f_el_ghz 可為單一頻寬或多個（串接多個一階低通）。"""
     v = np.repeat(bits.astype(float) * vpp, spb)
-    if f_el_ghz:
-        tau = 1.0 / (2 * math.pi * f_el_ghz * 1e-3)       # ps
-        k = 1 - math.exp(-dt / tau)
-        out = np.empty_like(v)
-        x = v[-1]                                         # 週期性起始，接上一輪尾端
-        for _ in range(2):                                # 跑兩輪讓起始狀態收斂
-            for i in range(len(v)):
-                x += k * (v[i] - x)
-                out[i] = x
-        v = out
+    fs = [f for f in (f_el_ghz if isinstance(f_el_ghz, (list, tuple)) else [f_el_ghz]) if f]
+    for f in fs:
+        v = _lowpass(v, f, dt)
     return v
+
+
+def _lowpass(v, f_ghz, dt):
+    """一階低通（3 dB 頻寬 f_ghz），週期性邊界：跑兩輪讓起始狀態收斂。"""
+    tau = 1.0 / (2 * math.pi * f_ghz * 1e-3)              # ps
+    k = 1 - math.exp(-dt / tau)
+    out = np.empty_like(v)
+    x = v[-1]
+    for _ in range(2):
+        for i in range(len(v)):
+            x += k * (v[i] - x)
+            out[i] = x
+    return out
 
 
 def eye_metrics(T, bits, spb):
@@ -180,9 +257,11 @@ def eye_metrics(T, bits, spb):
 
 def dynamic_metrics(row, bitrate_gbps=25.0, vpp=2.0, f_el_ghz=None, samples_per_bit=32, prbs_order=7,
                     n_laser=241, laser_span_fwhm=3.0, er_min_db=4.5, il_max_db=3.0, objective="eye",
-                    return_curves=False):
+                    rc=True, rc_params=None, return_curves=False):
     """
     objective：'eye'（預設，內側眼高最大）或 'oma'（動態 OMA 最大），用來挑雷射波長。
+    rc：True（預設）= 依摻雜與幾何解析估算 RC 頻寬（見 rc_estimate），與 f_el_ghz（驅動器頻寬）串接；
+        False = 不算 RC。rc_params：覆寫 RC_DEFAULTS 的 dict。
     回傳的 score = 限制（動態 ER ≥ er_min、IL ≤ il_max、眼睛張開）下的最佳目標值；沒有任何雷射波長符合時為 nan。
     """
     if objective not in ("eye", "oma"):
@@ -191,7 +270,9 @@ def dynamic_metrics(row, bitrate_gbps=25.0, vpp=2.0, f_el_ghz=None, samples_per_
     tb = 1e3 / bitrate_gbps                              # 位元時間 (ps)
     dt = tb / samples_per_bit
     bits = prbs(prbs_order)
-    v_one = drive_waveform(bits, samples_per_bit, vpp, dt, f_el_ghz)
+    rcd = rc_estimate(row, vpp, **(rc_params or {})) if rc else {}
+    filters = [f_el_ghz] + ([rcd["f_RC_ghz"]] if rc else [])
+    v_one = drive_waveform(bits, samples_per_bit, vpp, dt, filters)
     v_t = np.concatenate([v_one, v_one])                 # 第一輪暖機，第二輪取值
     # 雷射波長：涵蓋 0 V 與 Vpp 兩個共振，各往外 laser_span_fwhm 個半高寬
     fwhm = ring.lam0 / ring.QL(0.0)
@@ -211,7 +292,8 @@ def dynamic_metrics(row, bitrate_gbps=25.0, vpp=2.0, f_el_ghz=None, samples_per_
 
     out = dict(bitrate_gbps=bitrate_gbps, vpp=vpp, f_el_ghz=f_el_ghz or "",
                QL0=ring.QL(0.0), tau_p_ps=ring.QL(0.0) / ring.w0, f_opt_ghz=C_NM_PS / ring.lam0 / ring.QL(0.0) * 1e3,
-               shift_vpp_nm=ring.lam_res(vpp) - ring.lam0, vbi_V=ring.vb)
+               shift_vpp_nm=ring.lam_res(vpp) - ring.lam0, vbi_V=ring.vb, rc=rc)
+    out.update(rcd)
     out.update(pick(int(np.argmax(em["OMA"])), "maxOMA"))
     out.update(pick(int(np.argmax(em["eye"])), "maxEye"))
     obj = em["eye"] if objective == "eye" else em["OMA"]
@@ -233,7 +315,8 @@ def dynamic_metrics(row, bitrate_gbps=25.0, vpp=2.0, f_el_ghz=None, samples_per_
 
 # ---------------------------------------------------------------- 自我測試
 def selftest():
-    row = dict(lam0_off_nm=1531.95, shift_nm=0.0362, V_REV=2.0, Q_i=37163, Q_i_on=43790, Q_e=40803, NA=5e17, ND=5e17)
+    row = dict(lam0_off_nm=1531.95, shift_nm=0.0362, V_REV=2.0, Q_i=37163, Q_i_on=43790, Q_e=40803, NA=5e17, ND=5e17,
+               R=2.5)
     ring = Ring(row)
     ok = True
     # (1) 能量衰減率 = ω0/Q_L：關掉輸入後 |a|² 的衰減
@@ -267,13 +350,24 @@ def selftest():
     print("(4) " + "/".join(map(str, rates)) + " Gb/s 的動態 OMA：" + " / ".join(f"{o:.4f}" for o in omas)
           + f"（靜態最大 {m['OMA_static_maxOMA']:.4f}）")
     ok &= abs(omas[0] - m["OMA_static_maxOMA"]) < 0.01 and omas[3] > omas[4] > omas[5]
+    # (5) RC：大訊號平均電容 = 小訊號電容 C(V) = εA/W(V) 對電壓的平均（數值積分）
+    r = rc_estimate(row, 2.0, t_slab_um=0.09)                 # README 7.3 的手算範例用 90 nm slab
+    vb = vbi(5e17, 5e17)
+    A = 2 * math.pi * 2.5e-6 * 0.22e-6
+    vs = np.linspace(0, 2, 20001)
+    Wv = np.sqrt(2 * EPS_SI * (vb + vs) / Q_E * (2 / 5e23))
+    c_int = np.trapezoid(EPS_SI * A / Wv, vs) / 2 * 1e15
+    print(f"(5) 平均電容 {r['Cavg_fF']:.4f} fF vs ∫C(V)dV/Vpp {c_int:.4f} fF；C(0) {r['C0_fF']:.3f}、C(2V) {r['Cvpp_fF']:.3f} fF；"
+          f"R_s {r['Rs_ohm']:.0f} Ω、f_RC {r['f_RC_ghz']:.1f} GHz、{r['E_fJ_bit']:.2f} fJ/bit")
+    ok &= abs(r["Cavg_fF"] - c_int) / c_int < 1e-4 and r["Cvpp_fF"] < r["Cavg_fF"] < r["C0_fF"]
     print("selftest", "通過" if ok else "失敗")
     return 0 if ok else 1
 
 
 # ---------------------------------------------------------------- CLI
-OUT_KEYS = ["R", "gap", "NA", "ND", "V_REV", "ER_dB", "QL0", "tau_p_ps", "f_opt_ghz", "shift_vpp_nm",
-            "bitrate_gbps", "vpp", "f_el_ghz",
+OUT_KEYS = ["model", "Q_bend", "Q_i", "Q_e", "R", "gap", "NA", "ND", "V_REV", "ER_dB", "QL0", "tau_p_ps", "f_opt_ghz", "shift_vpp_nm",
+            "bitrate_gbps", "vpp", "f_el_ghz", "rc", "C0_fF", "Cavg_fF", "Cpar_fF", "Rs_ohm", "Rdrv_ohm",
+            "tau_RC_ps", "f_RC_ghz", "E_fJ_bit",
             "lamL_maxOMA_nm", "ER_dyn_maxOMA_dB", "OMA_dyn_maxOMA", "IL_dyn_maxOMA_dB", "eye_dyn_maxOMA",
             "ER_static_maxOMA_dB", "OMA_static_maxOMA",
             "lamL_maxEye_nm", "ER_dyn_maxEye_dB", "OMA_dyn_maxEye", "IL_dyn_maxEye_dB", "eye_dyn_maxEye",
@@ -292,14 +386,33 @@ def run_csv(a):
             best[key] = r
     res = []
     for key, r in sorted(best.items(), key=lambda kv: (float(kv[0][2]), float(kv[0][1]))):
+        if not a.raw_2d:
+            import rib_correct
+            r = rib_correct.correct_row(r, dict(w=a.w_rib, h=a.h_rib, slab=a.t_slab, d_contact=a.d_contact), bend=not a.no_bend)
+            r["ER_dB"] = rib_correct.static_metrics(r)[0]
         m = dynamic_metrics(r, bitrate_gbps=a.bitrate, vpp=a.vpp, f_el_ghz=a.f_el_ghz,
-                            er_min_db=a.er_min, il_max_db=a.il_max, objective=a.objective)
+                            er_min_db=a.er_min, il_max_db=a.il_max, objective=a.objective,
+                            rc=not a.no_rc, rc_params=dict(h_rib_um=a.h_rib, t_slab_um=a.t_slab, w_rib_um=a.w_rib,
+                                                           d_contact_um=a.d_contact, r_contact_ohm=a.r_contact,
+                                                           r_driver_ohm=a.r_driver, c_par_ff=a.c_par))
         m.update({k: r[k] for k in ("R", "gap", "NA", "ND", "V_REV", "ER_dB")})
         m["_lam0"] = r["lam0_off_nm"]
+        m.update(model="2d" if a.raw_2d else ("rib_nobend" if a.no_bend else "rib"), Q_bend=r.get("Q_bend", ""),
+                 Q_i=r["Q_i"], Q_e=r["Q_e"])
         res.append(m)
     name = "內側眼高" if a.objective == "eye" else "動態 OMA"
-    print(f"=== {a.bitrate:g} Gb/s NRZ，0 到 −{a.vpp:g} V，電學頻寬 {a.f_el_ghz or '∞'} GHz；目標：{name}最大；"
+    print(f"=== {a.bitrate:g} Gb/s NRZ，0 到 −{a.vpp:g} V，驅動器頻寬 {a.f_el_ghz or '∞'} GHz，RC {'不計' if a.no_rc else '解析估算'}；目標：{name}最大；"
           f"限制：動態 ER ≥ {a.er_min:g} dB、IL ≤ {a.il_max:g} dB、眼睛張開 ===")
+    print("位移與環損耗：" + ("2D 模擬原值（未修正）" if a.raw_2d else
+                         f"已用真實肋形截面修正，slab {a.t_slab} µm" + ("，未計彎曲漏光" if a.no_bend else
+                         f"，彎曲漏光 Q_bend = {min(m['Q_bend'] for m in res):.3g} 起")))
+    if not a.no_rc:
+        print(f"RC 假設：肋高 {a.h_rib} µm、slab {a.t_slab} µm、接觸距離 {a.d_contact} µm、驅動器 {a.r_driver} Ω、"
+              f"寄生電容 {a.c_par} fF、每側接觸電阻 {a.r_contact} Ω")
+        print(f"{'NA':>6} {'gap':>6} {'C平均(fF)':>9} {'R_s(Ω)':>7} {'f_RC(GHz)':>9} {'能耗(fJ/bit)':>11}")
+        for m in res:
+            print(f"{float(m['NA']):6.0e} {float(m['gap']):6.3f} {m['Cavg_fF']:9.2f} {m['Rs_ohm']:7.0f} "
+                  f"{m['f_RC_ghz']:9.1f} {m['E_fJ_bit']:11.2f}")
     print(f"{'NA':>6} {'gap':>6} {'Q_L':>6} {'τp(ps)':>6} {'靜態ER':>6} │ {'目標分數':>7} {'ER動':>6} {'眼高':>6} {'OMA動':>6} {'IL':>5} {'λL−λ0(pm)':>9} │ {'(參考) 最大OMA點的眼高':>8}")
     for m in sorted(res, key=lambda m: -(m["score"] if m["cons_ok"] else -9)):
         if m["cons_ok"]:
@@ -327,10 +440,18 @@ def main():
     c.add_argument("csv")
     c.add_argument("--bitrate", type=float, default=DEFAULTS["bitrate_gbps"], help="位元速率 (Gb/s)")
     c.add_argument("--vpp", type=float, default=DEFAULTS["vpp"], help="驅動擺幅 (V)，逆偏 0 到 Vpp")
-    c.add_argument("--f-el-ghz", type=float, default=None, help="電學 3 dB 頻寬（驅動器 + RC）；不給 = 理想方波")
+    c.add_argument("--f-el-ghz", type=float, default=None, help="驅動器 3 dB 頻寬（另外串接在解析 RC 之前）；不給 = 理想驅動器")
     c.add_argument("--er-min", type=float, default=DEFAULTS["er_min_db"])
     c.add_argument("--il-max", type=float, default=DEFAULTS["il_max_db"])
     c.add_argument("--objective", choices=("eye", "oma"), default=DEFAULTS["objective"], help="挑雷射波長與排序的目標")
+    c.add_argument("--raw-2d", action="store_true", help="不做真實肋形截面修正，直接用 2D 模擬的位移與 Q（舊行為）")
+    c.add_argument("--no-bend", action="store_true", help="做截面修正但不計 slab 的彎曲漏光（只供比較）")
+    c.add_argument("--no-rc", action="store_true", help="不算解析 RC（只剩光子壽命與 --f-el-ghz）")
+    for k, h in (("h_rib", "肋高 = 接面高度 (µm)"), ("t_slab", "slab 厚度 (µm)"), ("w_rib", "肋寬 (µm)"),
+                 ("d_contact", "肋邊緣到接觸區距離 (µm)"), ("r_contact", "每側接觸電阻 (Ω)"),
+                 ("r_driver", "驅動器輸出阻抗 (Ω)"), ("c_par", "寄生電容 (fF)")):
+        unit = "_ohm" if k.startswith("r_") else ("_ff" if k == "c_par" else "_um")
+        c.add_argument("--" + k.replace("_", "-"), type=float, default=RC_DEFAULTS[k + unit], help=h)
     c.add_argument("--out", help="結果 CSV")
     sub.add_parser("selftest", help="驗證模型")
     a = ap.parse_args()

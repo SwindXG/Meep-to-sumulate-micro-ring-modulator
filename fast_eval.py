@@ -310,18 +310,22 @@ def _finish(out, t_start):
 CSV_FIELDS = ["R", "gap", "V_REV", "NA", "ND", "X_JUNC", "resolution", "valid", "reason",
               "lam0_off_nm", "shift_nm", "tuning_pm_per_V", "ER_dB", "IL_dB", "OMA", "ER_IL_dB", "IL_at_ER_IL_dB",
               "Q_i", "Q_e", "Q_L", "Q_i_on", "Q_L_on", "Tmin_off", "dn_eff", "dalpha_eff_cm",
-              "phase_eff_rad_per_V", "VpiL_Vcm", "elapsed_s"]
+              "phase_eff_rad_per_V", "VpiL_Vcm", "elapsed_s", "INDEX_MODEL"]
 
 
 def append_csv(path, p, r):
     """把一個設計的結果附加到 CSV（多個行程同時寫時用檔案鎖；新檔先寫標題列）。"""
     row = dict(r, R=p["R"], gap=p["GAP"], V_REV=p["V_REV"], NA=p["NA"], ND=p["ND"],
-               X_JUNC=p.get("X_JUNC", 0.0), resolution=p["RESOLUTION"])
+               X_JUNC=p.get("X_JUNC", 0.0), resolution=p["RESOLUTION"], INDEX_MODEL=p.get("INDEX_MODEL", "drude"))
     row = {k: ("" if isinstance(row.get(k), float) and np.isnan(row[k]) else row.get(k, "")) for k in CSV_FIELDS}
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     with open(path, "a", newline="", encoding="utf-8-sig") as f:
         fcntl.flock(f, fcntl.LOCK_EX)
-        w = csv.DictWriter(f, fieldnames=CSV_FIELDS)
+        fields = CSV_FIELDS
+        if f.tell() > 0:                                    # 舊檔沿用它的標題列（舊檔沒有 INDEX_MODEL 欄，該欄不寫）
+            with open(path, encoding="utf-8-sig") as g:
+                fields = next(csv.reader(g))
+        w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
         if f.tell() == 0:
             w.writeheader()
         w.writerow(row)
@@ -335,6 +339,7 @@ def _design_args(ap):
     ap.add_argument("--na", type=float)
     ap.add_argument("--nd", type=float)
     ap.add_argument("--xjunc", type=float)
+    ap.add_argument("--index-model", choices=("drude", "soref"), help="載子 Δn 的算法（預設用 PARAMS 的 INDEX_MODEL）")
     ap.add_argument("--center-nm", type=float, help="掃描窗口中心 (nm)；不給就用 PARAMS 的窗口")
     ap.add_argument("--half-window-nm", type=float, default=10.0)
     ap.add_argument("--out", help="結果附加到這個 CSV")
@@ -343,7 +348,7 @@ def _design_args(ap):
 def _make_params(a, gap):
     p = dict(M.PARAMS)
     p.update(R=a.R, GAP=gap, W_BUS=a.w_bus, RESOLUTION=a.res)
-    for k, v in (("V_REV", a.vrev), ("NA", a.na), ("ND", a.nd), ("X_JUNC", a.xjunc)):
+    for k, v in (("V_REV", a.vrev), ("NA", a.na), ("ND", a.nd), ("X_JUNC", a.xjunc), ("INDEX_MODEL", a.index_model)):
         if v is not None:
             p[k] = v
     if a.center_nm is not None:
@@ -355,6 +360,7 @@ def _forward_args(a):
     """把設計參數原樣轉給子行程。"""
     out = ["--R", str(a.R), "--w-bus", str(a.w_bus), "--res", str(a.res), "--half-window-nm", str(a.half_window_nm)]
     for flag, v in (("--vrev", a.vrev), ("--na", a.na), ("--nd", a.nd), ("--xjunc", a.xjunc),
+                    ("--index-model", a.index_model),
                     ("--center-nm", a.center_nm), ("--out", a.out)):
         if v is not None:
             out += [flag, str(v)]

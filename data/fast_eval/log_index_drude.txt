@@ -1,0 +1,7 @@
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+Warning: grid volume is not an integer number of pixels; cell size will be rounded to nearest pixel.
+Using MPI version 4.1, 1 processes
+[fast] R=2.5 gap=0.38: λ0=1531.947 nm, Q_i=37163, Q_e=38305, Q_L=18863, shift=+0.0362 nm, ER=10.54 dB (IL 2.22), ER@IL≤3=26.45 dB, ok
+RESULT lam0_off_nm=1531.95, shift_nm=0.0362022, tuning_pm_per_V=18.1011, ER_dB=10.544, IL_dB=2.21538, OMA=0.547455, ER_IL_dB=26.4519, IL_at_ER_IL_dB=2.99839, ER_raw_dB=nan, phase_eff_rad_per_V=0.00220757, VpiL_Vcm=2.2354, valid=True, reason=ok, method=fast, lam0_on_nm=1531.98, Q_i=37163.5, Q_e=38304.7, Q_L=18862.7, Q_i_on=43789.2, Q_L_on=20431.9, Tmin_off=0.000228696, dn_eff=6.77163e-05, dalpha_eff_cm=-0.483496, metric_method=fast, elapsed_s=88.826
+
+Elapsed run time = 88.8437 s
